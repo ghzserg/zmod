@@ -82,6 +82,7 @@
 #### Klipper
 
 * C5 / C5 Pro: Opravena výchozí kalibrace VFA a do Fluidd přidány [grafy vibrací (`VFA_GRAPH`)](C5PRO.md#vfa_graph). Volitelně lze použít [algoritmus OpenCreator](vfa.md).
+* C5 / C5 Pro: [Dočasné vypnutí kompenzace VFA](C5PRO.md#vfa_settings).
 * AD5M / AD5X / C5 Pro: Zvýšena časová rezerva při homingu a sondování. Opraveno ovládání LED a ventilátorů po prodlevách systému.
 * AD5M / AD5X: Přechod z Klipperu 13 na 14. Nastavení `klipper13` se automaticky převede na `klippernew`.
 * AD5M / AD5X: Opraven start desek s N32G455. Při spuštění Klipper automaticky obnoví MCU, pokud zůstala ve stavu shutdown.

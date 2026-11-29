@@ -82,6 +82,7 @@
 #### Klipper
 
 * C5 / C5 Pro: Fixed the default VFA calibration and added [vibration graphs (`VFA_GRAPH`)](C5PRO.md#vfa_graph) in Fluidd. The [OpenCreator algorithm](vfa.md) is optional.
+* C5 / C5 Pro: [Temporarily disable VFA compensation](C5PRO.md#vfa_settings).
 * AD5M / AD5X / C5 Pro: Increased the timing margin for homing and probing. Fixed LED and fan control after system delays.
 * AD5M / AD5X: Upgraded from Klipper 13 to 14. The `klipper13` setting migrates to `klippernew` automatically.
 * AD5M / AD5X: Fixed startup on N32G455 boards. When starting, Klipper now automatically recovers an MCU left in shutdown.

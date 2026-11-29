@@ -451,6 +451,14 @@ Beide Varianten speichern die Ergebnisse nach erfolgreicher Kalibrierung und Dia
 
 [VFA-Untersuchung: Standardalgorithmus im Vergleich zum Algorithmus aus OpenCreator, Ergebnisse und Empfehlungen](vfa.md).
 
+### VFA-Kompensation vorübergehend deaktivieren { #vfa_settings }
+
+`DISABLE_VFA_SETTINGS` — VFA-Kompensation deaktivieren.
+
+`ENABLE_VFA_SETTINGS` — vorherige Koeffizienten wiederherstellen.
+
+Die Befehle sind in Z-Mod Klipper außerhalb eines Drucks oder einer Pause verfügbar. Konfiguration und Input Shaper bleiben unverändert. Nach einem Klipper-Neustart ist die Kompensation wieder aktiv. Vor der VFA-Kalibrierung muss sie aktiviert werden; `VFA_GRAPH` funktioniert auch bei deaktivierter Kompensation.
+
 ### VFA-Diagnose (`VFA_GRAPH`) { #vfa_graph }
 
 Der Befehl `VFA_GRAPH` prüft die Wirksamkeit der VFA-Kalibrierung, indem er Schwingungen mit und ohne Kompensation misst. Die Kalibrierungseinstellungen bleiben unverändert.

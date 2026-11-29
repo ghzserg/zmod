@@ -83,6 +83,7 @@
 	#### Klipper
 	
 	* C5 / C5 Pro: Standardmäßige VFA-Kalibrierung korrigiert und [Schwingungsdiagramme (`VFA_GRAPH`)](C5PRO.md#vfa_graph) in Fluidd ergänzt. Der [OpenCreator-Algorithmus](vfa.md) ist optional.
+	* C5 / C5 Pro: [VFA-Kompensation vorübergehend deaktivieren](C5PRO.md#vfa_settings).
 	* AD5M / AD5X / C5 Pro: Größere Zeitreserve für Homing und Antasten. LED- und Lüftersteuerung nach Systemverzögerungen korrigiert.
 	* AD5M / AD5X: Wechsel von Klipper 13 auf 14. Die Einstellung `klipper13` wird automatisch zu `klippernew` migriert.
 	* AD5M / AD5X: Start auf Platinen mit N32G455 korrigiert. Beim Start reaktiviert Klipper eine MCU automatisch, wenn sie noch im Shutdown-Zustand ist.
