@@ -451,6 +451,14 @@ Obě varianty po úspěšné kalibraci a vytvoření grafů automaticky uloží 
 
 [Výzkum VFA: srovnání standardního algoritmu a algoritmu z OpenCreator, výsledky a doporučení](vfa.md).
 
+### Dočasné vypnutí kompenzace VFA { #vfa_settings }
+
+`DISABLE_VFA_SETTINGS` — vypne kompenzaci VFA.
+
+`ENABLE_VFA_SETTINGS` — obnoví předchozí koeficienty.
+
+Příkazy jsou dostupné v Klipperu ze Z-Mod mimo tisk a pauzu. Konfigurace ani Input Shaper se nemění. Po restartu Klipperu je kompenzace opět zapnutá. Před kalibrací VFA kompenzaci zapněte; `VFA_GRAPH` lze spustit i při vypnuté kompenzaci.
+
 ### Diagnostika VFA (`VFA_GRAPH`) { #vfa_graph }
 
 Příkaz `VFA_GRAPH` ověřuje účinnost kalibrace VFA měřením vibrací s kompenzací a bez ní. Nastavení kalibrace se nemění.

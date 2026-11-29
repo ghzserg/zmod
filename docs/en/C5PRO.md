@@ -452,6 +452,14 @@ Both variants automatically save the results with `SAVE_CONFIG` after successful
 
 [VFA study: stock algorithm versus the algorithm from OpenCreator, results and recommendations](vfa.md).
 
+### Temporarily disabling VFA compensation { #vfa_settings }
+
+`DISABLE_VFA_SETTINGS` — disable VFA compensation.
+
+`ENABLE_VFA_SETTINGS` — restore the previous coefficients.
+
+These commands are available in Z-Mod Klipper outside printing and pause. Configuration settings and Input Shaper are unchanged. Compensation is enabled again after restarting Klipper. Enable compensation before VFA calibration; `VFA_GRAPH` can also run with compensation disabled.
+
 ### VFA diagnostics (`VFA_GRAPH`) { #vfa_graph }
 
 The `VFA_GRAPH` command checks how effective VFA calibration is by measuring vibrations with and without compensation. It does not change calibration settings.
