@@ -104,11 +104,11 @@
 	* Auf dem AD5M sank der RSS-Speicherverbrauch von GuppyScreen von 12.504 auf 6.220 KB (−50 % gegenüber Z-Mod 1.5.1).
 	* Weniger Neuzeichnungen der Oberfläche während des Drucks.
 	* Navigation und Hauptansichten überarbeitet. Stop ist immer sichtbar. Home zeigt Uhr und Sensorkacheln, Print bietet Zugriff auf Dateien und zeigt die Restzeit.
-	* AD5X: Erkennung der IFS-Kanäle korrigiert.
+	* AD5X: Erkennung der IFS-Kanäle sowie Laden, Entladen und ColdPull über den einzigen physischen Extruder T0 korrigiert. T0–T3 zeigen den tatsächlichen IFS-Status an; die Kanäle werden über COLOR gesteuert.
 	* Beibehaltung des absoluten bzw. relativen Koordinatenmodus bei manuellen Bewegungen korrigiert.
 	* Fehler bei Vorschaubildern und Dateimetadaten sowie die Temperaturanzeige des aktiven Extruders auf AD5X korrigiert.
 	* Die Karte zum Objektausschluss passt den Maßstab automatisch an, lässt sich zoomen und mit einem Finger verschieben und hebt das aktuelle sowie ausgeschlossene Objekte hervor. Die Bestätigung ist abschaltbar.
-	* Extrudersteuerung verbessert und Tasten zur Filamentauswahl auf AD5X vergrößert.
+	* Extrudersteuerung verbessert und Anzeigen der IFS-Kanäle auf AD5X vergrößert.
 	* Einheitliche Filamentfarben auf Home, Extrude und PID. Die Farbstreifen zeigen stets die Filamentfarben; die Farben der Temperaturdiagramme sind einstellbar.
 	* Schieberegler für Lüfter, Beschleunigung, Retraktion und Beleuchtung überarbeitet. Bis zu fünf Lüfter passen auf einen Bildschirm.
 	* Temperaturdiagramme mit gepunktetem Raster, einstellbarer Temperaturskala und größerem PID-Diagramm überarbeitet.

@@ -103,11 +103,11 @@
 * Na AD5M klesla spotřeba paměti GuppyScreen z 12 504 na 6 220 KB RSS (−50 % oproti Z-Mod 1.5.1).
 * Omezeno překreslování rozhraní během tisku.
 * Přepracována navigace a hlavní obrazovky. Stop je stále vidět, Home zobrazuje hodiny a dlaždice senzorů a Print nabízí přístup k souborům a odhad zbývajícího času.
-* AD5X: Opravena detekce kanálů IFS.
+* AD5X: Opravena detekce kanálů IFS a zavádění, vysouvání filamentu a ColdPull přes jediný fyzický extruder T0. T0–T3 zobrazují skutečný stav IFS; kanály se ovládají přes COLOR.
 * Opraveno zachování režimu absolutních a relativních souřadnic při ručním pohybu.
 * Opraveny chyby náhledů a metadat souborů i zobrazení teploty aktivního extruderu na AD5X.
 * Mapa vyloučení objektů se automaticky přizpůsobí, podporuje zoom a posun jedním prstem a zvýrazňuje aktuální i vyloučené objekty. Potvrzení lze vypnout.
-* Vylepšeno ovládání extruderů a zvětšena tlačítka výběru filamentu na AD5X.
+* Vylepšeno ovládání extruderů a zvětšeny indikátory kanálů IFS na AD5X.
 * Jednotné zobrazení barev filamentu na obrazovkách Home, Extrude a PID. Barevné proužky vždy ukazují barvu filamentu, barvy teplotních grafů lze nastavit.
 * Upraveny posuvníky ventilátorů, zrychlení, retrakce a osvětlení. Na jednu obrazovku se vejde až pět ventilátorů.
 * Upraveny teplotní grafy: tečkovaná mřížka, nastavitelná teplotní stupnice a větší graf PID.
