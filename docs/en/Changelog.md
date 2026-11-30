@@ -59,74 +59,69 @@
 #### Z-Mod
 
 * Support for stock firmware 5.2.0 (AD5M / AD5M Pro) and 2.0.1 (C5 / C5 Pro).
-* AD5M / AD5M Pro: Added the alternative Rivet screen (`DISPLAY_OFF RIVET=1`).
-* AD5X / C5 Pro: AFC treats unknown filament type `?` as PLA. Use [`AFC_RESET`](Global.md#afc_reset) to configure when mappings reset.
-* C5 / C5 Pro: Added the [`RESTORE_T_ACCEL`](Global.md#restore_t_accel) setting for restoring acceleration after a filament change.
-* C5 / C5 Pro: With the stock screen disabled, you can adjust [tool-change speed and acceleration](C5PRO.md#zmod_color), including XY return speed.
-* C5 / C5 Pro: Added automatic recovery from extruder docking errors.
-* C5 / C5 Pro: Faster Auto PA and improved restoration of settings after calibration.
 * Fixed 3MF printing. Printing starts after the metadata has been refreshed.
 * Fixed moves during pauses, filament changes and nozzle cleaning. Repeated `PAUSE` commands are ignored.
+* C5 / C5 Pro: Added automatic recovery from extruder docking errors.
+* C5 Pro: Fixed Z-offset reset for the currently installed extruder.
+* C5 / C5 Pro: Fixed filament motion sensor handling during purging, PA calibration, manual tool pickup and print resumption.
+* AD5X: Automatic filament loading no longer starts during a print.
+* AD5X / C5 Pro: The file list and G-code previews update automatically.
+* AD5M / AD5M Pro: Added the alternative Rivet screen (`DISPLAY_OFF RIVET=1`).
+* C5 / C5 Pro: Faster Auto PA and improved restoration of settings after calibration.
+* C5 / C5 Pro: Added the [`RESTORE_T_ACCEL`](Global.md#restore_t_accel) setting for restoring acceleration after a filament change.
+* C5 / C5 Pro: With the stock screen disabled, you can adjust [tool-change speed and acceleration](C5PRO.md#zmod_color), including XY return speed.
+* AD5X / C5 Pro: AFC treats unknown filament type `?` as PLA. Use [`AFC_RESET`](Global.md#afc_reset) to configure when mappings reset.
+* C5 Pro: Added the `AUTOINSERT` option to control automatic filament loading.
+* C5 Pro: Added the `TEMP_WAIT` parameter to `T_IN_ZCOLOR`.
 * The `PLUGINS` menu now prevents enabling incompatible plugins. QuickSwap and NoPoop can be used together.
-* Fixed timezone changes via `SET_TIMEZONE` in both the host system and the Z-Mod environment.
-* Fixed SSH key validation and key display in `ZLINK`.
 * Fixed processing of Input Shaper calibration files.
 * AD5M / AD5X: `UPDATE_MCU` accepts `FORCE=native`, `FORCE=new` and the existing numeric values.
-* AD5X: Automatic filament loading no longer starts during a print.
-* C5 Pro: Added the `AUTOINSERT` option to control automatic filament loading.
-* C5 Pro: Fixed Z-offset reset for the currently installed extruder.
-* C5 Pro: Added the `TEMP_WAIT` parameter to `T_IN_ZCOLOR`.
-* C5 / C5 Pro: Fixed filament motion sensor handling during purging, PA calibration, manual tool pickup and print resumption.
-* AD5X / C5 Pro: The file list and G-code previews update automatically.
-
+* Fixed timezone changes via `SET_TIMEZONE` in both the host system and the Z-Mod environment.
+* Fixed SSH key validation and key display in `ZLINK`.
 * The `recommend` plugin is automatically added to the update manager.
 
 #### Klipper
 
+* AD5M / AD5X: Upgraded from Klipper 13 to 14. The `klipper13` setting migrates to `klippernew` automatically.
+* AD5M / AD5X: Increased the motion planning buffer to reduce the risk of `Timer too close` errors.
+* AD5M / AD5X / C5 Pro: Increased the timing margin for homing and probing. Fixed LED and fan control after system delays.
+* AD5M / AD5X: Fixed startup on N32G455 boards. When starting, Klipper now automatically recovers an MCU left in shutdown.
+* C5 Pro: Fixed a hang when communication with the MCU is lost.
+* C5 Pro: Previously armed endstops are released if homing initialization fails.
+* AD5X: Improved G-code processing through `virtual_sdcard` and fixed version selection for Klipper 14.
 * C5 / C5 Pro: Fixed and sped up the default VFA calibration, improved recovery from errors, and added [vibration graphs (`VFA_GRAPH`)](C5PRO.md#vfa_graph) in Fluidd. The [OpenCreator algorithm](vfa.md) is optional.
 * C5 / C5 Pro: [Temporarily disable VFA compensation](C5PRO.md#vfa_settings).
-* AD5M / AD5X / C5 Pro: Increased the timing margin for homing and probing. Fixed LED and fan control after system delays.
-* AD5M / AD5X: Upgraded from Klipper 13 to 14. The `klipper13` setting migrates to `klippernew` automatically.
-* AD5M / AD5X: Fixed startup on N32G455 boards. When starting, Klipper now automatically recovers an MCU left in shutdown.
-* AD5X: Improved G-code processing through `virtual_sdcard` and fixed version selection for Klipper 14.
 * C5 Pro: New Klipper shapers (`KLIPPER_C5`) are enabled by default.
-* C5 Pro: Previously armed endstops are released if homing initialization fails.
-* C5 Pro: Fixed a hang when communication with the MCU is lost.
+* AD5M / AD5M Pro / AD5X: Added experimental automatic PA calibration without printing a test model (`TEST_PA`, `TEST_PA_EMPTY`). Results must be verified and are not applied automatically. On AD5M / AD5M Pro, check manually whether filament is present in the extruder.
+* C5 Pro: Fixed PID coefficient calculation during `PID_CALIBRATE`.
 * C5 Pro: Macro errors now show the line and cause. Fixed logging after MCU disconnection.
 * C5 Pro: Fixed displayed velocity in Motion Report after a move completes.
-* C5 Pro: Fixed PID coefficient calculation during `PID_CALIBRATE`.
-
-* AD5M / AD5M Pro / AD5X: Added experimental automatic PA calibration without printing a test model (`TEST_PA`, `TEST_PA_EMPTY`). Results must be verified and are not applied automatically.
 
 #### GuppyScreen
 
-* Restored six interface color themes.
-* Updated temperature charts with a dotted grid, adjustable temperature scale and a larger PID chart.
-* Improved extruder controls and enlarged the filament selection buttons on AD5X.
-* Updated fan, acceleration, retraction and LED sliders. Up to five fans fit on one screen.
-* Reduced screen redraws during printing.
-* AD5X: Fixed IFS channel detection.
-* AD5M Pro / C5 Pro: Moved air circulation controls to the Fans screen and highlighted the active mode.
-* Redesigned navigation and the main screens. Stop is always visible, Home shows a clock and sensor tiles, and Print has a file shortcut and an ETA.
-* Simplified Fine Tune, Retract and Limits. Added step selection and resets for Z-offset and PA.
-* Consistent filament colors on Home, Extrude and PID screens. The color strips always show filament colors; temperature chart colors are configurable.
-* The object-exclusion map now fits automatically, supports zoom and one-finger panning, and highlights current and excluded objects. Exclusion confirmation is optional.
 * Blocked unsafe operations while printing or paused; the Resume button is protected against repeated taps.
-* Added confirmed deletion of G-code files, including files in subfolders.
-* Screw adjustment moved to Bed Mesh and shows how far to turn each screw and in which direction.
-* Fixed preservation of absolute and relative coordinate modes during manual moves.
-* Fixed translations of labels, measurement units and sensor names.
-* Fixed thumbnail and file-metadata errors, and the active extruder temperature display on AD5X.
 * On AD5M, GuppyScreen RSS dropped from 12,504 to 6,220 KB (−50% compared with Z-Mod 1.5.1).
+* Reduced screen redraws during printing.
+* Redesigned navigation and the main screens. Stop is always visible, Home shows a clock and sensor tiles, and Print has a file shortcut and an ETA.
+* AD5X: Fixed IFS channel detection.
+* Fixed preservation of absolute and relative coordinate modes during manual moves.
+* Fixed thumbnail and file-metadata errors, and the active extruder temperature display on AD5X.
+* The object-exclusion map now fits automatically, supports zoom and one-finger panning, and highlights current and excluded objects. Exclusion confirmation is optional.
+* Improved extruder controls and enlarged the filament selection buttons on AD5X.
+* Consistent filament colors on Home, Extrude and PID screens. The color strips always show filament colors; temperature chart colors are configurable.
+* Updated fan, acceleration, retraction and LED sliders. Up to five fans fit on one screen.
+* Updated temperature charts with a dotted grid, adjustable temperature scale and a larger PID chart.
+* AD5M Pro / C5 Pro: Moved air circulation controls to the Fans screen and highlighted the active mode.
+* Simplified Fine Tune, Retract and Limits. Added step selection and resets for Z-offset and PA.
+* Screw adjustment moved to Bed Mesh and shows how far to turn each screw and in which direction.
+* Added confirmed deletion of G-code files, including files in subfolders.
 * C5 Pro: Added a Remove tile to detach the extruder from the carriage.
-
-#### Documentation
-
-* The complete Z-Mod manual is available for download as a PDF in four languages.
+* Restored six interface color themes.
+* Fixed translations of labels, measurement units and sensor names.
 
 #### Moonraker
 
-* File scanning no longer blocks Moonraker's event loop. Service and temporary directories are excluded from scans.
+* File scanning no longer blocks Moonraker's event loop. Service and temporary directories are excluded from scans. Fixed errors when files or directories are removed during scanning.
 * Fixed estimated print-time parsing from G-code.
 * GuppyScreen restarts automatically after an update. The new `post_update_gcode` option runs a macro after a web component update.
 
@@ -134,10 +129,18 @@
 
 * `orca_ff` memory usage dropped from 17 to 2 MB on all models.
 
+#### Fluidd
+
+* Updated to version 1.38.1.
+
 #### OrcaSlicer
 
 * Fixed uploading files with Russian and other non-ASCII characters in their names via the local Flashforge API [#17254](https://github.com/OrcaSlicer/OrcaSlicer/pull/17254).
 * Added a Flow Calibration switch before printing on Creator 5 / 5 Pro [#17237](https://github.com/OrcaSlicer/OrcaSlicer/pull/17237).
+
+#### Documentation
+
+* The complete Z-Mod manual is available for download as a PDF in four languages.
 
 **Thanks to everyone who contributed to Z-Mod 1.7.7:**
 
