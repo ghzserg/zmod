@@ -87,6 +87,7 @@
 * C5 / C5 Pro: [Temporarily disable VFA compensation](C5PRO.md#vfa_settings).
 * AD5M / AD5X / C5 Pro: Increased the timing margin for homing and probing. Fixed LED and fan control after system delays.
 * AD5M / AD5X: Upgraded from Klipper 13 to 14. The `klipper13` setting migrates to `klippernew` automatically.
+* AD5M / AD5X: Increased the motion planning buffer to reduce the risk of `Timer too close` errors.
 * AD5M / AD5X: Fixed startup on N32G455 boards. When starting, Klipper now automatically recovers an MCU left in shutdown.
 * AD5X: Improved G-code processing through `virtual_sdcard` and fixed version selection for Klipper 14.
 * C5 Pro: New Klipper shapers (`KLIPPER_C5`) are enabled by default.
@@ -96,7 +97,7 @@
 * C5 Pro: Fixed displayed velocity in Motion Report after a move completes.
 * C5 Pro: Fixed PID coefficient calculation during `PID_CALIBRATE`.
 
-* AD5M / AD5M Pro / AD5X: Added experimental automatic PA calibration without printing a test model (`TEST_PA`, `TEST_PA_EMPTY`). Results must be verified and are not applied automatically.
+* AD5M / AD5M Pro / AD5X: Added experimental automatic PA calibration without printing a test model (`TEST_PA`, `TEST_PA_EMPTY`). Results must be verified and are not applied automatically. On AD5M / AD5M Pro, check manually whether filament is present in the extruder.
 
 #### GuppyScreen
 
@@ -126,9 +127,13 @@
 
 #### Moonraker
 
-* File scanning no longer blocks Moonraker's event loop. Service and temporary directories are excluded from scans.
+* File scanning no longer blocks Moonraker's event loop. Service and temporary directories are excluded from scans. Fixed errors when files or directories are removed during scanning.
 * Fixed estimated print-time parsing from G-code.
 * GuppyScreen restarts automatically after an update. The new `post_update_gcode` option runs a macro after a web component update.
+
+#### Fluidd
+
+* Updated to version 1.38.1.
 
 #### Orca FF
 

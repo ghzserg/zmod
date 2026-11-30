@@ -88,6 +88,7 @@
 	* C5 / C5 Pro: [VFA-Kompensation vorübergehend deaktivieren](C5PRO.md#vfa_settings).
 	* AD5M / AD5X / C5 Pro: Größere Zeitreserve für Homing und Antasten. LED- und Lüftersteuerung nach Systemverzögerungen korrigiert.
 	* AD5M / AD5X: Wechsel von Klipper 13 auf 14. Die Einstellung `klipper13` wird automatisch zu `klippernew` migriert.
+	* AD5M / AD5X: Bewegungspuffer vergrößert, um das Risiko von `Timer too close`-Fehlern zu verringern.
 	* AD5M / AD5X: Start auf Platinen mit N32G455 korrigiert. Beim Start reaktiviert Klipper eine MCU automatisch, wenn sie noch im Shutdown-Zustand ist.
 	* AD5X: G-Code-Verarbeitung über `virtual_sdcard` verbessert und Versionsauswahl für Klipper 14 korrigiert.
 	* C5 Pro: Neue Klipper-Shaper (`KLIPPER_C5`) sind standardmäßig aktiviert.
@@ -97,7 +98,7 @@
 	* C5 Pro: Angezeigte Geschwindigkeit im Motion Report nach Bewegungsende korrigiert.
 	* C5 Pro: Berechnung der PID-Koeffizienten bei `PID_CALIBRATE` korrigiert.
 	
-	* AD5M / AD5M Pro / AD5X: Experimentelle automatische PA-Kalibrierung ohne Druck eines Testmodells hinzugefügt (`TEST_PA`, `TEST_PA_EMPTY`). Das Ergebnis muss überprüft werden und wird nicht automatisch übernommen.
+	* AD5M / AD5M Pro / AD5X: Experimentelle automatische PA-Kalibrierung ohne Druck eines Testmodells hinzugefügt (`TEST_PA`, `TEST_PA_EMPTY`). Das Ergebnis muss überprüft werden und wird nicht automatisch übernommen. Auf AD5M / AD5M Pro muss manuell geprüft werden, ob sich Filament im Extruder befindet.
 	
 	#### GuppyScreen
 	
@@ -127,9 +128,13 @@
 	
 	#### Moonraker
 	
-	* Dateiscans blockieren die Ereignisschleife von Moonraker nicht mehr. Dienst- und temporäre Verzeichnisse werden vom Scan ausgeschlossen.
+	* Dateiscans blockieren die Ereignisschleife von Moonraker nicht mehr. Dienst- und temporäre Verzeichnisse werden vom Scan ausgeschlossen. Fehler beim Löschen von Dateien oder Verzeichnissen während des Scans behoben.
 	* Ermittlung der geschätzten Druckdauer aus G-Code korrigiert.
 	* GuppyScreen startet nach einem Update automatisch neu. Die neue Option `post_update_gcode` führt nach einem Update einer Webkomponente ein Makro aus.
+	
+	#### Fluidd
+	
+	* Auf Version 1.38.1 aktualisiert.
 	
 	#### Orca FF
 	

@@ -87,6 +87,7 @@
 * C5 / C5 Pro: [Dočasné vypnutí kompenzace VFA](C5PRO.md#vfa_settings).
 * AD5M / AD5X / C5 Pro: Zvýšena časová rezerva při homingu a sondování. Opraveno ovládání LED a ventilátorů po prodlevách systému.
 * AD5M / AD5X: Přechod z Klipperu 13 na 14. Nastavení `klipper13` se automaticky převede na `klippernew`.
+* AD5M / AD5X: Zvětšen buffer plánování pohybu pro snížení rizika chyb `Timer too close`.
 * AD5M / AD5X: Opraven start desek s N32G455. Při spuštění Klipper automaticky obnoví MCU, pokud zůstala ve stavu shutdown.
 * AD5X: Zlepšeno zpracování G-code přes `virtual_sdcard` a opraven výběr verze pro Klipper 14.
 * C5 Pro: Nové shapery Klipperu (`KLIPPER_C5`) jsou ve výchozím nastavení zapnuté.
@@ -96,7 +97,7 @@
 * C5 Pro: Opravena zobrazovaná rychlost v Motion Report po ukončení pohybu.
 * C5 Pro: Opraven výpočet koeficientů PID při `PID_CALIBRATE`.
 
-* AD5M / AD5M Pro / AD5X: Přidána experimentální automatická kalibrace PA bez tisku testovacího modelu (`TEST_PA`, `TEST_PA_EMPTY`). Výsledek je nutné ověřit a nepoužije se automaticky.
+* AD5M / AD5M Pro / AD5X: Přidána experimentální automatická kalibrace PA bez tisku testovacího modelu (`TEST_PA`, `TEST_PA_EMPTY`). Výsledek je nutné ověřit a nepoužije se automaticky. Na AD5M / AD5M Pro je nutné ručně ověřit přítomnost filamentu v extruderu.
 
 #### GuppyScreen
 
@@ -126,9 +127,13 @@
 
 #### Moonraker
 
-* Procházení souborů již neblokuje smyčku událostí Moonrakeru. Služební a dočasné adresáře jsou z procházení vyloučeny.
+* Procházení souborů již neblokuje smyčku událostí Moonrakeru. Služební a dočasné adresáře jsou z procházení vyloučeny. Opraveny chyby při odstraňování souborů nebo adresářů během procházení.
 * Opraveno určování odhadované doby tisku z G-code.
 * GuppyScreen se po aktualizaci automaticky restartuje. Nový parametr `post_update_gcode` spustí makro po aktualizaci webové komponenty.
+
+#### Fluidd
+
+* Aktualizováno na verzi 1.38.1.
 
 #### Orca FF
 
