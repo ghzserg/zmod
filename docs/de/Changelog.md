@@ -60,7 +60,7 @@
 	#### Z-Mod
 	
 	* Unterstützung für die Original-Firmware 5.2.0 (AD5M / AD5M Pro) und 2.0.1 (C5 / C5 Pro).
-	* AD5M / AD5M Pro: Alternativen Bildschirm Rivet hinzugefügt (`DISPLAY_OFF RIVET=1`). Danke an @lDOCI.
+	* AD5M / AD5M Pro: Alternativen Bildschirm Rivet hinzugefügt (`DISPLAY_OFF RIVET=1`).
 	* AD5X / C5 Pro: AFC behandelt den unbekannten Filamenttyp `?` als PLA. [`AFC_RESET`](Global.md#afc_reset) legt fest, wann Zuordnungen zurückgesetzt werden.
 	* C5 / C5 Pro: Mit [`RESTORE_T_ACCEL`](Global.md#restore_t_accel) lässt sich die Wiederherstellung der Beschleunigung nach einem Filamentwechsel einstellen.
 	* C5 / C5 Pro: Bei deaktiviertem Originalbildschirm lassen sich [Geschwindigkeit und Beschleunigung beim Werkzeugwechsel](C5PRO.md#zmod_color) sowie die XY-Rückkehrgeschwindigkeit einstellen.
@@ -77,12 +77,14 @@
 	* C5 Pro: Parameter `AUTOINSERT` zur Steuerung des automatischen Filamentladens hinzugefügt.
 	* C5 Pro: Zurücksetzen des Z-Offsets für den eingesetzten Extruder korrigiert.
 	* C5 Pro: Parameter `TEMP_WAIT` in `T_IN_ZCOLOR` hinzugefügt.
-	* C5 / C5 Pro: Steuerung der Filamentbewegungssensoren beim Spülen, bei der PA-Kalibrierung, der manuellen Werkzeugaufnahme und der Druckfortsetzung korrigiert. Danke an @DIEHARDave.
+	* C5 / C5 Pro: Steuerung der Filamentbewegungssensoren beim Spülen, bei der PA-Kalibrierung, der manuellen Werkzeugaufnahme und der Druckfortsetzung korrigiert.
 	* AD5X / C5 Pro: Dateiliste und G-Code-Vorschau werden automatisch aktualisiert.
+	
+	* Das Plugin `recommend` wird automatisch zum Update-Manager hinzugefügt.
 	
 	#### Klipper
 	
-	* C5 / C5 Pro: Standardmäßige VFA-Kalibrierung korrigiert und [Schwingungsdiagramme (`VFA_GRAPH`)](C5PRO.md#vfa_graph) in Fluidd ergänzt. Der [OpenCreator-Algorithmus](vfa.md) ist optional.
+	* C5 / C5 Pro: Standardmäßige VFA-Kalibrierung korrigiert und beschleunigt, Wiederherstellung nach Fehlern verbessert und [Schwingungsdiagramme (`VFA_GRAPH`)](C5PRO.md#vfa_graph) in Fluidd ergänzt. Der [OpenCreator-Algorithmus](vfa.md) ist optional.
 	* C5 / C5 Pro: [VFA-Kompensation vorübergehend deaktivieren](C5PRO.md#vfa_settings).
 	* AD5M / AD5X / C5 Pro: Größere Zeitreserve für Homing und Antasten. LED- und Lüftersteuerung nach Systemverzögerungen korrigiert.
 	* AD5M / AD5X: Wechsel von Klipper 13 auf 14. Die Einstellung `klipper13` wird automatisch zu `klippernew` migriert.
@@ -95,12 +97,20 @@
 	* C5 Pro: Angezeigte Geschwindigkeit im Motion Report nach Bewegungsende korrigiert.
 	* C5 Pro: Berechnung der PID-Koeffizienten bei `PID_CALIBRATE` korrigiert.
 	
+	* AD5M / AD5M Pro / AD5X: Experimentelle automatische PA-Kalibrierung ohne Druck eines Testmodells hinzugefügt (`TEST_PA`, `TEST_PA_EMPTY`). Das Ergebnis muss überprüft werden und wird nicht automatisch übernommen.
+	
 	#### GuppyScreen
 	
+	* Sechs Farbschemata der Oberfläche wiederhergestellt.
+	* Temperaturdiagramme mit gepunktetem Raster, einstellbarer Temperaturskala und größerem PID-Diagramm überarbeitet.
+	* Extrudersteuerung verbessert und Tasten zur Filamentauswahl auf AD5X vergrößert.
+	* Schieberegler für Lüfter, Beschleunigung, Retraktion und Beleuchtung überarbeitet. Bis zu fünf Lüfter passen auf einen Bildschirm.
+	* Weniger Neuzeichnungen der Oberfläche während des Drucks.
+	* AD5X: Erkennung der IFS-Kanäle korrigiert.
 	* AD5M Pro / C5 Pro: Steuerung der Luftzirkulation auf den Lüfterbildschirm verlegt; der aktive Modus wird hervorgehoben.
 	* Navigation und Hauptansichten überarbeitet. Stop ist immer sichtbar. Home zeigt Uhr und Sensorkacheln, Print bietet Zugriff auf Dateien und zeigt die Restzeit.
 	* Fine Tune, Retract und Limits vereinfacht. Schrittweite lässt sich wählen, Z-Offset und PA lassen sich zurücksetzen.
-	* Bei mehreren Extrudern verwenden Kacheln und Temperaturdiagramm standardmäßig die Filamentfarben.
+	* Einheitliche Filamentfarben auf Home, Extrude und PID. Die Farbstreifen zeigen stets die Filamentfarben; die Farben der Temperaturdiagramme sind einstellbar.
 	* Die Karte zum Objektausschluss passt den Maßstab automatisch an, lässt sich zoomen und mit einem Finger verschieben und hebt das aktuelle sowie ausgeschlossene Objekte hervor. Die Bestätigung ist abschaltbar.
 	* Gefährliche Aktionen während Druck oder Pause gesperrt; die Taste Fortsetzen ist vor wiederholtem Tippen geschützt.
 	* Löschen von G-Code-Dateien mit Bestätigung hinzugefügt, auch in Unterordnern.
@@ -117,6 +127,7 @@
 	
 	#### Moonraker
 	
+	* Dateiscans blockieren die Ereignisschleife von Moonraker nicht mehr. Dienst- und temporäre Verzeichnisse werden vom Scan ausgeschlossen.
 	* Ermittlung der geschätzten Druckdauer aus G-Code korrigiert.
 	* GuppyScreen startet nach einem Update automatisch neu. Die neue Option `post_update_gcode` führt nach einem Update einer Webkomponente ein Makro aus.
 	
@@ -129,7 +140,16 @@
 	* Upload von Dateien mit russischen und anderen nicht-ASCII-Zeichen im Dateinamen über die lokale Flashforge-API korrigiert [#17254](https://github.com/OrcaSlicer/OrcaSlicer/pull/17254).
 	* Schalter für die Durchflusskalibrierung vor dem Druck auf Creator 5 / 5 Pro hinzugefügt [#17237](https://github.com/OrcaSlicer/OrcaSlicer/pull/17237).
 	
-	**Besonderer Dank an @mlengle für die neue GuppyScreen-Oberfläche.**
+	**Danke an alle, die zu Z-Mod 1.7.7 beigetragen haben:**
+	
+	* @mlengle
+	* @DIEHARDave
+	* @lDOCI
+	* @Marzipanschwein
+	* @Lexapskov
+	* @ninjamida
+	
+	Besonderer Dank an @mlengle für die neue GuppyScreen-Oberfläche.
 
 ??? note "Version 1.7.6"
 	### Version 1.7.6

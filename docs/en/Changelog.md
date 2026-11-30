@@ -59,7 +59,7 @@
 #### Z-Mod
 
 * Support for stock firmware 5.2.0 (AD5M / AD5M Pro) and 2.0.1 (C5 / C5 Pro).
-* AD5M / AD5M Pro: Added the alternative Rivet screen (`DISPLAY_OFF RIVET=1`). Thanks to @lDOCI.
+* AD5M / AD5M Pro: Added the alternative Rivet screen (`DISPLAY_OFF RIVET=1`).
 * AD5X / C5 Pro: AFC treats unknown filament type `?` as PLA. Use [`AFC_RESET`](Global.md#afc_reset) to configure when mappings reset.
 * C5 / C5 Pro: Added the [`RESTORE_T_ACCEL`](Global.md#restore_t_accel) setting for restoring acceleration after a filament change.
 * C5 / C5 Pro: With the stock screen disabled, you can adjust [tool-change speed and acceleration](C5PRO.md#zmod_color), including XY return speed.
@@ -76,12 +76,14 @@
 * C5 Pro: Added the `AUTOINSERT` option to control automatic filament loading.
 * C5 Pro: Fixed Z-offset reset for the currently installed extruder.
 * C5 Pro: Added the `TEMP_WAIT` parameter to `T_IN_ZCOLOR`.
-* C5 / C5 Pro: Fixed filament motion sensor handling during purging, PA calibration, manual tool pickup and print resumption. Thanks to @DIEHARDave.
+* C5 / C5 Pro: Fixed filament motion sensor handling during purging, PA calibration, manual tool pickup and print resumption.
 * AD5X / C5 Pro: The file list and G-code previews update automatically.
+
+* The `recommend` plugin is automatically added to the update manager.
 
 #### Klipper
 
-* C5 / C5 Pro: Fixed the default VFA calibration and added [vibration graphs (`VFA_GRAPH`)](C5PRO.md#vfa_graph) in Fluidd. The [OpenCreator algorithm](vfa.md) is optional.
+* C5 / C5 Pro: Fixed and sped up the default VFA calibration, improved recovery from errors, and added [vibration graphs (`VFA_GRAPH`)](C5PRO.md#vfa_graph) in Fluidd. The [OpenCreator algorithm](vfa.md) is optional.
 * C5 / C5 Pro: [Temporarily disable VFA compensation](C5PRO.md#vfa_settings).
 * AD5M / AD5X / C5 Pro: Increased the timing margin for homing and probing. Fixed LED and fan control after system delays.
 * AD5M / AD5X: Upgraded from Klipper 13 to 14. The `klipper13` setting migrates to `klippernew` automatically.
@@ -94,12 +96,20 @@
 * C5 Pro: Fixed displayed velocity in Motion Report after a move completes.
 * C5 Pro: Fixed PID coefficient calculation during `PID_CALIBRATE`.
 
+* AD5M / AD5M Pro / AD5X: Added experimental automatic PA calibration without printing a test model (`TEST_PA`, `TEST_PA_EMPTY`). Results must be verified and are not applied automatically.
+
 #### GuppyScreen
 
+* Restored six interface color themes.
+* Updated temperature charts with a dotted grid, adjustable temperature scale and a larger PID chart.
+* Improved extruder controls and enlarged the filament selection buttons on AD5X.
+* Updated fan, acceleration, retraction and LED sliders. Up to five fans fit on one screen.
+* Reduced screen redraws during printing.
+* AD5X: Fixed IFS channel detection.
 * AD5M Pro / C5 Pro: Moved air circulation controls to the Fans screen and highlighted the active mode.
 * Redesigned navigation and the main screens. Stop is always visible, Home shows a clock and sensor tiles, and Print has a file shortcut and an ETA.
 * Simplified Fine Tune, Retract and Limits. Added step selection and resets for Z-offset and PA.
-* On multi-extruder printers, tiles and the temperature chart use filament colors by default.
+* Consistent filament colors on Home, Extrude and PID screens. The color strips always show filament colors; temperature chart colors are configurable.
 * The object-exclusion map now fits automatically, supports zoom and one-finger panning, and highlights current and excluded objects. Exclusion confirmation is optional.
 * Blocked unsafe operations while printing or paused; the Resume button is protected against repeated taps.
 * Added confirmed deletion of G-code files, including files in subfolders.
@@ -116,6 +126,7 @@
 
 #### Moonraker
 
+* File scanning no longer blocks Moonraker's event loop. Service and temporary directories are excluded from scans.
 * Fixed estimated print-time parsing from G-code.
 * GuppyScreen restarts automatically after an update. The new `post_update_gcode` option runs a macro after a web component update.
 
@@ -128,7 +139,16 @@
 * Fixed uploading files with Russian and other non-ASCII characters in their names via the local Flashforge API [#17254](https://github.com/OrcaSlicer/OrcaSlicer/pull/17254).
 * Added a Flow Calibration switch before printing on Creator 5 / 5 Pro [#17237](https://github.com/OrcaSlicer/OrcaSlicer/pull/17237).
 
-**Special thanks to @mlengle for the new GuppyScreen interface.**
+**Thanks to everyone who contributed to Z-Mod 1.7.7:**
+
+* @mlengle
+* @DIEHARDave
+* @lDOCI
+* @Marzipanschwein
+* @Lexapskov
+* @ninjamida
+
+Special thanks to @mlengle for the new GuppyScreen interface.
 
 ### Version 1.7.6
 11.11.2026

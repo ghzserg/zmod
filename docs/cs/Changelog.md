@@ -59,7 +59,7 @@
 #### Z-Mod
 
 * Podpora původního firmwaru 5.2.0 (AD5M / AD5M Pro) a 2.0.1 (C5 / C5 Pro).
-* AD5M / AD5M Pro: Přidána alternativní obrazovka Rivet (`DISPLAY_OFF RIVET=1`). Děkujeme @lDOCI.
+* AD5M / AD5M Pro: Přidána alternativní obrazovka Rivet (`DISPLAY_OFF RIVET=1`).
 * AD5X / C5 Pro: AFC považuje neznámý typ filamentu `?` za PLA. Parametr [`AFC_RESET`](Global.md#afc_reset) určuje, kdy se přiřazení resetují.
 * C5 / C5 Pro: Přidáno nastavení [`RESTORE_T_ACCEL`](Global.md#restore_t_accel) pro obnovení zrychlení po výměně filamentu.
 * C5 / C5 Pro: Při vypnuté původní obrazovce lze nastavit [rychlost a zrychlení výměny nástroje](C5PRO.md#zmod_color) i rychlost návratu v osách XY.
@@ -76,12 +76,14 @@
 * C5 Pro: Přidán parametr `AUTOINSERT` pro řízení automatického zavádění filamentu.
 * C5 Pro: Opraveno vynulování Z-offsetu pro právě nasazený extruder.
 * C5 Pro: Přidán parametr `TEMP_WAIT` do `T_IN_ZCOLOR`.
-* C5 / C5 Pro: Opraveno řízení snímačů pohybu filamentu při proplachování, kalibraci PA, ručním nasazení extruderu a obnovení tisku. Děkujeme @DIEHARDave.
+* C5 / C5 Pro: Opraveno řízení snímačů pohybu filamentu při proplachování, kalibraci PA, ručním nasazení extruderu a obnovení tisku.
 * AD5X / C5 Pro: Seznam souborů a náhledy G-code se aktualizují automaticky.
+
+* Plugin `recommend` se automaticky přidává do správce aktualizací.
 
 #### Klipper
 
-* C5 / C5 Pro: Opravena výchozí kalibrace VFA a do Fluidd přidány [grafy vibrací (`VFA_GRAPH`)](C5PRO.md#vfa_graph). Volitelně lze použít [algoritmus OpenCreator](vfa.md).
+* C5 / C5 Pro: Opravena a zrychlena výchozí kalibrace VFA, zlepšeno zotavení po chybách a do Fluidd přidány [grafy vibrací (`VFA_GRAPH`)](C5PRO.md#vfa_graph). Volitelně lze použít [algoritmus OpenCreator](vfa.md).
 * C5 / C5 Pro: [Dočasné vypnutí kompenzace VFA](C5PRO.md#vfa_settings).
 * AD5M / AD5X / C5 Pro: Zvýšena časová rezerva při homingu a sondování. Opraveno ovládání LED a ventilátorů po prodlevách systému.
 * AD5M / AD5X: Přechod z Klipperu 13 na 14. Nastavení `klipper13` se automaticky převede na `klippernew`.
@@ -94,12 +96,20 @@
 * C5 Pro: Opravena zobrazovaná rychlost v Motion Report po ukončení pohybu.
 * C5 Pro: Opraven výpočet koeficientů PID při `PID_CALIBRATE`.
 
+* AD5M / AD5M Pro / AD5X: Přidána experimentální automatická kalibrace PA bez tisku testovacího modelu (`TEST_PA`, `TEST_PA_EMPTY`). Výsledek je nutné ověřit a nepoužije se automaticky.
+
 #### GuppyScreen
 
+* Obnoveno šest barevných motivů rozhraní.
+* Upraveny teplotní grafy: tečkovaná mřížka, nastavitelná teplotní stupnice a větší graf PID.
+* Vylepšeno ovládání extruderů a zvětšena tlačítka výběru filamentu na AD5X.
+* Upraveny posuvníky ventilátorů, zrychlení, retrakce a osvětlení. Na jednu obrazovku se vejde až pět ventilátorů.
+* Omezeno překreslování rozhraní během tisku.
+* AD5X: Opravena detekce kanálů IFS.
 * AD5M Pro / C5 Pro: Ovládání cirkulace vzduchu přesunuto na obrazovku ventilátorů; aktivní režim je zvýrazněn.
 * Přepracována navigace a hlavní obrazovky. Stop je stále vidět, Home zobrazuje hodiny a dlaždice senzorů a Print nabízí přístup k souborům a odhad zbývajícího času.
 * Zjednodušeny obrazovky Fine Tune, Retract a Limits. Přidána volba kroku a reset Z-offsetu a PA.
-* U tiskáren s více extrudery dlaždice i teplotní graf ve výchozím nastavení používají barvy filamentu.
+* Jednotné zobrazení barev filamentu na obrazovkách Home, Extrude a PID. Barevné proužky vždy ukazují barvu filamentu, barvy teplotních grafů lze nastavit.
 * Mapa vyloučení objektů se automaticky přizpůsobí, podporuje zoom a posun jedním prstem a zvýrazňuje aktuální i vyloučené objekty. Potvrzení lze vypnout.
 * Zakázány nebezpečné akce během tisku a pauzy; tlačítko Pokračovat je chráněno před opakovanými stisky.
 * Přidáno mazání souborů G-code s potvrzením, včetně podsložek.
@@ -116,6 +126,7 @@
 
 #### Moonraker
 
+* Procházení souborů již neblokuje smyčku událostí Moonrakeru. Služební a dočasné adresáře jsou z procházení vyloučeny.
 * Opraveno určování odhadované doby tisku z G-code.
 * GuppyScreen se po aktualizaci automaticky restartuje. Nový parametr `post_update_gcode` spustí makro po aktualizaci webové komponenty.
 
@@ -128,7 +139,16 @@
 * Opraveno nahrávání souborů s ruskými a dalšími ne-ASCII znaky v názvu přes místní API Flashforge [#17254](https://github.com/OrcaSlicer/OrcaSlicer/pull/17254).
 * Přidán přepínač kalibrace průtoku před tiskem na Creator 5 / 5 Pro [#17237](https://github.com/OrcaSlicer/OrcaSlicer/pull/17237).
 
-**Zvláštní poděkování @mlengle za nové rozhraní GuppyScreen.**
+**Děkujeme všem, kteří přispěli k vývoji Z-Mod 1.7.7:**
+
+* @mlengle
+* @DIEHARDave
+* @lDOCI
+* @Marzipanschwein
+* @Lexapskov
+* @ninjamida
+
+Zvláštní poděkování @mlengle za nové rozhraní GuppyScreen.
 
 ### Verze 1.7.6
 11.11.2026
