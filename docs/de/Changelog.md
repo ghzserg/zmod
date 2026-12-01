@@ -59,7 +59,7 @@
 
 	#### Z-Mod
 
-	* Der Parameter `SKIP_LEVELING` wurde aus `START_PRINT` entfernt. Der alte Parameter im G-Code wird ignoriert. Ist kein Bettnetz geladen, wird automatisch eines erstellt.
+	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
 
 ??? note "Version 1.7.7"
 	### Version 1.7.7

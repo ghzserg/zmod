@@ -58,7 +58,7 @@
 
 #### Z-Mod
 
-* Parametr `SKIP_LEVELING` byl odstraněn z `START_PRINT`. Starý parametr v G-code se ignoruje. Pokud není načtena síť podložky, vytvoří se automaticky.
+* Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
 
 ### Verze 1.7.7
 01.12.2026

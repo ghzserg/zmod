@@ -58,7 +58,7 @@
 
 #### Z-Mod
 
-* Removed `SKIP_LEVELING` from `START_PRINT`. The old parameter in G-code is ignored. If no bed mesh is loaded, one is built automatically.
+* Removed `SKIP_LEVELING` from `START_PRINT`.
 
 ### Version 1.7.7
 01.12.2026
