@@ -173,12 +173,16 @@ V tomto příkladu vytváříme síť pro tisk při 80 °C a ukládáme ji pod n
 
 #### Jak použít uloženou síť podložky při tisku?
 
-Aby tiskárna automaticky načetla správnou síť na začátku každého tisku, přidejte do **Start G-code** ve svém sliceru (OrcaSlicer) následující řádky:
+Aby tiskárna automaticky načetla správnou síť na začátku každého tisku, nahraďte celý **Start G-code** ve svém sliceru (OrcaSlicer) následujícím kódem:
+
+Parametr `MESH` musí být na stejném řádku jako `START_PRINT`, nikoli na samostatném řádku.
 
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MESH=80
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Čekej na zahřátí podložky
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Nastav teplotu trysky
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Co se zde děje:**
@@ -191,8 +195,10 @@ M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : 
 Ještě lepší je vytvořit několik sítí pro různé teploty (např. 60, 70, 80, 90, 100, 110) a použít tento startovací kód:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MESH=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Čekej na zahřátí podložky
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Nastav teplotu trysky
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 V tomto případě se načte síť odpovídající teplotě podložky.
@@ -257,8 +263,10 @@ SAVE_ZMOD_DATA PRINT_LEVELING=1
 Můžete použít startovací kód například takto:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Čekej na zahřátí podložky
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Nastav teplotu trysky
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Důležité pro použití nativní obrazovky:** Pokud chcete spustit měření sítě podložky z nativní obrazovky, musíte přejít do menu:
