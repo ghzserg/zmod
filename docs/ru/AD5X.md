@@ -309,9 +309,7 @@ SET_EXTRUDER_SLOT SLOT=1
 
 **Главный вывод:** Если хотите меньше отходов — начните с уменьшения чисел **`filament_drop_length`** и **`filament_drop_length_add`** для вашего пластика. Не забывайте сохранять файл после изменений!
 
----
-
-#### **Очистка под управлением слайсера**
+## **Очистка под управлением слайсера**
 
 Существует возможность передать управление очисткой слайсеру, используя другие значения параметра `USE_TRASH_ON_PRINT` вместо значения по умолчанию (1).
 
@@ -341,8 +339,8 @@ SET_EXTRUDER_SLOT SLOT=1
 
 Профили принтеров, настроенные для очистки под управлением слайсера, доступны для:
 
- - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/orcaslicer)
- - [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/bambustudio). 
+- [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
+- [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
 Эти профили близки к стандартным профилям AD5X, за исключением:
 

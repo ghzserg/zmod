@@ -319,9 +319,7 @@ For these settings to work, you need to **disable the printer's native display**
 
 **Key takeaway:** To reduce waste, start by decreasing **`filament_drop_length`** and **`filament_drop_length_add`** for your material. Don’t forget to save the file after changes!
 
----
-
-#### **Slicer-controlled purge**
+## **Slicer-controlled purge**
 
 It is possible to have the slicer control the purge instead by using other USE_TRASH_ON_PRINT settings, instead of the default value (1).
 
@@ -351,8 +349,8 @@ When using OrcaSlicer, options such as "Purge to infill" cannot be used in this 
 
 Printer profiles set up for slicer-controlled purge are available for 
 
-- [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/orcaslicer)
-- [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/bambustudio).
+- [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
+- [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
 These profiles are close to the stock AD5X profiles except for:
   

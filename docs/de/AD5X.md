@@ -320,9 +320,7 @@ Damit diese Einstellungen funktionieren, müssen Sie **den nativen Bildschirm de
 !!! info "**Wichtig:**"
 	Um Abfall zu reduzieren, verringern Sie zunächst die Werte für **`filament_drop_length`** und **`filament_drop_length_add`** für Ihr Material. Vergessen Sie nicht, die Datei nach den Änderungen zu speichern!
 
----
-
-#### **Slicer-gesteuerte Reinigung (Purge)**
+## **Slicer-gesteuerte Reinigung (Purge)**
 
 Die Reinigung kann stattdessen vom Slicer gesteuert werden, indem man für `USE_TRASH_ON_PRINT` einen anderen Wert als den Standardwert `1` verwendet.
 
@@ -352,8 +350,8 @@ Bei der Verwendung von OrcaSlicer können Optionen wie **"In Infill reinigen"** 
 
 Druckerprofile, die für die Slicer-gesteuerte Reinigung eingerichtet sind, stehen zur Verfügung.
 
-- [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/orcaslicer) 
-- [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/bambustudio)  
+- [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
+- [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
 Diese Profile entsprechen weitgehend den Standard-AD5X-Profilen, mit folgenden Ausnahmen:
 

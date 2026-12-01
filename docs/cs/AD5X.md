@@ -318,9 +318,7 @@ Aby tato nastavení fungovala, musíte **vypnout nativní obrazovku tiskárny** 
 
 **Důležité:** Chcete-li snížit odpad, začněte snížením **`filament_drop_length`** a **`filament_drop_length_add`** pro váš materiál. Nezapomeňte po změnách soubor uložit!
 
----
-
-#### **Čištění řízené slicerem (Slicer-controlled purge)**
+## **Čištění řízené slicerem (Slicer-controlled purge)**
 
 Čištění může místo tiskárny řídit slicer, pokud pro `USE_TRASH_ON_PRINT` použijete jinou hodnotu než výchozí `1`.
 
@@ -348,7 +346,7 @@ Při použití OrcaSliceru nelze v tomto režimu použít volby jako „Čiště
 
 ##### Profily tiskáren
 
-Profily tiskáren nastavené pro čištění řízené slicerem jsou k dispozici pro [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/orcaslicer) a [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/bambustudio). Tyto profily se blíží výchozím profilům AD5X s výjimkou:
+Profily tiskáren nastavené pro čištění řízené slicerem jsou k dispozici pro - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer) a [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio). Tyto profily se blíží výchozím profilům AD5X s výjimkou:
 - Přidány všechny vlastní gcode Z-Mod, včetně příslušného gcode pro výměnu filamentu pro USE_TRASH_ON_PRINT=2
 - Povoleno „Čištění v čisticí věži“ (pouze OrcaSlicer)
 - Automaticky nastaví správnou hodnotu USE_TRASH_ON_PRINT na začátku tisku
