@@ -297,7 +297,7 @@ Parameter `PRINT_LEVELING`:
 
 - Damit der native Bildschirm das Bettnetz messen kann, gehen Sie im Menü des Druckerbildschirms zu ```Einstellungen``` :arrow_right:```WLAN-Symbol``` :arrow_right:```Netzwerkmodus``` und aktivieren Sie den Schieberegler ```Nur lokale Netzwerke```.
 
-- Wenn diese Option aktiviert ist, werden alle START_PRINT-Parameter, die sich auf die Erstellung/Verwendung eines Bettnetzes beziehen, ignoriert (FORCE_LEVELING, FORCE_KAMP, SKIP_LEVELING, MESH).
+- Wenn diese Option aktiviert ist, werden alle START_PRINT-Parameter, die sich auf die Erstellung/Verwendung eines Bettnetzes beziehen, ignoriert (FORCE_LEVELING, FORCE_KAMP, MESH).
 
 Parameter `USE_KAMP`:
 
@@ -316,7 +316,6 @@ Wenn Sie die globalen Parameter *(SAVE_ZMOD_DATA PRINT_LEVELING=0)* nicht verwen
 
 - FORCE_LEVELING - erzwingt den Aufbau eines Bettnetzes, True - aufbauen, False - nicht aufbauen (False)
 - FORCE_KAMP - Aufbau eines adaptiven Bettnetzes, True - ja, False - nein (False).
-- SKIP_LEVELING - unter keiner Bedingung ein Bettnetz aufbauen. Stärker als FORCE_KAMP und FORCE_LEVELING (False)
 - MESH - Name des zu ladenden Bettnetzes; wenn nicht angegeben, wird nichts geladen; existiert es nicht, wird es erstellt ("").
 
 !!! warning "Warnung"
@@ -345,9 +344,8 @@ SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 Algorithmus der Bettnetz-Messung im Makro [START_PRINT](/de/Main/#start_print):
 
 1. Wenn MESH nicht leer ist, wird das Netz mit dem im Parameter MESH angegebenen Namen geladen
-2. Wenn `SKIP_LEVELING=True`, wird das Bettnetz unter keinen Umständen gemessen
-3. Andernfalls, wenn `FORCE_KAMP=True` gesetzt ist, wird KAMP erstellt.
-4. Andernfalls, wenn kein Bettnetz geladen ist (der native Bildschirm lädt immer das Netz `MESH_DATA`) oder wenn `FORCE_LEVELING=True`, wird ein Bettnetz erstellt, aber nicht gespeichert.
+2. Wenn `FORCE_KAMP=True` gesetzt ist, wird KAMP erstellt.
+3. Andernfalls, wenn kein Bettnetz geladen ist (der native Bildschirm lädt immer das Netz `MESH_DATA`) oder wenn `FORCE_LEVELING=True`, wird ein Bettnetz erstellt, aber nicht gespeichert.
 
 ---
 

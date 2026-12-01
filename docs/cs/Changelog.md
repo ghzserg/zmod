@@ -1,6 +1,7 @@
 # Changelog
 
 - [Historie verzí](#historie-verzí)
+      - [Verze 1.7.8](#verze-178)
       - [Verze 1.7.7](#verze-177)
       - [Verze 1.7.6](#verze-176)
       - [Verze 1.7.5](#verze-175)
@@ -52,6 +53,12 @@
 ---
 
 ## Historie verzí
+
+### Verze 1.7.8
+
+#### Z-Mod
+
+* Parametr `SKIP_LEVELING` byl odstraněn z `START_PRINT`. Starý parametr v G-code se ignoruje. Pokud není načtena síť podložky, vytvoří se automaticky.
 
 ### Verze 1.7.7
 01.12.2026
