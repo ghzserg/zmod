@@ -281,7 +281,7 @@ In Fluidd, open `mod_data/user.cfg` and add the options you want under a single 
 | `t_return_speed` | `500` | XY return after a tool change with the native screen disabled, mm/s. |
 | `plate_z` | `0.061` | Z correction for plate thickness, mm. |
 
-In OrcaSlicer, “Sync filament” is available when connected via [Octo/Klipper](/Recommendations/#send-files-via-octoklipper-for-printing) (Moonraker) or FlashForge.
+In OrcaSlicer, “Sync filament” is available when connected via [Octo/Klipper](/Recommendations/#send-files-via-octoklipper-for-printing) with the `Moonraker` printer agent.
 
 Auto PA uses steps of 0.005. Disable the native screen to add or hide filament types. The example adds the `NEWTYPE` type.
 

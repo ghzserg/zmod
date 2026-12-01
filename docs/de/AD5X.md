@@ -438,7 +438,7 @@ Die Beschriftung `_transparent` wird auf den Schaltflächen angezeigt.
 
 Damit diese Einstellungen funktionieren, müssen Sie **den nativen Bildschirm des Druckers** mit dem Makro `DISPLAY_OFF` deaktivieren.
 
-Der Parameter `orca_lanes` veröffentlicht die IFS-Slots in der Moonraker-Datenbank. OrcaSlicer liest von dort Farbe und Typ des Filaments für die Schaltfläche „Filament synchronisieren“, wenn der Drucker über [Octo/Klipper](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper) (Agent `Moonraker`) oder über den Typ `FlashForge` hinzugefügt wurde.
+Der Parameter `orca_lanes` veröffentlicht die IFS-Slots in der Moonraker-Datenbank. OrcaSlicer liest von dort Farbe und Typ des Filaments für die Schaltfläche „Filament synchronisieren“, wenn der Drucker über [Octo/Klipper](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper) mit dem Printer Agent `Moonraker` hinzugefügt wurde.
 
 - `True` - Slots veröffentlichen (Standard)
 - `False` - nicht veröffentlichen
