@@ -268,7 +268,7 @@ In Fluidd, open `mod_data/user.cfg` and add the options you want under a single 
 | `pa_min` | `0.010` | Lower Auto PA limit, at least 0.01. |
 | `pa_max` | `0.040` | Upper Auto PA limit, 0.02–0.100 and at least `pa_min`. |
 | `pa_count` | `3` | Number of Auto PA passes, from 1 to 10. |
-| `orca_lanes` | `True` | Publish filament color and type to Moonraker for OrcaSlicer. Requires the native screen to be disabled. Publishing is skipped when HelixScreen manages colors. |
+| `orca_lanes` | `True` | Publish filament color and type to Moonraker for OrcaSlicer. Requires the native screen to be disabled. Publishing is skipped when HelixScreen manages colors. Sync requires the `Moonraker` printer agent. |
 | `filament_TYPE` | depends on type | Purging temperature for type `TYPE`, in °C. Loading uses +30 °C and standby uses −100 °C relative to this value. |
 | `hide_filament_types` | empty | Comma-separated types to hide from the selection menu. |
 | `retry` | `5` | Number of pickup or docking attempts. |

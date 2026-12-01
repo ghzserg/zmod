@@ -157,7 +157,7 @@ Zvláštní poděkování @mlengle za nové rozhraní GuppyScreen.
 11.11.2026
 
 * AD5X / Creator 5 / Creator 5 Pro: nový globální parametr [ORCA_FF](/cs/Global/#orca_ff) — emulátor nativní obrazovky. Cívky pro barvy se vybírají přímo ve sliceru při odeslání k tisku, ne v nabídce Fluidd. Funguje i s Flash Studiem (typ hostitele `FlashForge`)
-* AD5X / Creator 5 Pro: [synchronizace filamentu s OrcaSlicerem](/cs/AD5X/#synchronizace-filamentu-s-orcaslicerem) — sloty se publikují do Moonrakeru (parametr `orca_lanes`), tlačítko „Synchronizovat filament“ přebírá barvy a typy filamentu
+* AD5X / Creator 5 Pro: [synchronizace filamentu s OrcaSlicerem](/cs/AD5X/#synchronizace-filamentu-s-orcaslicerem) — sloty se publikují do Moonrakeru (parametr `orca_lanes`), tlačítko „Synchronizovat filament“ přebírá barvy a typy filamentu; v OrcaSliceru je nutný agent `Moonraker`
 * AD5X / Creator 5 Pro: [panel AFC](/cs/Global/#afc) je zabudován do Z-Mod: sloty, barva, typ a cívky Spoolman ve Fluidd a Mainsail, okno výběru lane před tiskem. Plugin zmod_afclite byl odstraněn, jeho nastavení, cívky a hmotnosti se převedou automaticky. Děkujeme @DIEHARDave za plugin zmod_afclite a opravy panelu
 * AD5M / AD5M Pro: [zrychlení eMMC](/cs/FAQ/#zrychlení-emmc-na-ad5m--ad5m-pro) — režim HS52 na 50 MHz, čtení zhruba 2krát rychlejší (~11 → ~22 MB/s). Volitelně DDR52 — až ~44 MB/s
 * AD5M / AD5M Pro: [+7 MB operační paměti](/cs/FAQ/#paměť-ram-navíc-extra_ram) (extra_ram). Metodu navrhl @mlengle
