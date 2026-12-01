@@ -21,7 +21,6 @@ Ersetzt den standardmäßigen Start-G-Code.
 - `BED_TEMP` - Heizbetttemperatur (80)
 - `MESH` - Name des zu ladenden Bettnetzprofils (leer = kein Netz wird geladen; existiert das Profil nicht, wird es erstellt).
 - `FORCE_LEVELING` - Bettnivellierung erzwingen (Standard: `False`)
-- `SKIP_LEVELING` - Die Nivellierung des Bettes wird vollständig übersprungen (überschreibt `FORCE_KAMP`/`FORCE_LEVELING`, Standardwert: `False`).
 - `FORCE_KAMP` - Adaptives Bettnetz erstellen (KAMP, Standard: `False`).
   *Es wird empfohlen, `SAVE_ZMOD_DATA CLEAR=LINE_PURGE` hinzuzufügen, damit die Reinigung im KAMP-Bereich erfolgt.*
 
@@ -128,10 +127,11 @@ SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 
 #### Bettnivellierungslogik:
 
+Bei `PRINT_LEVELING=0`:
+
 1. Falls angegeben, wird ein Netz aus `MESH` geladen.
-2. Die Nivellierung wird übersprungen, wenn `SKIP_LEVELING = True`.
-3. Falls `FORCE_KAMP = True`, wird ein KAMP-Netz erstellt.
-4. Andernfalls wird ein vollständiges Netz erstellt, falls kein Netz geladen ist (der native Bildschirm lädt immer `MESH_DATA`) oder `FORCE_LEVELING = True`. Das Netz selbst wird nicht gespeichert.
+2. Falls `FORCE_KAMP = True`, wird ein KAMP-Netz erstellt.
+3. Andernfalls wird ein vollständiges Netz erstellt, falls kein Netz geladen ist (der native Bildschirm lädt immer `MESH_DATA`) oder `FORCE_LEVELING = True`. Das Netz selbst wird nicht gespeichert.
 
 ---
 

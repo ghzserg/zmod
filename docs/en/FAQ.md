@@ -286,7 +286,7 @@ To activate this function, configure once the macro [SAVE_ZMOD_DATA](/Global/#sa
 
 - For bed mesh probing from the native screen to work, go to `Settings` -> `Wi-Fi icon` -> `Network mode` -> enable the `Local networks only` slider via the printer screen menu.
 
-- When this option is enabled, all START_PRINT parameters related to creating/using a bed mesh (FORCE_LEVELING, FORCE_KAMP, SKIP_LEVELING, MESH) will be ignored.
+- When this option is enabled, all START_PRINT parameters related to creating/using a bed mesh (FORCE_LEVELING, FORCE_KAMP, MESH) will be ignored.
 
 Parameter `USE_KAMP`:
 
@@ -306,7 +306,6 @@ If you do not want to use the global parameters *(SAVE_ZMOD_DATA PRINT_LEVELING=
 
 - FORCE_LEVELING - force building a bed mesh; True - build, False - do not build (False)
 - FORCE_KAMP - build an adaptive bed mesh; True - yes, False - no (False)
-- SKIP_LEVELING - never build a bed mesh under any condition. Stronger than FORCE_KAMP and FORCE_LEVELING (False)
 - MESH - name of the bed mesh to load; if not specified, nothing is loaded; if it does not exist, it is created ("")
 
 Examples:
@@ -332,9 +331,8 @@ SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 Bed mesh algorithm in the macro [START_PRINT](/Main/#start_print):
 
 1. If MESH is not empty, the map with the name specified in the MESH parameter is loaded.
-2. If `SKIP_LEVELING=True`, the bed mesh is never probed.
-3. Otherwise, if `FORCE_KAMP=True` is set, KAMP is probed.
-4. Otherwise, if no bed mesh is loaded (the native screen always loads the `MESH_DATA` mesh) or if `FORCE_LEVELING=True`, the bed mesh is built, but it is not saved.
+2. If `FORCE_KAMP=True` is set, KAMP is probed.
+3. Otherwise, if no bed mesh is loaded (the native screen always loads the `MESH_DATA` mesh) or if `FORCE_LEVELING=True`, the bed mesh is built, but it is not saved.
 
 ---
 

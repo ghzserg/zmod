@@ -3,6 +3,7 @@
 ??? note "Änderungsprotokolle"
 
 	- [Versionsgeschichte](#änderungsprotokolle-ausführlich)
+		- [Version 1.7.8](#version-178)
 		- [Version 1.7.7](#version-177)
 		- [Version 1.7.6](#version-176)
 		- [Version 1.7.5](#version-175)
@@ -52,6 +53,13 @@
 		- [Version 0.0.9](#version-009)
 
 ## Änderungsprotokolle ausführlich
+
+??? note "Version 1.7.8"
+	### Version 1.7.8
+
+	#### Z-Mod
+
+	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
 
 ??? note "Version 1.7.7"
 	### Version 1.7.7
