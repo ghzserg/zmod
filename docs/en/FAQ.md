@@ -188,6 +188,7 @@ If using the native screen, no changes are needed.
 For operation without the native screen/Guppy (Helixscreen) (also recommended with the screen), replace the entire start code with:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
@@ -313,15 +314,19 @@ Examples:
 Probing the full bed mesh:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_LEVELING=True
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 Probing the adaptive bed mesh:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_KAMP=True
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 Bed mesh algorithm in the macro [START_PRINT](/Main/#start_print):
