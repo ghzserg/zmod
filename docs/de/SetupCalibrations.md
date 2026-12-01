@@ -181,13 +181,16 @@ In diesem Beispiel erstellen wir ein Netz zum Drucken bei 80 °C Betttemperatur 
 
 #### Wie verwende ich das gespeicherte Netz beim Drucken?
 
-Damit der Drucker zu Beginn jedes Druckvorgangs automatisch das richtige Netz lädt, fügen Sie die folgenden Zeilen in den **Start-G-Code** von OrcaSlicer ein:
+Damit der Drucker zu Beginn jedes Druckvorgangs automatisch das richtige Netz lädt, ersetzen Sie den gesamten **Start-G-Code** in OrcaSlicer durch folgenden Code:
+
+Der Parameter `MESH` muss in derselben Zeile wie `START_PRINT` stehen, nicht in einer separaten Zeile.
 
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MESH=80
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Warten auf Aufwärmen des Bettes
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}  T[initial_extruder]; Düsentemperatur einstellen
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Düsentemperatur einstellen
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Was bedeutet das?**
@@ -203,7 +206,8 @@ Noch besser: Erstellen Sie mehrere Netze für jede Temperatur (60, 70, 80, 90, 1
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MESH=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Warten auf Aufwärmen des Bettes
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}; Düsentemperatur einstellen
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Düsentemperatur einstellen
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 In diesem Fall wird das Bettnetz geladen, das der Betttemperatur entspricht.
@@ -276,7 +280,8 @@ Der Startcode kann wie folgt verwendet werden:
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Warten auf Aufwärmen des Bettes
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}; Düsentemperatur einstellen
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Düsentemperatur einstellen
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 !!! warning "Wichtig"
