@@ -192,6 +192,10 @@ Legt fest, ob beim Druckstart die automatische Zuordnung von Werkzeugwechselbefe
 - 0 (deaktivieren), 
 - 1 (aktivieren).
 
+Beim AD5X mit IFS und beim Creator 5 / Creator 5 Pro werden bei `AUTO_ASSIGN_COLORS=0` ohne explizite Zuordnung die Werkzeuge `T0`, `T1` usw. standardmäßig der Reihe nach den belegten Slots (Druckköpfen) zugeordnet. Leere Slots werden übersprungen. Gibt es mehr Werkzeuge als belegte Slots, wird der letzte belegte Slot verwendet. Der Werkzeugindex in der Datei entspricht nicht unbedingt der physischen Slotnummer. Sind beispielsweise nur die Slots 2 und 4 belegt, wird `T0` Slot 2 und `T1` Slot 4 zugeordnet.
+
+Für die Zuordnung nach Farbe und Material aktivieren Sie den Dateiscan und die automatische Zuordnung (`SCAN_FILE_COLORS=1 AUTO_ASSIGN_COLORS=1`) oder legen Sie die Zuordnung manuell fest.
+
 Diese Einstellung gilt auch für Drucke, die im leisen Modus gestartet werden. Sie können die automatische Materialzuordnung so konfigurieren, dass der Druckvorgang bei bestimmten Fehlern abgebrochen wird: 
 
 - 2 (Abbruch, wenn Materialien nicht zugeordnet werden können; Farbabweichungen sind zulässig), 

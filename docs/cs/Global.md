@@ -160,6 +160,10 @@ Příklad: `SAVE_ZMOD_DATA COLOR_MENU_1_BASED=1`
 
 Určuje, zda se při zahájení tisku automaticky přiřadí příkazů pro změnu nástroje (T0, T1 atd.) k fyzickému filamentu zavedenému ve vašem IFS. Pokud jste nepovolili tichý režim, nabídka výběru barvy se stále objeví; toto nastavení ovlivňuje pouze předvybrané hodnoty: 0 (vypnout), 1 (zapnout)
 
+U AD5X s IFS a Creator 5 / Creator 5 Pro se při `AUTO_ASSIGN_COLORS=0` bez výslovně zadaného přiřazení nástroje `T0`, `T1` atd. ve výchozím stavu postupně přiřazují k obsazeným slotům (tiskovým hlavám). Prázdné sloty se přeskakují. Pokud je nástrojů více než obsazených slotů, použije se poslední obsazený slot. Index nástroje v souboru nemusí odpovídat fyzickému číslu slotu. Pokud jsou například obsazené pouze sloty 2 a 4, `T0` se přiřadí ke slotu 2 a `T1` ke slotu 4.
+
+Pro přiřazování podle barvy a materiálu zapněte prohledávání souboru a automatické přiřazování (`SCAN_FILE_COLORS=1 AUTO_ASSIGN_COLORS=1`) nebo zadejte přiřazení ručně.
+
 Toto nastavení se bude vztahovat i na tisky spuštěné v tichém režimu. Můžete ho nakonfigurovat tak, aby přerušil tisk, pokud se vyskytnou určité chyby s automatickým přiřazením: 2 (přerušit, pokud nelze spárovat materiál; nesoulad barev povolit), 30 (přerušit při jakýchkoli problémech)
 
 Pro vlastní hodnoty pro chybové stavy v tichém režimu sečtěte následující hodnoty, abyste určili správné nastavení:

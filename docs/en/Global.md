@@ -158,6 +158,10 @@ Example: `SAVE_ZMOD_DATA COLOR_MENU_1_BASED=1`
 
 Determines whether to attempt automatic mapping of toolchange commands (T0, T1, etc) to physical filament loaded in your IFS when starting a print. Unless you have enabled silent mode, the color selection menu will still appear; this setting only affects the default selections: 0 (disable), 1 (enable)
 
+On AD5X with IFS and Creator 5 / Creator 5 Pro, when `AUTO_ASSIGN_COLORS=0` and no explicit mapping is provided, tools `T0`, `T1`, etc. are assigned to loaded slots (heads) in sequence by default. Empty slots are skipped. If there are more tools than loaded slots, the last loaded slot is used. A tool index in the file does not necessarily correspond to the physical slot number. For example, if only slots 2 and 4 are loaded, `T0` is assigned to slot 2 and `T1` to slot 4.
+
+To match by color and material, enable file scanning and automatic mapping (`SCAN_FILE_COLORS=1 AUTO_ASSIGN_COLORS=1`), or specify the mapping manually.
+
 This setting will also apply to prints started in silent mode. You can configure it to abort the print if certain errors arise with the auto-assignment: 2 (abort if any materials cannot be matched, allow color mismatches), 30 (abort on any issues)
 
 For custom values for error conditions in silent mode, add the following values together to determine the right setting:
