@@ -280,7 +280,7 @@ Diese Einstellungen gelten nur bei deaktiviertem Originalbildschirm (`DISPLAY_OF
 | `t_return_speed` | `500` | XY-Rückfahrt nach dem Werkzeugwechsel bei deaktiviertem Originalbildschirm, mm/s. |
 | `plate_z` | `0.061` | Z-Korrektur für die Plattenstärke, mm. |
 
-In OrcaSlicer ist „Filament synchronisieren“ bei einer Verbindung über [Octo/Klipper](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper) (Moonraker) oder FlashForge verfügbar.
+In OrcaSlicer ist „Filament synchronisieren“ bei einer Verbindung über [Octo/Klipper](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper) mit dem Printer Agent `Moonraker` verfügbar.
 
 Die Schrittweite für Auto PA beträgt 0.005. Zum Hinzufügen oder Ausblenden von Filamenttypen muss der Originalbildschirm deaktiviert sein. Das Beispiel fügt den Typ `NEWTYPE` hinzu.
 

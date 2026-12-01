@@ -148,6 +148,7 @@
     Необходимо переключиться на протокол `Octo/Klipper`:
 
       - Протокол: `Octo/Klipper`
+      - Сетевой агент: `Moonraker`
 
     Для Creator 5 / Creator 5 Pro / AD5X:
     

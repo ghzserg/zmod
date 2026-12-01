@@ -280,7 +280,7 @@ Ve Fluidd otevřete `mod_data/user.cfg` a přidejte požadované volby do jedné
 | `t_return_speed` | `500` | Návrat po XY po výměně nástroje s vypnutou originální obrazovkou, mm/s. |
 | `plate_z` | `0.061` | Korekce Z pro tloušťku desky, mm. |
 
-V OrcaSliceru je tlačítko „Synchronizovat filament“ dostupné při připojení přes [Octo/Klipper](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper) (Moonraker) nebo FlashForge.
+V OrcaSliceru je tlačítko „Synchronizovat filament“ dostupné při připojení přes [Octo/Klipper](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper) s agentem `Moonraker`.
 
 Krok Auto PA je 0.005. Pro přidání nebo skrytí typů filamentu vypněte originální obrazovku. Ukázka přidává typ `NEWTYPE`.
 

@@ -439,7 +439,7 @@ The text ```_transparent``` will be displayed on buttons.
 
 For these settings to work, you need to **disable the printer’s native screen** using the `DISPLAY_OFF` macro.
 
-The `orca_lanes` parameter publishes the IFS slots to the Moonraker database. OrcaSlicer reads filament color and type from there for the "Sync filament" button when the printer is added via [Octo/Klipper](/Recommendations/#send-files-via-octoklipper-for-printing) (agent `Moonraker`) or via the `FlashForge` type.
+The `orca_lanes` parameter publishes the IFS slots to the Moonraker database. OrcaSlicer reads filament color and type from there for the "Sync filament" button when the printer is added via [Octo/Klipper](/Recommendations/#send-files-via-octoklipper-for-printing) with the `Moonraker` printer agent.
 
 - `True` - publish slots (default)
 - `False` - do not publish

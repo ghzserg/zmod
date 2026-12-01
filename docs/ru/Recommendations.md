@@ -127,6 +127,7 @@ Igor Polunovskiy
 В Orca. Щелкнуть по значку Wifi рядом с принтером:
 
 - Протокол: `Octo/Klipper`
+- Сетевой агент: `Moonraker`
 
 Для Creator 5 / Creator 5 Pro / AD5X:
 

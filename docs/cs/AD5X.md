@@ -431,7 +431,7 @@ Text `_průhledná` se zobrazí na tlačítkách.
 
 Aby tato nastavení fungovala, je třeba **vypnout nativní obrazovku tiskárny** pomocí makra `DISPLAY_OFF`.
 
-Parametr `orca_lanes` publikuje sloty IFS do databáze Moonrakeru. OrcaSlicer z ní bere barvu a typ filamentu pro tlačítko „Synchronizovat filament“, pokud je tiskárna přidána přes [Octo/Klipper](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper) (agent `Moonraker`) nebo přes typ `FlashForge`.
+Parametr `orca_lanes` publikuje sloty IFS do databáze Moonrakeru. OrcaSlicer z ní bere barvu a typ filamentu pro tlačítko „Synchronizovat filament“, pokud je tiskárna přidána přes [Octo/Klipper](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper) s agentem `Moonraker`.
 
 - `True` - publikovat sloty (výchozí)
 - `False` - nepublikovat
