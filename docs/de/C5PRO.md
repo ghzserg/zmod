@@ -267,7 +267,7 @@ Diese Einstellungen gelten nur bei deaktiviertem Originalbildschirm (`DISPLAY_OF
 | `pa_min` | `0.010` | Untere Grenze für Auto PA, mindestens 0.01. |
 | `pa_max` | `0.040` | Obere Grenze für Auto PA, 0.02–0.100 und mindestens `pa_min`. |
 | `pa_count` | `3` | Anzahl der Auto-PA-Durchgänge, 1 bis 10. |
-| `orca_lanes` | `True` | Filamentfarbe und -typ für OrcaSlicer in Moonraker veröffentlichen. Erfordert einen deaktivierten Originalbildschirm. Verwaltet HelixScreen die Farben, entfällt die Veröffentlichung. |
+| `orca_lanes` | `True` | Filamentfarbe und -typ für OrcaSlicer in Moonraker veröffentlichen. Erfordert einen deaktivierten Originalbildschirm. Verwaltet HelixScreen die Farben, entfällt die Veröffentlichung. Die Synchronisierung erfordert den Printer Agent `Moonraker`. |
 | `filament_TYPE` | je nach Typ | Spültemperatur für den Typ `TYPE` in °C. Beim Laden wird der Wert um 30 °C erhöht, im Standby um 100 °C gesenkt. |
 | `hide_filament_types` | leer | Durch Kommas getrennte Filamenttypen, die im Auswahlmenü ausgeblendet werden. |
 | `retry` | `5` | Anzahl der Versuche beim Aufnehmen oder Andocken. |

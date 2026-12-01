@@ -159,7 +159,7 @@
 	11.11.2026
 
 	* AD5X / Creator 5 / Creator 5 Pro: neuer globaler Parameter [ORCA_FF](/de/Global/#orca_ff) – Emulator des nativen Bildschirms. Die Spulen für die Farben werden direkt im Slicer beim Senden zum Druck gewählt, nicht im Fluidd-Menü. Funktioniert auch mit Flash Studio (Host-Typ `FlashForge`)
-	* AD5X / Creator 5 Pro: [Filament-Synchronisierung mit OrcaSlicer](/de/AD5X/#filament-synchronisierung-mit-orcaslicer-ad5x) – die Slots werden in Moonraker veröffentlicht (Parameter `orca_lanes`), die Schaltfläche „Filament synchronisieren“ übernimmt Farben und Filamenttypen
+	* AD5X / Creator 5 Pro: [Filament-Synchronisierung mit OrcaSlicer](/de/AD5X/#filament-synchronisierung-mit-orcaslicer-ad5x) – die Slots werden in Moonraker veröffentlicht (Parameter `orca_lanes`), die Schaltfläche „Filament synchronisieren“ übernimmt Farben und Filamenttypen; in OrcaSlicer ist der Printer Agent `Moonraker` erforderlich
 	* AD5X / Creator 5 Pro: das [AFC-Panel](/de/Global/#afc) ist in Z-Mod integriert: Slots, Farbe, Typ und Spoolman-Spulen in Fluidd und Mainsail, Lane-Auswahlfenster vor dem Druck. Das Plugin zmod_afclite wurde entfernt, seine Einstellungen, Spulen und Gewichte werden automatisch übernommen. Danke an @DIEHARDave für das Plugin zmod_afclite und die Panel-Korrekturen
 	* AD5M / AD5M Pro: [eMMC-Beschleunigung](/de/FAQ/#emmc-beschleunigung-beim-ad5m--ad5m-pro) – Modus HS52 mit 50 MHz, Lesen etwa 2-mal schneller (~11 → ~22 MB/s). Option DDR52 – bis ~44 MB/s
 	* AD5M / AD5M Pro: [+7 MB Arbeitsspeicher](/de/FAQ/#zusätzlicher-arbeitsspeicher-extra_ram) (extra_ram). Methode von @mlengle

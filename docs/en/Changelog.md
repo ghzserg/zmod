@@ -157,7 +157,7 @@ Special thanks to @mlengle for the new GuppyScreen interface.
 11.11.2026
 
 * AD5X / Creator 5 / Creator 5 Pro: new global parameter [ORCA_FF](/Global/#orca_ff) — native screen emulator. Spools for colors are chosen right in the slicer when sending a print, not in the Fluidd menu. Also works with Flash Studio (host type `FlashForge`)
-* AD5X / Creator 5 Pro: [filament sync with OrcaSlicer](/AD5X/#filament-sync-with-orcaslicer) — slots are published to Moonraker (`orca_lanes` parameter), and the "Sync filament" button pulls filament colors and types
+* AD5X / Creator 5 Pro: [filament sync with OrcaSlicer](/AD5X/#filament-sync-with-orcaslicer) — slots are published to Moonraker (`orca_lanes` parameter), and the "Sync filament" button pulls filament colors and types; OrcaSlicer requires the `Moonraker` printer agent
 * AD5X / Creator 5 Pro: the [AFC panel](/Global/#afc) is built into Z-Mod: slots, color, type and Spoolman spools in Fluidd and Mainsail, lane selection window before printing. The zmod_afclite plugin is removed, its settings, spools and weights are migrated automatically. Thanks to @DIEHARDave for the zmod_afclite plugin and panel fixes
 * AD5M / AD5M Pro: [eMMC speed-up](/FAQ/#emmc-speed-up-on-ad5m--ad5m-pro) — HS52 mode at 50 MHz, reading about 2 times faster (~11 → ~22 MB/s). Optional DDR52 — up to ~44 MB/s
 * AD5M / AD5M Pro: [+7 MB of RAM](/FAQ/#extra-ram-extra_ram) (extra_ram). Method suggested by @mlengle
