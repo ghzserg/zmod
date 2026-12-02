@@ -21,7 +21,7 @@ body:
         [If the error is in the 'bambufy' plugin, contact the author](https://github.com/function3d/bambufy).
         [If the error is in the 'lessWaste' plugin, contact the author](https://github.com/Hrybmo/lessWaste).
 
-        If you're using HelixScreen, you MUST migrate to GuppyScreen before creating a ticket.
+        If you're using HelixScreen/Rivet, you MUST migrate to GuppyScreen before creating a ticket.
         [If the bug exists on HelixScreen but not on GuppyScreen, please contact the author](https://github.com/prestonbrown/helixscreen/)
 
         **One issue per ticket** - do not add multiple problems to one ticket; only one issue will be resolved per ticket.
@@ -49,6 +49,7 @@ body:
       options:
         - I use the native/original screen
         - I use GuppyScreen
+        - I use Rivet (Change to GuppyScreen)
         - I use HelixScreen (Change to GuppyScreen)
         - I run without a screen (headless)
     validations:
