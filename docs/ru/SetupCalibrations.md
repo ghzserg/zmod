@@ -173,13 +173,16 @@ AUTO_FULL_BED_LEVEL EXTRUDER_TEMP=255 BED_TEMP=80 PROFILE=80
 
 #### Как использовать сохранённую карту в печати?
 
-Чтобы принтер автоматически подгружал нужную карту в начале каждой печати, добавьте в **стартовый код (Start G-code)** вашего слайсера (OrcaSlicer) следующие строки:
+Чтобы принтер автоматически подгружал нужную карту в начале каждой печати, полностью замените **стартовый код (Start G-code)** вашего слайсера (OrcaSlicer) следующим кодом:
+
+Параметр `MESH` должен находиться в одной строке с `START_PRINT`, а не на отдельной строке.
 
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MESH=80
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Ждать прогрева стола
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Установить температуру сопла
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Что здесь происходит:**
@@ -195,6 +198,7 @@ START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_tempe
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Ждать прогрева стола
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Установить температуру сопла
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 В этом случае у вас будет загружаться карта стола, соответствующая температуре стола.
@@ -265,6 +269,7 @@ START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_tempe
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Ждать прогрева стола
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Установить температуру сопла
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Важно для работы с родного экрана:** Чтобы снятие карты стола инициировалось с родного экрана принтера, необходимо в меню экрана перейти:

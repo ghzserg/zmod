@@ -173,12 +173,16 @@ In this example, we are building a mesh for printing on an 80°C bed and saving 
 
 #### How to Use the Saved Mesh in Printing?
 
-To make the printer automatically load the required mesh at the start of each print, add the following lines to the **Start G-code** in your slicer (OrcaSlicer):
+To make the printer automatically load the required mesh at the start of each print, replace the entire **Start G-code** in your slicer (OrcaSlicer) with the following code:
+
+The `MESH` parameter must be on the same line as `START_PRINT`, not on a separate line.
 
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MESH=80
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Wait for bed to heat
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Set nozzle temperature
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **What happens here:**
@@ -191,8 +195,10 @@ M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : 
 Even better, create several meshes for each temperature 60, 70, 80, 90, 100, 110 and use the following start code:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MESH=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Wait for bed to heat
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Set nozzle temperature
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 In this case, the bed mesh corresponding to the bed temperature will be loaded.
@@ -257,8 +263,10 @@ SAVE_ZMOD_DATA PRINT_LEVELING=1
 You can use a start code like this:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single] ; Wait for bed to heat
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} ; Set nozzle temperature
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Important for stock screen operation:** To initiate bed mesh leveling from the printer's stock screen, you must go to the screen menu:

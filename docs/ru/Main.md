@@ -20,7 +20,6 @@
 - BED_TEMP - температура стола (80)
 - MESH - имя карты стола, которую подгружать, если не задано, то ничего не подгружается, если не существует, то будет создана ("")
 - FORCE_LEVELING - принудительно строить карту стола (False)
-- SKIP_LEVELING - не строить карту стола ни при каком условии. Сильнее FORCE_KAMP и FORCE_LEVELING (False)
 - FORCE_KAMP - запустить построение адаптивной карты стола (False) *Рекомендуется также поставить `SAVE_ZMOD_DATA CLEAR=LINE_PURGE`, что позволит использовать для очистки место там, где снята карта стола.*
 - Z_OFFSET - Установить Z-offset (0.0)
 - INTERNAL - Для PRO версии при работе в режиме без родного экрана, 1 - включить внутреннюю рециркуляцию (0)
@@ -33,12 +32,18 @@
 Пример для Orca с родным экраном. Удаляете стартовый код и ставите то, что ниже
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 Пример для Orca в режиме без родного экрана
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
+M190 S[bed_temperature_initial_layer_single]
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 Чтобы корректно считались слои во Fluidd, в стартовый код прописать:
@@ -95,9 +100,9 @@ SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 
 #### Алгоритм снятия карты:
 
+При `PRINT_LEVELING=0`:
+
 - Если MESH не пустой, то загружается карта с именем, записанным в параметре MESH
-- Если SKIP_LEVELING = True, то карта стола не будет сниматься ни при каких условиях
-- В противном случае,
 - Если стоит FORCE_KAMP = True, то снимается KAMP
 - В противном случае
 - Если не загружена карта стола (родная голова всегда грузит карту MESH_DATA) или если FORCE_LEVELING = True

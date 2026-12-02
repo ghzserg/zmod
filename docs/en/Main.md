@@ -23,7 +23,6 @@ Parameters:
 - `BED_TEMP` — bed temperature (default: `80`)
 - `MESH` — bed mesh profile name to load (empty = no mesh is loaded; if the profile does not exist, it will be created)
 - `FORCE_LEVELING` — force bed leveling (default: `False`)
-- `SKIP_LEVELING` — skip bed leveling entirely (overrides `FORCE_KAMP`/`FORCE_LEVELING`, default: `False`)
 - `FORCE_KAMP` — build an adaptive bed mesh (KAMP, default: `False`).
   *Recommended to add `SAVE_ZMOD_DATA CLEAR=LINE_PURGE` to use purge areas for KAMP.*
 
@@ -40,13 +39,19 @@ Parameters:
 Replace the start G-code with:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Example for Orca without native screen:**
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
+M190 S[bed_temperature_initial_layer_single]
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Layer tracking in Fluidd:**
@@ -105,10 +110,11 @@ SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 
 #### Bed leveling logic:
 
+When `PRINT_LEVELING=0`:
+
 1. Load mesh from `MESH` if specified.
-2. Skip leveling if `SKIP_LEVELING = True`.
-3. Build KAMP mesh if `FORCE_KAMP = True`.
-4. Otherwise, build a full mesh if no mesh is loaded (the native screen always loads `MESH_DATA`) or `FORCE_LEVELING = True`. The mesh itself is not saved.
+2. Build KAMP mesh if `FORCE_KAMP = True`.
+3. Otherwise, build a full mesh if no mesh is loaded (the native screen always loads `MESH_DATA`) or `FORCE_LEVELING = True`. The mesh itself is not saved.
 
 ---
 ### END_PRINT

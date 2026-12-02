@@ -23,7 +23,6 @@ Parametry:
 - `BED_TEMP` — teplota podložky (výchozí: `80`)
 - `MESH` — název profilu sítě podložky, který se má načíst (prázdné = nic se nenačte; pokud profil neexistuje, vytvoří se)
 - `FORCE_LEVELING` — vynutit vyrovnání podložky (výchozí: `False`)
-- `SKIP_LEVELING` — úplně přeskočit vyrovnání podložky (přepíše `FORCE_KAMP`/`FORCE_LEVELING`, výchozí: `False`)
 - `FORCE_KAMP` — vytvořit adaptivní síť podložky (KAMP, výchozí: `False`).
   *Doporučuje se nastavit `SAVE_ZMOD_DATA CLEAR=LINE_PURGE`, aby čištění probíhalo v oblasti KAMP.*
 
@@ -40,13 +39,19 @@ Parametry:
 Nahraďte spouštěcí G-code tímto:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer]
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Příklad pro Orca Slicer bez nativní obrazovky:**
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
+M190 S[bed_temperature_initial_layer_single]
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 **Sledování vrstvy ve Fluiddu:**
@@ -105,10 +110,11 @@ SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 
 #### Logika vyrovnávání podložky:
 
+Při `PRINT_LEVELING=0`:
+
 1. Načte síť z `MESH`, pokud je zadána.
-2. Přeskočí vyrovnávání, pokud `SKIP_LEVELING = True`.
-3. Vytvoří KAMP síť, pokud `FORCE_KAMP = True`.
-4. Jinak vytvoří plnou síť, pokud není načtena žádná síť (nativní obrazovka vždy načítá `MESH_DATA`) nebo `FORCE_LEVELING = True`. Samotná síť se neukládá.
+2. Vytvoří KAMP síť, pokud `FORCE_KAMP = True`.
+3. Jinak vytvoří plnou síť, pokud není načtena žádná síť (nativní obrazovka vždy načítá `MESH_DATA`) nebo `FORCE_LEVELING = True`. Samotná síť se neukládá.
 
 ---
 ### END_PRINT

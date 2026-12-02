@@ -197,6 +197,7 @@ M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : 
 При работе в режиме без родного экрана/Guppy (а также рекомендуется и при работе с экраном) заменить весь стартовый код на:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
@@ -311,7 +312,7 @@ SAVE_ZMOD_DATA CLOSE_DIALOGS=2 PRINT_LEVELING=1 USE_KAMP=1
 
   *Для работы снятия карты стола с родного экрана необходимо через меню экрана принтера перейти на вкладку `Настройки` -> `Иконка WiFi` -> `Сетевой режим` -> включить ползунок `Только локальные сети`*
 
-  *Если этот параметр активен, то любые параметры START_PRINT, относящиеся к построению/использованию карты стола, игнорируются (FORCE_LEVELING, FORCE_KAMP, SKIP_LEVELING, MESH).*
+  *Если этот параметр активен, то любые параметры START_PRINT, относящиеся к построению/использованию карты стола, игнорируются (FORCE_LEVELING, FORCE_KAMP, MESH).*
 
 Параметр `USE_KAMP`:
 
@@ -330,7 +331,6 @@ SAVE_ZMOD_DATA CLOSE_DIALOGS=2 PRINT_LEVELING=1 USE_KAMP=1
 
 - FORCE_LEVELING - принудительно строить карту стола, True - строить, False - не строить (False)
 - FORCE_KAMP - запустить построение адаптивной карты стола, True - да, False - нет (False)
-- SKIP_LEVELING - не строить карту стола ни при каком условии. Сильнее FORCE_KAMP и FORCE_LEVELING (False)
 - MESH - имя карты стола, которую подгружать, если не задано, то ничего не подгружается, если не существует, то будет создана ("")
 
 Примеры:
@@ -338,23 +338,26 @@ SAVE_ZMOD_DATA CLOSE_DIALOGS=2 PRINT_LEVELING=1 USE_KAMP=1
 Снятие полной карты стола:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_LEVELING=True
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 Снятие адаптивной карты стола
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_KAMP=True
+{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 Алгоритм снятия карты стола в макросе [START_PRINT](/ru/Main/#start_print):
 
 1. Если MESH не пустой, то загружается карта с именем, записанным в параметре MESH
-2. Если SKIP_LEVELING = True, то карта стола не будет сниматься ни при каких условиях
-3. В противном случае, если стоит `FORCE_KAMP=True`, то снимается KAMP
-4. В противном случае, если не загружена карта стола (родная голова всегда грузит карту `MESH_DATA`) или если `FORCE_LEVELING=True`, то запускается построение карты стола, но она сама не сохраняется
+2. Если стоит `FORCE_KAMP=True`, то снимается KAMP
+3. В противном случае, если не загружена карта стола (родная голова всегда грузит карту `MESH_DATA`) или если `FORCE_LEVELING=True`, то запускается построение карты стола, но она сама не сохраняется
 
 ---
 

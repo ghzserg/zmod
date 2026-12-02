@@ -140,6 +140,7 @@
     Celý startovací kód nahraďte tímto:
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+    {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
     M190 S[bed_temperature_initial_layer_single]
     M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
     SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]

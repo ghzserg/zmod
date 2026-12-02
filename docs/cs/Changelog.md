@@ -1,6 +1,7 @@
 # Changelog
 
 - [Historie verzí](#historie-verzí)
+      - [Verze 1.7.8](#verze-178)
       - [Verze 1.7.7](#verze-177)
       - [Verze 1.7.6](#verze-176)
       - [Verze 1.7.5](#verze-175)
@@ -52,6 +53,12 @@
 ---
 
 ## Historie verzí
+
+### Verze 1.7.8
+
+#### Z-Mod
+
+* Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
 
 ### Verze 1.7.7
 01.12.2026

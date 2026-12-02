@@ -169,7 +169,7 @@ Es kann aufgerufen werden:
 Fügen Sie diese beiden Zeilen ganz am Anfang des Startcodes in den Druckereinstellungen unter „Maschinen-G-Code“ ein:
 ```
 M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
 ```
 
 Ohne diese Zeilen weiß der Druckerbildschirm nicht, auf welche Temperatur die Düse und das Bett erwärmt werden sollen.
@@ -194,7 +194,7 @@ Wenn Sie ohne nativen Bildschirm bzw. mit GuppyScreen/HelixScreen/Rivet arbeiten
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
@@ -297,7 +297,7 @@ Parameter `PRINT_LEVELING`:
 
 - Damit der native Bildschirm das Bettnetz messen kann, gehen Sie im Menü des Druckerbildschirms zu ```Einstellungen``` :arrow_right:```WLAN-Symbol``` :arrow_right:```Netzwerkmodus``` und aktivieren Sie den Schieberegler ```Nur lokale Netzwerke```.
 
-- Wenn diese Option aktiviert ist, werden alle START_PRINT-Parameter, die sich auf die Erstellung/Verwendung eines Bettnetzes beziehen, ignoriert (FORCE_LEVELING, FORCE_KAMP, SKIP_LEVELING, MESH).
+- Wenn diese Option aktiviert ist, werden alle START_PRINT-Parameter, die sich auf die Erstellung/Verwendung eines Bettnetzes beziehen, ignoriert (FORCE_LEVELING, FORCE_KAMP, MESH).
 
 Parameter `USE_KAMP`:
 
@@ -316,7 +316,6 @@ Wenn Sie die globalen Parameter *(SAVE_ZMOD_DATA PRINT_LEVELING=0)* nicht verwen
 
 - FORCE_LEVELING - erzwingt den Aufbau eines Bettnetzes, True - aufbauen, False - nicht aufbauen (False)
 - FORCE_KAMP - Aufbau eines adaptiven Bettnetzes, True - ja, False - nein (False).
-- SKIP_LEVELING - unter keiner Bedingung ein Bettnetz aufbauen. Stärker als FORCE_KAMP und FORCE_LEVELING (False)
 - MESH - Name des zu ladenden Bettnetzes; wenn nicht angegeben, wird nichts geladen; existiert es nicht, wird es erstellt ("").
 
 !!! warning "Warnung"
@@ -329,7 +328,8 @@ Messen des vollständigen Bettnetzes:
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_LEVELING=True
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 Messen des adaptiven Bettnetzes:
@@ -337,15 +337,15 @@ Messen des adaptiven Bettnetzes:
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_KAMP=True
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
 M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}
+M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
 Algorithmus der Bettnetz-Messung im Makro [START_PRINT](/de/Main/#start_print):
 
 1. Wenn MESH nicht leer ist, wird das Netz mit dem im Parameter MESH angegebenen Namen geladen
-2. Wenn `SKIP_LEVELING=True`, wird das Bettnetz unter keinen Umständen gemessen
-3. Andernfalls, wenn `FORCE_KAMP=True` gesetzt ist, wird KAMP erstellt.
-4. Andernfalls, wenn kein Bettnetz geladen ist (der native Bildschirm lädt immer das Netz `MESH_DATA`) oder wenn `FORCE_LEVELING=True`, wird ein Bettnetz erstellt, aber nicht gespeichert.
+2. Wenn `FORCE_KAMP=True` gesetzt ist, wird KAMP erstellt.
+3. Andernfalls, wenn kein Bettnetz geladen ist (der native Bildschirm lädt immer das Netz `MESH_DATA`) oder wenn `FORCE_LEVELING=True`, wird ein Bettnetz erstellt, aber nicht gespeichert.
 
 ---
 
@@ -361,7 +361,7 @@ Wenn Sie das Makro `START_PRINT` und die globalen Parameter nicht verwenden woll
    ```
    AUTO_FULL_BED_LEVEL EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
    M190 S[bed_temperature_initial_layer_single]
-   M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder} T{single_extruder_multi_material ? 0 : initial_extruder}
+   M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
    ```
 
 - [KAMP](/de/Calibrations/#kamp) - Adaptive Bettnetzkalibrierung mit Düsenreinigung
