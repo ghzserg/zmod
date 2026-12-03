@@ -59,6 +59,7 @@
 #### Z-Mod
 
 * Removed `SKIP_LEVELING` from `START_PRINT`.
+* Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause (at least 200 MiB RAM).
 
 ### Version 1.7.7
 01.12.2026

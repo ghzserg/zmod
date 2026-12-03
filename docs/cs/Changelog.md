@@ -59,6 +59,7 @@
 #### Z-Mod
 
 * Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
+* Přidán [Spaghetti](Plugin.md#spaghetti) – lokální detekce vad tisku s automatickou pauzou (nejméně 200 MiB RAM).
 
 ### Verze 1.7.7
 01.12.2026
