@@ -9,6 +9,7 @@ In Z-Mod enthaltene Plugins:
 3. [Nopoop](https://github.com/ghzserg/nopoop/blob/master/Readme.md) - maximale Abfallreduzierung von ninjamida.
 4. [TimeLapse](https://github.com/ghzserg/timelapse/blob/main/Readme.md) - Moonraker Timelapse
 5. [Notify](https://github.com/ghzserg/notify/blob/main/Readme.md) - Benachrichtigungen in Telegram und mehr als 100 anderen Diensten.
+6. [Spaghetti](#spaghetti) - Lokale Erkennung von Druckfehlern („Spaghetti“) anhand von Kamerabildern
 
 Externe Plugins, die nicht vom Autor von Z-Mod entwickelt wurden:
 
@@ -62,6 +63,38 @@ In diesem Menü können Sie zusätzliche Plugins aktivieren, deaktivieren und vo
 **So entfernen Sie ein Plugin vollständig:**
 
 Wenn Sie ein Plugin nicht mehr benötigen, schalten Sie beide Schaltflächen auf Grau (deaktivieren Sie das Plugin selbst und seine Updates), drücken Sie SAVE (MOONRAKER RESTART) und starten Sie den Drucker anschließend neu. Das System löscht seinen Ordner automatisch aus `mod_data/plugins/`.
+
+---
+
+## Spaghetti
+
+[Spaghetti](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md) ist eine experimentelle Druckfehlererkennung auf Basis von PrintGuard Standard. Das neuronale Netz läuft direkt auf dem Drucker, ohne Cloud oder externen Computer.
+
+Unterstützt werden AD5X, Creator 5 / Creator 5 Pro sowie AD5M / AD5M Pro mit erweitertem RAM. Erforderlich sind mindestens **200 MiB physischer Arbeitsspeicher** (ohne Swap), eine aktivierte Kamera und Plugin-Version v0.1.14 oder neuer. Auf serienmäßigen AD5M / AD5M Pro mit 128 MiB startet die Erkennung nicht. Die ARM-Unterstützung ist noch experimentell.
+
+**Installation:**
+
+1. Führen Sie in Fluidd `PLUGINS` aus, aktivieren Sie die Updates für spaghetti und speichern Sie die Einstellungen (SAVE).
+2. Installieren Sie spaghetti über den Update-Manager von Fluidd.
+3. Starten Sie den Drucker über das Ein-/Ausschaltmenü von Fluidd neu. Die Erkennung startet automatisch und erstellt beim ersten Start ihre Konfigurationsdatei.
+
+**Konfiguration:** Öffnen Sie im Konfigurationsbereich von Fluidd die Datei `mod_data/spaghetti/spaghetti.conf`.
+
+```ini
+enable = 1
+interval = 3
+threshold = 0.75
+consecutive = 3
+gcode = _SPAGHETTI_DETECTED
+```
+
+Standardmäßig werden Kamerabilder nur während des Druckens im Abstand von drei Sekunden analysiert. Drei aufeinanderfolgende Bilder mit einem Risikowert von mindestens 0.75 lösen einen Schnappschuss, eine Druckpause und Benachrichtigungen aus (wenn Benachrichtigungs-Plugins eingerichtet sind). Für Benachrichtigungen ohne Pause setzen Sie `gcode = _SPAGHETTI_DETECTED PAUSE=0`, für reine Protokollierung und Schnappschüsse `gcode =`. Zum Deaktivieren setzen Sie `enable = 0`.
+
+Speichern Sie die Datei nach Änderungen und starten Sie den Drucker neu. Protokolle (fünf Dateien, Rotation bei 1 MiB) und Alarmbilder (`alerts/`) befinden sich in `mod_data/spaghetti/`. Alarmbilder werden nicht automatisch gelöscht. Aktualisieren Sie das Plugin nur außerhalb eines Druckvorgangs und starten Sie den Drucker danach neu.
+
+Die Erkennung kann Druckfehler übersehen und Fehlalarme auslösen; sie ersetzt nicht die Überwachung des Drucks.
+
+[Ausführliche Beschreibung und Einstellungen (Englisch)](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md).
 
 ---
 

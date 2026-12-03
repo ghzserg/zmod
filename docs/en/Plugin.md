@@ -9,6 +9,7 @@ Plugins included with Z-Mod:
 3. [Nopoop](https://github.com/ghzserg/nopoop) - Maximum waste reduction by ninjamida
 4. [TimeLapse](https://github.com/ghzserg/timelapse) - Moonraker Timelapse
 5. [Notify](https://github.com/ghzserg/notify) - Receive notifications in Telegram and more than 100 other services
+6. [Spaghetti](#spaghetti) - Local camera-based print failure (spaghetti) detection
 
 External plugins not developed by the Z-Mod author.
 
@@ -63,6 +64,38 @@ In this menu you can enable, disable and completely remove additional plugins.
 If you no longer need a plugin, make both of its buttons gray (disable the plugin itself and its updates), press SAVE (MOONRAKER RESTART), and then reboot the printer. The system will automatically delete its folder from `mod_data/plugins/`.
 
 ---
+## Spaghetti
+
+[Spaghetti](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md) is an experimental print failure detector based on PrintGuard Standard. The neural network runs on the printer itself, without cloud processing or an external computer.
+
+Supported printers: AD5X, Creator 5 / Creator 5 Pro, and AD5M / AD5M Pro with upgraded RAM. At least **200 MiB of physical RAM** (excluding swap), an enabled camera and plugin version v0.1.14 or later are required. Standard AD5M / AD5M Pro with 128 MiB cannot run the detector. ARM support is still experimental.
+
+**Installation:**
+
+1. In Fluidd, run `PLUGINS`, enable updates for spaghetti and save the settings (SAVE).
+2. Install spaghetti using Fluidd's update manager.
+3. Reboot the printer from Fluidd's power menu. The detector starts automatically and creates its configuration file on first launch.
+
+**Configuration:** open `mod_data/spaghetti/spaghetti.conf` in Fluidd's Configuration section.
+
+```ini
+enable = 1
+interval = 3
+threshold = 0.75
+consecutive = 3
+gcode = _SPAGHETTI_DETECTED
+```
+
+By default, images are analyzed only while printing, at three-second intervals. Three consecutive frames with a risk score of at least 0.75 trigger a snapshot, print pause and notifications (if notification plugins are configured). For notifications without pausing, set `gcode = _SPAGHETTI_DETECTED PAUSE=0`; for logging and snapshots only, set `gcode =`. To disable the detector, set `enable = 0`.
+
+After changing settings, save the file and reboot the printer. Logs (five files, rotated at 1 MiB) and alarm snapshots (`alerts/`) are stored in `mod_data/spaghetti/`. Snapshots are not deleted automatically. Update the plugin only when not printing, and reboot after updating.
+
+The detector can miss failures and trigger false alarms; it does not replace print supervision.
+
+[Detailed description and options](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md).
+
+---
+
 ## Installing Classic Klipper Plugins with Python Modules
 
 For classic Klipper plugins that work with Python modules (e.g., [klipper-led_effect](https://github.com/julianschill/klipper-led_effect)), a special installation process is required that involves creating a symbolic link to the Klipper module.
