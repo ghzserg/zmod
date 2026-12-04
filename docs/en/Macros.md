@@ -30,6 +30,9 @@ It can be called from:
 ### BELTS_SHAPER_CALIBRATION
 [BELTS_SHAPER_CALIBRATION](/Calibrations/#belts_shaper_calibration)
 
+### CALIBRATE_DOCK
+[CALIBRATE_DOCK](C5PRO.md#extruder-dock-calibration)
+
 ### CALIBRATE_EXTRUDERS
 [CALIBRATE_EXTRUDERS](/C5PRO/)
 

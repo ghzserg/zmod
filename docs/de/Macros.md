@@ -30,6 +30,9 @@ Es kann aufgerufen werden:
 ### BELTS_SHAPER_CALIBRATION
 [BELTS_SHAPER_CALIBRATION](/de/Calibrations/#belts_shaper_calibration)
 
+### CALIBRATE_DOCK
+[CALIBRATE_DOCK](C5PRO.md#kalibrierung-der-extruder-parkpositionen)
+
 ### CALIBRATE_EXTRUDERS
 [CALIBRATE_EXTRUDERS](/de/C5PRO/)
 

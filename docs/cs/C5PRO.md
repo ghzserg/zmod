@@ -369,6 +369,33 @@ Nápis `_průhledná` se zobrazí na tlačítkách.
 
 ---
 
+## Kalibrace parkovacích poloh extruderů
+
+> Funguje pouze **bez nativní obrazovky** (režim `display_off`), v klidovém stavu.
+
+`CALIBRATE_DOCK` určuje souřadnice X a Y držáku vybraného extruderu. Makro použijte, pokud má tiskárna potíže s nasazením nebo zaparkováním extruderu, například po opravě mechanismu výměny nástrojů. Nejde o kalibraci posunů trysek (`CALIBRATE_EXTRUDERS`).
+
+**Jak spustit:**
+
+1. Spusťte podložku dolů, uvolněte prostor pro pohyb vozíku, vypněte ohřev všech trysek a nechte je vychladnout pod 50 °C. Vozík musí být prázdný a všechny čtyři extrudery zaparkované.
+2. Spusťte `CALIBRATE_DOCK` z nabídky kalibrací nebo konzole Fluidd/Mainsail. Vyberte T0, T1, T2 nebo T3.
+3. Po vypnutí motorů ručně přisuňte vozík až na doraz k vybranému extruderu, bez použití nadměrné síly.
+4. Dejte ruce pryč z tiskárny a stiskněte Start. Během automatického měření se vozíku nedotýkejte.
+5. Tiskárna nasadí extruder, změří jeho polohu v osách X a Y, vrátí jej do držáku a automaticky uloží souřadnice. V dialogu s výsledkem se zobrazí původní a nové hodnoty a jejich rozdíl v milimetrech.
+6. Stiskněte Close (Zavřít) nebo Next (Další) a vyberte jiný extruder.
+
+Před zahájením automatického měření lze postup zrušit tlačítkem Cancel (Zrušit). Pokud vozík zůstane u držáku, nespouštějte tisk, dokud se neujistíte, že jsou všechny nástroje zaparkované a vozík je prázdný.
+
+Parametrem `T` (0–3) lze vybrat extruder přímo; ruční nastavení polohy a potvrzení jsou stále nutné:
+
+```
+CALIBRATE_DOCK T=0
+```
+
+Automatická část trvá přibližně 30 sekund na extruder. Není nutné kalibrovat všechny čtyři postupně.
+
+---
+
 ## Kalibrace extruderů
 
 > Funguje pouze **bez nativní obrazovky** (režim `display_off`).
