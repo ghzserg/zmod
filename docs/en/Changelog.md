@@ -58,6 +58,7 @@
 
 #### Z-Mod
 
+* C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`).
 * Removed `SKIP_LEVELING` from `START_PRINT`.
 * Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause (at least 200 MiB RAM).
 

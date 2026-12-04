@@ -30,6 +30,9 @@
 ### BELTS_SHAPER_CALIBRATION
 [BELTS_SHAPER_CALIBRATION](/ru/Calibrations/#belts_shaper_calibration)
 
+### CALIBRATE_DOCK
+[CALIBRATE_DOCK](C5PRO.md#калибровка-парковки-экструдеров)
+
 ### CALIBRATE_EXTRUDERS
 [CALIBRATE_EXTRUDERS](/ru/C5PRO/)
 

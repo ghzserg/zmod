@@ -370,6 +370,33 @@ The label `_transparent` will be displayed on the buttons.
 
 ---
 
+## Extruder dock calibration
+
+> Works only **without the native screen** (`display_off` mode), while idle.
+
+`CALIBRATE_DOCK` determines the X and Y coordinates of the selected extruder's dock. Use this macro if an extruder is difficult to pick up or park, for example after repairing the tool-changing mechanism. This is not nozzle offset calibration (`CALIBRATE_EXTRUDERS`).
+
+**How to run:**
+
+1. Lower the bed, clear the carriage's travel area, turn off all nozzle heaters and let the nozzles cool below 50 °C. The carriage must be empty and all four extruders must be parked.
+2. Run `CALIBRATE_DOCK` from the calibration menu or the Fluidd/Mainsail console. Select T0, T1, T2 or T3.
+3. Once the motors are disabled, manually move the carriage fully onto the selected extruder without excessive force.
+4. Remove your hands from the printer and click Start. Do not touch the carriage during automatic measurement.
+5. The printer picks up the extruder, measures its X and Y positions, returns it to its dock and saves the coordinates automatically. The result dialog shows the old and new values and the difference in millimeters.
+6. Click Close or Next to select another extruder.
+
+Before automatic measurement begins, you can cancel the procedure with Cancel. If the carriage remains at a dock, do not start a print until you have made sure all tools are parked and the carriage is empty.
+
+You can select a tool directly with the `T` parameter (0–3); manual positioning and confirmation are still required:
+
+```
+CALIBRATE_DOCK T=0
+```
+
+The automatic part takes about 30 seconds per extruder. You do not need to calibrate all four in succession.
+
+---
+
 ## Extruder calibration
 
 > Works only **without the native screen** (`display_off` mode).

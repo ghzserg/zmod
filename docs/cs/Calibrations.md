@@ -28,6 +28,12 @@ Parametry:
 Měří vzdálenost mezi tryskou a šrouby podložky, dává pokyny k nastavení, drží teploty, aby nebylo nutné znovu ohřívat, a čeká na potvrzení uživatele. Po dokončení je třeba teploty ručně vynulovat.
 
 ---
+### CALIBRATE_DOCK
+
+Kalibrace parkovacích poloh extruderů pro Creator 5 / Creator 5 Pro (bez nativní obrazovky). [CALIBRATE_DOCK](C5PRO.md#kalibrace-parkovacích-poloh-extruderů).
+
+---
+
 ### LOAD_CELL_TARE
 
 Vynuluje váhu tenzometrů. Používá se při kalibraci podložky.

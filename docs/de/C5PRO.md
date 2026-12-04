@@ -369,6 +369,33 @@ Die Beschriftung `_transparent` wird auf den Schaltflächen angezeigt.
 
 ---
 
+## Kalibrierung der Extruder-Parkpositionen
+
+> Funktioniert nur **ohne nativen Bildschirm** (Modus `display_off`) im Leerlauf.
+
+`CALIBRATE_DOCK` ermittelt die X- und Y-Koordinaten der Halterung des gewählten Extruders. Verwenden Sie das Makro, wenn ein Extruder nur schwer aufgenommen oder geparkt werden kann, etwa nach einer Reparatur des Werkzeugwechselmechanismus. Es handelt sich nicht um die Kalibrierung der Düsenversätze (`CALIBRATE_EXTRUDERS`).
+
+**So starten Sie:**
+
+1. Senken Sie das Druckbett ab, räumen Sie den Bewegungsbereich des Schlittens frei, schalten Sie alle Düsenheizungen aus und lassen Sie die Düsen auf unter 50 °C abkühlen. Der Schlitten muss leer sein, alle vier Extruder müssen geparkt sein.
+2. Starten Sie `CALIBRATE_DOCK` aus dem Kalibrierungsmenü oder der Fluidd/Mainsail-Konsole. Wählen Sie T0, T1, T2 oder T3.
+3. Sobald die Motoren deaktiviert sind, schieben Sie den Schlitten von Hand bis zum Anschlag auf den gewählten Extruder, ohne übermäßige Kraft anzuwenden.
+4. Nehmen Sie die Hände aus dem Drucker und klicken Sie auf Start. Berühren Sie den Schlitten während der automatischen Messung nicht.
+5. Der Drucker nimmt den Extruder auf, misst seine X- und Y-Position, setzt ihn wieder in seine Halterung und speichert die Koordinaten automatisch. Der Ergebnisdialog zeigt die alten und neuen Werte sowie die Differenz in Millimetern an.
+6. Klicken Sie auf Close (Schließen) oder Next (Weiter), um einen weiteren Extruder auszuwählen.
+
+Vor Beginn der automatischen Messung können Sie den Vorgang mit Cancel (Abbrechen) abbrechen. Falls der Schlitten an einer Halterung verbleibt, starten Sie keinen Druck, bevor Sie sichergestellt haben, dass alle Werkzeuge geparkt sind und der Schlitten leer ist.
+
+Mit dem Parameter `T` (0–3) können Sie einen Extruder direkt auswählen; manuelles Positionieren und Bestätigen bleiben erforderlich:
+
+```
+CALIBRATE_DOCK T=0
+```
+
+Der automatische Teil dauert etwa 30 Sekunden pro Extruder. Es müssen nicht alle vier nacheinander kalibriert werden.
+
+---
+
 ## Extruderkalibrierung
 
 > Funktioniert nur **ohne nativen Bildschirm** (Modus `display_off`).

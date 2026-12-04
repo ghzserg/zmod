@@ -59,6 +59,7 @@
 
 	#### Z-Mod
 
+	* C5 / C5 Pro: Kalibrierung der Extruder-Parkpositionen hinzugefügt (`CALIBRATE_DOCK`).
 	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
 	* [Spaghetti](Plugin.md#spaghetti) hinzugefügt – lokale Druckfehlererkennung mit automatischer Pause (mindestens 200 MiB RAM).
 

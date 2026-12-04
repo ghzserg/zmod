@@ -30,6 +30,9 @@ Lze ho vyvolat:
 ### BELTS_SHAPER_CALIBRATION
 [BELTS_SHAPER_CALIBRATION](/cs/Calibrations/#belts_shaper_calibration)
 
+### CALIBRATE_DOCK
+[CALIBRATE_DOCK](C5PRO.md#kalibrace-parkovacích-poloh-extruderů)
+
 ### CALIBRATE_EXTRUDERS
 [CALIBRATE_EXTRUDERS](C5PRO.md)
 
