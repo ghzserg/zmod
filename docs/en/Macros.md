@@ -84,6 +84,9 @@ It can be called from:
 ### END_PRINT
 [END_PRINT](/Main/#end_print)
 
+### EXPAND_EMMC
+[EXPAND_EMMC](System.md#expand_emmc)
+
 ### FAST_CLOSE_DIALOGS
 [FAST_CLOSE_DIALOGS](/Main/#fast_close_dialogs)
 
