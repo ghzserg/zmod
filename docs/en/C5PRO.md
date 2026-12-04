@@ -13,6 +13,7 @@
 - The `NEW_SAVE_CONFIG` macro does not work.
 - No support for Klipper 14; contributions are welcome.
 - On Creator 5 / Creator 5 Pro the Z-offset with the native screen and in screenless mode is the same — they are fully synchronized. If the native screen is disabled, you can change the Z-offset during printing via GuppyScreen, HelixScreen, Fluidd or Mainsail — it will be saved.
+- With an eMMC capacity of at least 10 GB, you can [expand the userdata partition](System.md#expand_emmc) using `EXPAND_EMMC`.
 
 ---
 

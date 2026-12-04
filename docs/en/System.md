@@ -75,6 +75,25 @@ Parameters:
 ```
 
 ---
+### EXPAND_EMMC
+
+Experimental expansion of the `userdata` partition on Creator 5 / Creator 5 Pro with an eMMC capacity of at least 10 GB (10,000,000,000 bytes). This makes the space beyond the factory partition layout available. On one printer with a 58.24 GiB eMMC, the filesystem grew from 5.69 to 57.03 GiB.
+
+!!! warning "Warning"
+    Back up the printer's data and settings to another device before expanding. A write error or power loss can cause data loss and prevent the printer from booting. Compatibility with stock firmware updates has not been tested: an update may restore the old partition layout and cause data loss. Do not restore the old GPT after expanding the filesystem.
+
+Run the commands in order in the Fluidd/Mainsail console, only when the printer is neither printing nor paused. The macro is also available in Fluidd's "2. System" group.
+
+1. `EXPAND_EMMC` — check without modifying the eMMC. Continue only after a successful check. If you reboot before the second stage, repeat the check.
+2. `EXPAND_EMMC EXPAND_GPT=1` — recheck reserved areas, save a GPT backup in `mod_data` and expand the partition. Copy the backup to another device.
+3. After the second stage completes successfully, **reboot the printer**. Make sure it boots normally.
+4. `EXPAND_EMMC EXPAND_EXT4=1` — expand the filesystem. Wait for the success message.
+5. `EXPAND_EMMC` — verify the result.
+
+Do not power off the printer while writing the GPT or expanding the filesystem. If a previous stage is incomplete, the macro tells you what to do. Do not proceed to the next stage after an error.
+
+---
+
 ### CLEAR_EMMC
 
 Clear EMMC storage.

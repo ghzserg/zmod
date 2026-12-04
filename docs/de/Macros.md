@@ -84,6 +84,9 @@ Es kann aufgerufen werden:
 ### END_PRINT
 [END_PRINT](/de/Main/#end_print)
 
+### EXPAND_EMMC
+[EXPAND_EMMC](System.md#expand_emmc)
+
 ### FAST_CLOSE_DIALOGS
 [FAST_CLOSE_DIALOGS](/de/Main/#fast_close_dialogs)
 

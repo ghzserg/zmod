@@ -84,6 +84,9 @@ Lze ho vyvolat:
 ### END_PRINT
 [END_PRINT](/cs/Main/#end_print)
 
+### EXPAND_EMMC
+[EXPAND_EMMC](System.md#expand_emmc)
+
 ### FAST_CLOSE_DIALOGS
 [FAST_CLOSE_DIALOGS](/cs/Main/#fast_close_dialogs)
 

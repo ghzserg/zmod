@@ -88,6 +88,25 @@ chmod +x zfs.sh
 
 ---
 
+### EXPAND_EMMC
+
+Experimentelle Erweiterung der Partition `userdata` beim Creator 5 / Creator 5 Pro mit einer eMMC-Kapazität von mindestens 10 GB (10.000.000.000 Byte). Damit wird der Speicherplatz außerhalb der werkseitigen Partitionierung nutzbar. Bei einem Drucker mit 58,24 GiB eMMC wurde das Dateisystem von 5,69 auf 57,03 GiB erweitert.
+
+!!! warning "Warnung"
+    Sichern Sie vor der Erweiterung die Daten und Einstellungen des Druckers auf einem anderen Gerät. Schreibfehler oder Stromausfälle können zu Datenverlust führen und den Start des Druckers verhindern. Die Kompatibilität mit Updates der Original-Firmware wurde nicht geprüft: Ein Update kann die alte Partitionierung wiederherstellen und Datenverlust verursachen. Stellen Sie nach der Erweiterung des Dateisystems nicht die alte GPT wieder her.
+
+Führen Sie die Befehle nacheinander in der Fluidd/Mainsail-Konsole aus, nur wenn weder ein Druck läuft noch ein Druck pausiert ist. Das Makro ist auch in der Fluidd-Gruppe „2. System“ verfügbar.
+
+1. `EXPAND_EMMC` — Prüfung ohne Änderung der eMMC. Fahren Sie erst nach erfolgreicher Prüfung fort. Bei einem Neustart vor dem zweiten Schritt muss die Prüfung wiederholt werden.
+2. `EXPAND_EMMC EXPAND_GPT=1` — reservierte Bereiche erneut prüfen, GPT-Sicherung in `mod_data` speichern und die Partition erweitern. Kopieren Sie die Sicherung auf ein anderes Gerät.
+3. Nach erfolgreichem Abschluss des zweiten Schritts **den Drucker neu starten**. Stellen Sie sicher, dass er normal startet.
+4. `EXPAND_EMMC EXPAND_EXT4=1` — Dateisystem erweitern. Warten Sie auf die Erfolgsmeldung.
+5. `EXPAND_EMMC` — Ergebnis prüfen.
+
+Schalten Sie den Drucker beim Schreiben der GPT oder Erweitern des Dateisystems nicht aus. Ist ein vorheriger Schritt nicht abgeschlossen, zeigt das Makro an, was zu tun ist. Fahren Sie bei einem Fehler nicht mit dem nächsten Schritt fort.
+
+---
+
 ### CLEAR_EMMC
 
 EMMC-Speicher löschen.

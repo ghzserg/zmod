@@ -13,6 +13,7 @@
 - Das Makro `NEW_SAVE_CONFIG` funktioniert nicht.
 - Keine Unterstützung für Klipper 14; Mitarbeit ist willkommen.
 - Beim Creator 5 / Creator 5 Pro ist der Z-Offset mit nativem Bildschirm und im Modus ohne nativen Bildschirm identisch – beide sind vollständig synchronisiert. Ist der native Bildschirm deaktiviert, können Sie den Z-Offset während des Drucks über GuppyScreen, HelixScreen, Fluidd oder Mainsail ändern – er wird gespeichert.
+- Bei einer eMMC-Kapazität von mindestens 10 GB lässt sich die [Partition userdata erweitern](System.md#expand_emmc) (`EXPAND_EMMC`).
 
 ---
 
