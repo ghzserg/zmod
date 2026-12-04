@@ -68,9 +68,9 @@ Wenn Sie ein Plugin nicht mehr benötigen, schalten Sie beide Schaltflächen auf
 
 ## Spaghetti
 
-[Spaghetti](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md) ist eine experimentelle Druckfehlererkennung auf Basis von PrintGuard Standard. Das neuronale Netz läuft direkt auf dem Drucker, ohne Cloud oder externen Computer.
+[Spaghetti](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md) ist eine experimentelle Druckfehlererkennung auf Basis der Modelle PrintGuard Standard und Light. Das neuronale Netz läuft direkt auf dem Drucker, ohne Cloud oder externen Computer.
 
-Unterstützt werden AD5X, Creator 5 / Creator 5 Pro sowie AD5M / AD5M Pro mit erweitertem RAM. Erforderlich sind mindestens **200 MiB physischer Arbeitsspeicher** (ohne Swap), eine aktivierte Kamera und Plugin-Version v0.1.14 oder neuer. Auf serienmäßigen AD5M / AD5M Pro mit 128 MiB startet die Erkennung nicht. Die ARM-Unterstützung ist noch experimentell.
+Unterstützt werden AD5X, Creator 5 / Creator 5 Pro sowie AD5M / AD5M Pro mit erweitertem RAM. Erforderlich sind mindestens **200 MiB physischer Arbeitsspeicher** (ohne Swap), eine aktivierte Kamera und Plugin-Version v0.1.14 oder neuer. Auf serienmäßigen AD5M / AD5M Pro mit 128 MiB startet die Erkennung nicht. Beide Modelle wurden auf einem AD5M mit auf 256 MB erweitertem RAM getestet.
 
 **Installation:**
 
@@ -82,15 +82,22 @@ Unterstützt werden AD5X, Creator 5 / Creator 5 Pro sowie AD5M / AD5M Pro mit er
 
 ```ini
 enable = 1
+light = 0
 interval = 3
 threshold = 0.75
 consecutive = 3
 gcode = _SPAGHETTI_DETECTED
 ```
 
-Standardmäßig werden Kamerabilder nur während des Druckens im Abstand von drei Sekunden analysiert. Drei aufeinanderfolgende Bilder mit einem Risikowert von mindestens 0.75 lösen einen Schnappschuss, eine Druckpause und Benachrichtigungen aus (wenn Benachrichtigungs-Plugins eingerichtet sind). Für Benachrichtigungen ohne Pause setzen Sie `gcode = _SPAGHETTI_DETECTED PAUSE=0`, für reine Protokollierung und Schnappschüsse `gcode =`. Zum Deaktivieren setzen Sie `enable = 0`.
+`light = 0` wählt Standard (Voreinstellung, auch wenn der Parameter fehlt); `light = 1` wählt Light (ab [v0.1.21](https://github.com/ghzserg/zmod_spaghetti/releases/tag/v0.1.21)). Nur das ausgewählte Modell wird in den Arbeitsspeicher geladen und außerhalb des Druckvorgangs wieder entladen. Schwellenwert, Anzahl aufeinanderfolgender Bilder und Intervall werden für beide Modelle gleich konfiguriert.
 
-Speichern Sie die Datei nach Änderungen und starten Sie den Drucker neu. Protokolle (fünf Dateien, Rotation bei 1 MiB) und Alarmbilder (`alerts/`) befinden sich in `mod_data/spaghetti/`. Alarmbilder werden nicht automatisch gelöscht. Aktualisieren Sie das Plugin nur außerhalb eines Druckvorgangs und starten Sie den Drucker danach neu.
+Kamerabilder werden nur während des Druckens analysiert, standardmäßig alle 3 Sekunden auf AD5X und Creator 5 / Pro sowie alle 10 Sekunden auf AD5M / Pro. Auf AD5M / Pro wird ein `interval` unter 5 auf 10 gesetzt. Dauert die Analyse länger als das Intervall, wird das nächste Bild direkt danach aufgenommen. Bei jedem Erreichen des Risikoschwellenwerts 0.75 wird ein Bild gespeichert; drei aufeinanderfolgende Bilder ab diesem Schwellenwert lösen eine Druckpause und Benachrichtigungen aus (wenn Benachrichtigungs-Plugins eingerichtet sind). Für Benachrichtigungen ohne Pause setzen Sie `gcode = _SPAGHETTI_DETECTED PAUSE=0`, für reine Protokollierung und Schnappschüsse `gcode =`. Zum Deaktivieren setzen Sie `enable = 0`.
+
+Speichern Sie die Datei nach Änderungen und starten Sie den Drucker neu. Protokolle (fünf Dateien, Rotation bei 1 MiB) und Alarmbilder (`alerts/`) befinden sich in `mod_data/log/spaghetti/`. Alarmbilder werden nicht automatisch gelöscht. Aktualisieren Sie das Plugin nur außerhalb eines Druckvorgangs und starten Sie den Drucker danach neu.
+
+**Modellwahl.** Vorläufige Messungen während des Druckens auf einem AD5M mit 256 MB RAM ergaben für Standard etwa 4,4 s pro Bild und 33,7 MiB PSS, für Light nach dem ersten Bild etwa 2,0 s und 25,3 MiB PSS. Light ist etwa 2,2-mal so schnell und benötigt 25 % weniger Speicher (PSS). Die Messbedingungen waren nicht exakt identisch; für beide Modelle gilt weiterhin ein Minimum von 200 MiB RAM.
+
+Bei einem Test mit 39 Zeitraffervideos (17.654 Bilder), Standard-ROIs, Schwellenwert 0.75 und drei aufeinanderfolgenden Bildern meldeten beide Modelle 5 von 6 Fehldrucken. Standard hatte bei 33 erfolgreichen Drucken keine Fehlalarme, Light bei 4 von 33. In der Creator-5-Gruppe erkannte Light beide Fehler und Standard einen; bei 9 erfolgreichen Drucken gab es bei beiden keine Fehlalarme. Standard wird als Voreinstellung empfohlen. Testen Sie Light zunächst ohne automatische Pause; die Stichprobe ist klein und garantiert keine gleichbleibende Erkennungsqualität bei anderen Drucken.
 
 Die Erkennung kann Druckfehler übersehen und Fehlalarme auslösen; sie ersetzt nicht die Überwachung des Drucks.
 

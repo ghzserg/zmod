@@ -61,7 +61,7 @@
 * C5 / C5 Pro: Experimentální [rozšíření eMMC](System.md#expand_emmc) od 10 GB (`EXPAND_EMMC`).
 * C5 / C5 Pro: Přidána kalibrace parkovacích poloh extruderů (`CALIBRATE_DOCK`).
 * Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
-* Přidán [Spaghetti](Plugin.md#spaghetti) – lokální detekce vad tisku s automatickou pauzou (nejméně 200 MiB RAM).
+* Přidán [Spaghetti](Plugin.md#spaghetti) – lokální detekce vad tisku s automatickou pauzou a výběrem Standard/Light (nejméně 200 MiB RAM).
 
 ### Verze 1.7.7
 01.12.2026

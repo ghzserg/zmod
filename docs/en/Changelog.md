@@ -61,7 +61,7 @@
 * C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).
 * C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`).
 * Removed `SKIP_LEVELING` from `START_PRINT`.
-* Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause (at least 200 MiB RAM).
+* Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause and Standard/Light selection (at least 200 MiB RAM).
 
 ### Version 1.7.7
 01.12.2026
