@@ -66,9 +66,9 @@ Pokud plugin již nepotřebujete, přepněte obě jeho tlačítka na šedou (vyp
 ---
 ## Spaghetti
 
-[Spaghetti](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md) je experimentální detektor vad tisku založený na PrintGuard Standard. Neuronová síť běží přímo v tiskárně, bez cloudu a externího počítače.
+[Spaghetti](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md) je experimentální detektor vad tisku založený na modelech PrintGuard Standard a Light. Neuronová síť běží přímo v tiskárně, bez cloudu a externího počítače.
 
-Podporovány jsou AD5X, Creator 5 / Creator 5 Pro a AD5M / AD5M Pro s rozšířenou RAM. Je potřeba nejméně **200 MiB fyzické paměti** (bez swapu), zapnutá kamera a verze pluginu v0.1.14 nebo novější. Na standardních AD5M / AD5M Pro se 128 MiB se detektor nespustí. Podpora ARM je zatím experimentální.
+Podporovány jsou AD5X, Creator 5 / Creator 5 Pro a AD5M / AD5M Pro s rozšířenou RAM. Je potřeba nejméně **200 MiB fyzické paměti** (bez swapu), zapnutá kamera a verze pluginu v0.1.14 nebo novější. Na standardních AD5M / AD5M Pro se 128 MiB se detektor nespustí. Oba modely byly vyzkoušeny na AD5M s RAM rozšířenou na 256 MB.
 
 **Instalace:**
 
@@ -80,15 +80,22 @@ Podporovány jsou AD5X, Creator 5 / Creator 5 Pro a AD5M / AD5M Pro s rozšíře
 
 ```ini
 enable = 1
+light = 0
 interval = 3
 threshold = 0.75
 consecutive = 3
 gcode = _SPAGHETTI_DETECTED
 ```
 
-Ve výchozím nastavení se snímky analyzují pouze během tisku v intervalu tří sekund. Tři po sobě jdoucí snímky s hodnotou rizika alespoň 0.75 vyvolají uložení snímku, pozastavení tisku a oznámení (pokud jsou nastaveny oznamovací pluginy). Pro oznámení bez pauzy nastavte `gcode = _SPAGHETTI_DETECTED PAUSE=0`, pro pouhý záznam do logu a ukládání snímků `gcode =`. Detektor vypnete nastavením `enable = 0`.
+`light = 0` vybírá Standard (výchozí volba i při chybějícím parametru); `light = 1` vybírá Light (od [v0.1.21](https://github.com/ghzserg/zmod_spaghetti/releases/tag/v0.1.21)). Do paměti se načítá pouze vybraný model, mimo tisk se z paměti uvolní. Práh, počet po sobě jdoucích snímků a interval se nastavují stejně pro oba modely.
 
-Po změně nastavení uložte soubor a restartujte tiskárnu. Logy (pět souborů, rotace při 1 MiB) a snímky při poplachu (`alerts/`) jsou uloženy v `mod_data/spaghetti/`. Snímky se automaticky nemažou. Plugin aktualizujte pouze mimo tisk a poté restartujte tiskárnu.
+Snímky se analyzují pouze během tisku, ve výchozím nastavení každé 3 sekundy na AD5X a Creator 5 / Pro a každých 10 sekund na AD5M / Pro. Na AD5M / Pro se hodnota `interval` menší než 5 změní na 10. Pokud analýza trvá déle než interval, další snímek se pořídí ihned po jejím dokončení. Snímek se uloží při každém dosažení prahu rizika 0.75; tři po sobě jdoucí snímky s hodnotou alespoň tohoto prahu vyvolají pozastavení tisku a oznámení (pokud jsou nastaveny oznamovací pluginy). Pro oznámení bez pauzy nastavte `gcode = _SPAGHETTI_DETECTED PAUSE=0`, pro pouhý záznam do logu a ukládání snímků `gcode =`. Detektor vypnete nastavením `enable = 0`.
+
+Po změně nastavení uložte soubor a restartujte tiskárnu. Logy (pět souborů, rotace při 1 MiB) a snímky při poplachu (`alerts/`) jsou uloženy v `mod_data/log/spaghetti/`. Snímky se automaticky nemažou. Plugin aktualizujte pouze mimo tisk a poté restartujte tiskárnu.
+
+**Výběr modelu.** Předběžná měření během tisku na AD5M s 256 MB RAM ukázala u Standard přibližně 4,4 s na snímek a 33,7 MiB PSS, u Light po prvním snímku přibližně 2,0 s a 25,3 MiB PSS. Light je přibližně 2,2krát rychlejší a spotřebuje o 25 % méně paměti (PSS). Podmínky měření nebyly zcela totožné; pro oba modely nadále platí minimum 200 MiB RAM.
+
+Při testu 39 časosběrných videí (17 654 snímků) s výchozími oblastmi zájmu, prahem 0.75 a třemi po sobě jdoucími snímky oba modely vyvolaly poplach u 5 ze 6 neúspěšných tisků. Standard neměl žádný falešný poplach u 33 úspěšných tisků, Light u 4 z 33. Ve skupině Creator 5 Light rozpoznal obě vady a Standard jednu; ani jeden nevyvolal falešný poplach u 9 úspěšných tisků. Jako výchozí se doporučuje Standard. Light nejprve zkoušejte bez automatického pozastavení; vzorek je malý a nezaručuje stejnou kvalitu detekce u jiných tisků.
 
 Detektor může vady přehlédnout nebo vyvolat falešný poplach; nenahrazuje dohled nad tiskem.
 
