@@ -225,7 +225,7 @@ For example, using the value `30` will abort printing in silent mode if any prob
 
 ---
 
-To automatically turn off heating of unused extruders during multi-color printing, use the parameter **unused_extruders_off_time**. It sets the timeout (in minutes) after which an idle tool will be turned off to avoid filament degradation and idle operation.
+To automatically turn off heating of unused hotends during multi-color printing, use the parameter **unused_extruders_off_time**. It sets the timeout (in minutes) after which heating of an idle hotend will be turned off to avoid filament degradation and unnecessary energy use.
 
 ```
 SAVE_ZMOD_DATA unused_extruders_off_time=5
@@ -234,8 +234,8 @@ SAVE_ZMOD_DATA unused_extruders_off_time=5
 Details: [UNUSED_EXTRUDERS_OFF_TIME](/Global/#unused_extruders_off_time).
 
 You can set the following values (in minutes):
-* `0` — function disabled (extruders do not turn off during idle)
-* `5`, `10`, `20`, `40`, `60` — time after which the unused extruder will be turned off
+* `0` — function disabled (hotend heating is not turned off during idle)
+* `5`, `10`, `20`, `40`, `60` — time after which heating of the unused hotend will be turned off
 
 **Important:** For this option to work correctly, **Ooze prevention** must be enabled in the slicer (`Print settings` > `Multimaterial` > `Ooze prevention`). Without it, the printer cannot correctly handle the temperature modes of idle hotends during filament change.
 
@@ -258,9 +258,9 @@ SAVE_ZMOD_DATA KLIPPER_C5=1
 
 ---
 
-## `zmod_color` settings { #zmod_color }
+## `zmod_color` settings: tool changes, Auto PA and filament types { #zmod_color }
 
-These settings are only for use with the native screen disabled (`DISPLAY_OFF`).
+These settings are only for use with the **native screen disabled** (`DISPLAY_OFF`).
 
 In Fluidd, open `mod_data/user.cfg` and add the options you want under a single `[zmod_color]` section. Restart Klipper. Z-Mod updates preserve this file.
 
@@ -272,12 +272,12 @@ In Fluidd, open `mod_data/user.cfg` and add the options you want under a single 
 | `orca_lanes` | `True` | Publish filament color and type to Moonraker for OrcaSlicer. Requires the native screen to be disabled. Publishing is skipped when HelixScreen manages colors. Sync requires the `Moonraker` printer agent. |
 | `filament_TYPE` | depends on type | Purging temperature for type `TYPE`, in °C. Loading uses +30 °C and standby uses −100 °C relative to this value. |
 | `hide_filament_types` | empty | Comma-separated types to hide from the selection menu. |
-| `retry` | `5` | Number of pickup or docking attempts. |
-| `t_accel` | `8000` | Acceleration during pickup and docking, mm/s². |
-| `t_end_accel` | `20000` | Acceleration after pickup or docking, mm/s². |
-| `t_travel_speed` | `500` | Fast approach to the dock, mm/s. |
-| `t_dock_speed` | `90` | Entry into the dock, mm/s. |
-| `t_undock_speed` | `80` | Exit from the dock, mm/s. |
+| `retry` | `5` | Number of attempts to pick up or park an extruder in its dock (parking pocket). |
+| `t_accel` | `8000` | Carriage acceleration during extruder pickup and docking, mm/s². |
+| `t_end_accel` | `20000` | Carriage acceleration after extruder pickup or docking, mm/s². |
+| `t_travel_speed` | `500` | Fast carriage approach speed to the dock, mm/s. |
+| `t_dock_speed` | `90` | Carriage speed when entering the dock, mm/s. |
+| `t_undock_speed` | `80` | Carriage speed when leaving the dock, mm/s. |
 | `t_grab_exit_speed` | `25` | Slow exit after `MOTOR_GRAB2`, mm/s. |
 | `t_return_speed` | `500` | XY return after a tool change with the native screen disabled, mm/s. |
 | `plate_z` | `0.061` | Z correction for plate thickness, mm. |
@@ -549,7 +549,7 @@ T_INFO
 
 **How to read:**
 
-- `home` — the extruder is in its place (in the parking pocket).
+- `home` — the extruder is in its place (in the dock, or parking pocket).
 - `HEAD` — the extruder is installed on the print head.
 - `?` — undefined state (sensors did not trigger).
 - `ERROR (both)` — error: the extruder is both home and on the head (sensor desync).

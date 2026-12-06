@@ -224,7 +224,7 @@ Například použití hodnoty `30` povede ke zrušení tisku v tichém režimu, 
 
 ---
 
-Chcete-li automaticky vypnout ohřev nepoužívaných extruderů při vícebarevném tisku, použijte parametr **unused_extruders_off_time**. Nastavuje dobu čekání (v minutách), po které bude nečinný nástroj vypnut, aby se zabránilo degradaci filamentu a zbytečnému ohřevu.
+Chcete-li automaticky vypnout ohřev nepoužívaných hotendů při vícebarevném tisku, použijte parametr **unused_extruders_off_time**. Nastavuje dobu čekání (v minutách), po které bude ohřev nečinného hotendu vypnut, aby se zabránilo degradaci filamentu a zbytečné spotřebě energie.
 
 ```
 SAVE_ZMOD_DATA unused_extruders_off_time=5
@@ -233,8 +233,8 @@ SAVE_ZMOD_DATA unused_extruders_off_time=5
 Podrobnosti: [UNUSED_EXTRUDERS_OFF_TIME](/cs/Global/#unused_extruders_off_time).
 
 Můžete nastavit následující hodnoty (v minutách):
-* `0` — funkce vypnuta (extrudery se během nečinnosti nevypínají)
-* `5`, `10`, `20`, `40`, `60` — doba, po které bude nepoužívaný extruder vypnut
+* `0` — funkce vypnuta (ohřev hotendů se během nečinnosti nevypíná)
+* `5`, `10`, `20`, `40`, `60` — doba, po které bude vypnut ohřev nepoužívaného hotendu
 
 **Důležité:** Pro správnou funkci této volby musí být ve sliceru zapnuta funkce **Ooze prevention** (Prevence vytékání plastu) (`Nastavení tisku` > `Multimateriál` > `Ooze prevention`). Bez ní tiskárna nedokáže správně zpracovat teplotní režimy nečinných hotendů během výměny filamentu.
 
@@ -257,9 +257,9 @@ SAVE_ZMOD_DATA KLIPPER_C5=1
 
 ---
 
-## Nastavení `zmod_color` { #zmod_color }
+## Nastavení `zmod_color`: výměna extruderů, Auto PA a typy filamentu { #zmod_color }
 
-Tato nastavení platí pouze při vypnuté originální obrazovce (`DISPLAY_OFF`).
+Tato nastavení platí pouze při **vypnuté originální obrazovce** (`DISPLAY_OFF`).
 
 Ve Fluidd otevřete `mod_data/user.cfg` a přidejte požadované volby do jedné sekce `[zmod_color]`. Restartujte Klipper. Soubor se při aktualizaci Z-Mod zachová.
 
@@ -271,12 +271,12 @@ Ve Fluidd otevřete `mod_data/user.cfg` a přidejte požadované volby do jedné
 | `orca_lanes` | `True` | Zveřejnit barvu a typ filamentu v Moonrakeru pro OrcaSlicer. Vyžaduje vypnutou originální obrazovku. Pokud barvy spravuje HelixScreen, zveřejnění se přeskočí. Synchronizace vyžaduje agenta `Moonraker`. |
 | `filament_TYPE` | podle typu | Teplota proplachu pro typ `TYPE` ve °C. Při zavádění je o 30 °C vyšší, v pohotovostním režimu o 100 °C nižší. |
 | `hide_filament_types` | prázdné | Čárkami oddělené typy filamentu skryté v nabídce výběru. |
-| `retry` | `5` | Počet pokusů o uchopení nebo zaparkování. |
-| `t_accel` | `8000` | Zrychlení při uchopení a parkování, mm/s². |
-| `t_end_accel` | `20000` | Zrychlení po uchopení nebo zaparkování, mm/s². |
-| `t_travel_speed` | `500` | Rychlý příjezd k parkovací pozici, mm/s. |
-| `t_dock_speed` | `90` | Zasunutí do parkovací pozice, mm/s. |
-| `t_undock_speed` | `80` | Výjezd z parkovací pozice, mm/s. |
+| `retry` | `5` | Počet pokusů o uchopení extruderu nebo jeho zaparkování do doku (parkovací pozice). |
+| `t_accel` | `8000` | Zrychlení vozíku při uchopení a parkování extruderu, mm/s². |
+| `t_end_accel` | `20000` | Zrychlení vozíku po uchopení nebo zaparkování extruderu, mm/s². |
+| `t_travel_speed` | `500` | Rychlost rychlého příjezdu vozíku k doku, mm/s. |
+| `t_dock_speed` | `90` | Rychlost zasunutí vozíku do doku, mm/s. |
+| `t_undock_speed` | `80` | Rychlost výjezdu vozíku z doku, mm/s. |
 | `t_grab_exit_speed` | `25` | Pomalý výjezd po `MOTOR_GRAB2`, mm/s. |
 | `t_return_speed` | `500` | Návrat po XY po výměně nástroje s vypnutou originální obrazovkou, mm/s. |
 | `plate_z` | `0.061` | Korekce Z pro tloušťku desky, mm. |
@@ -548,7 +548,7 @@ T_INFO
 
 **Jak to číst:**
 
-- `home` — extruder je na svém místě (v parkovací kapse).
+- `home` — extruder je na svém místě (v doku neboli parkovací kapse).
 - `HEAD` — extruder je nasazen na tiskové hlavě.
 - `?` — neurčitý stav (senzory nezareagovaly).
 - `ERROR (both)` — chyba: extruder je současně hlášen jako zaparkovaný i na hlavě (senzory nejsou synchronní).
