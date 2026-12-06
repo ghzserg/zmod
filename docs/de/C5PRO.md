@@ -224,7 +224,7 @@ Zum Beispiel führt die Verwendung des Werts `30` zum Abbruch des Drucks im leis
 
 ---
 
-Um die Heizung ungenutzter Extruder beim Mehrfarbdruck automatisch auszuschalten, verwenden Sie den Parameter **unused_extruders_off_time**. Er legt die Wartezeit (in Minuten) fest, nach der ein ungenutztes Werkzeug ausgeschaltet wird, um eine Zersetzung des Filaments und unnötiges Heizen zu vermeiden.
+Um die Heizung ungenutzter Hotends beim Mehrfarbdruck automatisch auszuschalten, verwenden Sie den Parameter **unused_extruders_off_time**. Er legt die Wartezeit (in Minuten) fest, nach der die Heizung eines ungenutzten Hotends ausgeschaltet wird, um eine Zersetzung des Filaments und unnötigen Energieverbrauch zu vermeiden.
 
 ```
 SAVE_ZMOD_DATA unused_extruders_off_time=5
@@ -233,8 +233,8 @@ SAVE_ZMOD_DATA unused_extruders_off_time=5
 Mehr dazu: [UNUSED_EXTRUDERS_OFF_TIME](/de/Global/#unused_extruders_off_time).
 
 Sie können die folgenden Werte festlegen (in Minuten):
-* `0` — Funktion deaktiviert (Extruder werden während des Leerlaufs nicht ausgeschaltet)
-* `5`, `10`, `20`, `40`, `60` — Zeit, nach der der ungenutzte Extruder ausgeschaltet wird
+* `0` — Funktion deaktiviert (die Hotend-Heizungen werden im Leerlauf nicht ausgeschaltet)
+* `5`, `10`, `20`, `40`, `60` — Zeit, nach der die Heizung des ungenutzten Hotends ausgeschaltet wird
 
 **Wichtig:** Damit diese Option korrekt funktioniert, muss im Slicer die Funktion **Ooze prevention** (Verhinderung des Auslaufens von Kunststoff) aktiviert sein (`Druckeinstellungen` > `Multimaterial` > `Ooze prevention`). Ohne sie kann der Drucker die Temperaturen der ungenutzten Hotends während des Filamentwechsels nicht korrekt verarbeiten.
 
@@ -257,9 +257,9 @@ SAVE_ZMOD_DATA KLIPPER_C5=1
 
 ---
 
-## `zmod_color`-Einstellungen { #zmod_color }
+## `zmod_color`-Einstellungen: Werkzeugwechsel, Auto PA und Filamenttypen { #zmod_color }
 
-Diese Einstellungen gelten nur bei deaktiviertem Originalbildschirm (`DISPLAY_OFF`).
+Diese Einstellungen gelten nur bei **deaktiviertem Originalbildschirm** (`DISPLAY_OFF`).
 
 Öffnen Sie in Fluidd die Datei `mod_data/user.cfg` und tragen Sie die gewünschten Optionen in einen gemeinsamen Abschnitt `[zmod_color]` ein. Starten Sie Klipper neu. Die Datei bleibt bei Z-Mod-Updates erhalten.
 
@@ -271,12 +271,12 @@ Diese Einstellungen gelten nur bei deaktiviertem Originalbildschirm (`DISPLAY_OF
 | `orca_lanes` | `True` | Filamentfarbe und -typ für OrcaSlicer in Moonraker veröffentlichen. Erfordert einen deaktivierten Originalbildschirm. Verwaltet HelixScreen die Farben, entfällt die Veröffentlichung. Die Synchronisierung erfordert den Printer Agent `Moonraker`. |
 | `filament_TYPE` | je nach Typ | Spültemperatur für den Typ `TYPE` in °C. Beim Laden wird der Wert um 30 °C erhöht, im Standby um 100 °C gesenkt. |
 | `hide_filament_types` | leer | Durch Kommas getrennte Filamenttypen, die im Auswahlmenü ausgeblendet werden. |
-| `retry` | `5` | Anzahl der Versuche beim Aufnehmen oder Andocken. |
-| `t_accel` | `8000` | Beschleunigung beim Aufnehmen und Andocken, mm/s². |
-| `t_end_accel` | `20000` | Beschleunigung nach dem Aufnehmen oder Andocken, mm/s². |
-| `t_travel_speed` | `500` | Schnelle Anfahrt der Werkzeugaufnahme, mm/s. |
-| `t_dock_speed` | `90` | Einfahren in die Werkzeugaufnahme, mm/s. |
-| `t_undock_speed` | `80` | Ausfahren aus der Werkzeugaufnahme, mm/s. |
+| `retry` | `5` | Anzahl der Versuche, einen Extruder aufzunehmen oder in seiner Parkstation (Dock) abzulegen. |
+| `t_accel` | `8000` | Beschleunigung des Schlittens beim Aufnehmen und Andocken des Extruders, mm/s². |
+| `t_end_accel` | `20000` | Beschleunigung des Schlittens nach dem Aufnehmen oder Andocken des Extruders, mm/s². |
+| `t_travel_speed` | `500` | Geschwindigkeit des Schlittens bei schneller Anfahrt des Docks, mm/s. |
+| `t_dock_speed` | `90` | Geschwindigkeit des Schlittens beim Einfahren in das Dock, mm/s. |
+| `t_undock_speed` | `80` | Geschwindigkeit des Schlittens beim Ausfahren aus dem Dock, mm/s. |
 | `t_grab_exit_speed` | `25` | Langsames Ausfahren nach `MOTOR_GRAB2`, mm/s. |
 | `t_return_speed` | `500` | XY-Rückfahrt nach dem Werkzeugwechsel bei deaktiviertem Originalbildschirm, mm/s. |
 | `plate_z` | `0.061` | Z-Korrektur für die Plattenstärke, mm. |
@@ -548,7 +548,7 @@ T_INFO
 
 **Wie man es liest:**
 
-- `home` — der Extruder ist an seinem Platz (in der Parktasche).
+- `home` — der Extruder ist an seinem Platz (in der Parkstation, auch Dock genannt).
 - `HEAD` — der Extruder ist am Druckkopf installiert.
 - `?` — unbestimmter Zustand (Sensoren haben nicht ausgelöst).
 - `ERROR (both)` — Fehler: Der Extruder wird gleichzeitig als geparkt und am Kopf erkannt (Sensoren nicht synchron).
