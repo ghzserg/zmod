@@ -59,9 +59,20 @@
 #### Z-Mod
 
 * C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).
-* C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`).
+* C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`), also available from the Tune tab in GuppyScreen.
 * Removed `SKIP_LEVELING` from `START_PRINT`.
 * Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause and Standard/Light selection (at least 200 MiB RAM).
+* Spaghetti restarts automatically after an update through Fluidd when no print is running or paused.
+* Fixed MIDI playback failing to start on printers with a broken library link.
+* AD5X / C5 / C5 Pro: Fixed incorrect note pitches during MIDI playback.
+
+#### GuppyScreen
+
+* Screen sleep timeout changes take effect immediately. `None` disables the timer.
+
+#### Orca FF
+
+* AD5X / C5 / C5 Pro: OrcaSlicer receives exact spool colors from Spoolman/AFC for automatic filament mapping.
 
 ### Version 1.7.7
 01.12.2026

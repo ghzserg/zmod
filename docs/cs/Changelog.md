@@ -59,9 +59,20 @@
 #### Z-Mod
 
 * C5 / C5 Pro: Experimentální [rozšíření eMMC](System.md#expand_emmc) od 10 GB (`EXPAND_EMMC`).
-* C5 / C5 Pro: Přidána kalibrace parkovacích poloh extruderů (`CALIBRATE_DOCK`).
+* C5 / C5 Pro: Přidána kalibrace parkovacích poloh extruderů (`CALIBRATE_DOCK`), dostupná také na kartě Tune v GuppyScreen.
 * Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
 * Přidán [Spaghetti](Plugin.md#spaghetti) – lokální detekce vad tisku s automatickou pauzou a výběrem Standard/Light (nejméně 200 MiB RAM).
+* Spaghetti se po aktualizaci přes Fluidd automaticky restartuje, pokud neprobíhá tisk ani není pozastavený.
+* Opraveno spuštění přehrávání MIDI na tiskárnách s neplatným odkazem na knihovnu.
+* AD5X / C5 / C5 Pro: Opravena výška tónů při přehrávání MIDI.
+
+#### GuppyScreen
+
+* Změna doby vypnutí displeje se použije ihned. Volba `None` časovač vypne.
+
+#### Orca FF
+
+* AD5X / C5 / C5 Pro: OrcaSlicer dostává přesné barvy cívek ze Spoolmanu/AFC pro automatické přiřazení filamentu.
 
 ### Verze 1.7.7
 01.12.2026
