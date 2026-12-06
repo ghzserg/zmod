@@ -66,6 +66,14 @@
 * Fixed MIDI playback failing to start on printers with a broken library link.
 * AD5X / C5 / C5 Pro: Fixed incorrect note pitches during MIDI playback.
 
+#### GuppyScreen
+
+* Screen sleep timeout changes take effect immediately. `None` disables the timer.
+
+#### Orca FF
+
+* AD5X / C5 / C5 Pro: OrcaSlicer receives exact spool colors from Spoolman/AFC for automatic filament mapping.
+
 ### Version 1.7.7
 01.12.2026
 

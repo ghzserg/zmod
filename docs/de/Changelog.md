@@ -67,6 +67,14 @@
 	* MIDI-Wiedergabe startet wieder auf Druckern mit einer defekten Bibliotheksverknüpfung.
 	* AD5X / C5 / C5 Pro: Falsche Tonhöhen bei der MIDI-Wiedergabe korrigiert.
 
+	#### GuppyScreen
+
+	* Änderungen an der Bildschirm-Abschaltzeit gelten sofort. `None` deaktiviert den Timer.
+
+	#### Orca FF
+
+	* AD5X / C5 / C5 Pro: OrcaSlicer erhält für die automatische Filamentzuordnung die exakten Spulenfarben aus Spoolman/AFC.
+
 ??? note "Version 1.7.7"
 	### Version 1.7.7
 	01.12.2026

@@ -66,6 +66,14 @@
 * Opraveno spuštění přehrávání MIDI na tiskárnách s neplatným odkazem na knihovnu.
 * AD5X / C5 / C5 Pro: Opravena výška tónů při přehrávání MIDI.
 
+#### GuppyScreen
+
+* Změna doby vypnutí displeje se použije ihned. Volba `None` časovač vypne.
+
+#### Orca FF
+
+* AD5X / C5 / C5 Pro: OrcaSlicer dostává přesné barvy cívek ze Spoolmanu/AFC pro automatické přiřazení filamentu.
+
 ### Verze 1.7.7
 01.12.2026
 
