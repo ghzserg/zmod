@@ -56,6 +56,8 @@ SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+Для быстрого расчёта области KAMP [настройте G-код заголовка файла в OrcaSlicer](/ru/Setup/#orca-file-header-gcode).
+
 [Какие есть варианты снятия карты стола?](/ru/FAQ/#какие-есть-варианты-снятия-карты-стола)
 
 *дикобраз*

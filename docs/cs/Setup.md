@@ -160,6 +160,15 @@
     
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
+    <a id="orca-file-header-gcode"></a>Pro rychlejší výpočet oblasti KAMP otevřete v OrcaSliceru nastavení tiskárny a přejděte na **G-code zařízení** → **G-code hlavičky souboru**. Nahraďte obsah pole těmito dvěma řádky.
+
+    ```gcode
+    ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Uložte profil tiskárny a znovu naslicujte model. OrcaSlicer doplní souřadnice hranic první vrstvy.
+
 20. [Povolit ověření MD5](/cs/Recommendations/#povolit-kontrolu-kontrolního-součtu-md5)
 
     <img width="476" height="355" alt="image" src="../../images/0b59a617-5613-4def-aa01-7fe038898863.png" />

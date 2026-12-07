@@ -206,6 +206,15 @@ For correct layer counting in Fluidd, add to the before layer change code:
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+To speed up KAMP, open your OrcaSlicer printer settings and go to **Machine G-code** → **File header G-code**. Replace the contents of the field with these two lines.
+
+```gcode
+; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+```
+
+Save the printer preset and slice the model again. OrcaSlicer will insert the first-layer bounds.
+
 To enable auto-leveling for every print, enter once in Fluidd/Mainsail console:
 ```
 SAVE_ZMOD_DATA CLOSE_DIALOGS=2 PRINT_LEVELING=1 USE_KAMP=1

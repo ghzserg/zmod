@@ -215,6 +215,15 @@ END_PRINT
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+Для быстрого расчёта области KAMP откройте в OrcaSlicer настройки принтера → **Вставка G-кода** → **G-код заголовка файла**. Замените содержимое поля на эти две строки.
+
+```gcode
+; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+```
+
+Сохраните профиль принтера и заново нарежьте модель. OrcaSlicer подставит координаты границ первого слоя.
+
 Если вы хотите включить автокалибровку при каждой печати, введите 1 раз в консоль Fluidd/Mainsail:
 ```
 SAVE_ZMOD_DATA CLOSE_DIALOGS=2 PRINT_LEVELING=1 USE_KAMP=1

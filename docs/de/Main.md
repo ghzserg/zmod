@@ -60,6 +60,8 @@ SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+Für eine schnellere KAMP-Berechnung [richten Sie den Datei Header G-Code in OrcaSlicer ein](/de/Setup/#orca-file-header-gcode).
+
 [Optionen der Bettnivellierung](/de/FAQ/#welche-optionen-stehen-für-die-bettnivellierung-zur-verfügung)
 
 #### Dies sind keine START_PRINT-Parameter, sondern globale Flags/Parameter, die über [SAVE_ZMOD_DATA](/de/Global/#parameter-für-den-start-des-druckvorgangs-und-die-erstellung-einer-bettkarte-start_print) gesetzt werden:
