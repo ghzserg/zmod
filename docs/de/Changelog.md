@@ -66,6 +66,15 @@
 	* Spaghetti startet nach einem Update über Fluidd automatisch neu, wenn kein Druck läuft oder pausiert ist.
 	* MIDI-Wiedergabe startet wieder auf Druckern mit einer defekten Bibliotheksverknüpfung.
 	* AD5X / C5 / C5 Pro: Falsche Tonhöhen bei der MIDI-Wiedergabe korrigiert.
+	* Schnelles KAMP liest die Grenzen der ersten Schicht aus den 3MF-Metadaten oder aus `ZMOD_BOUNDS` im G-Code-Header, ohne die gesamte Datei zu durchsuchen.
+	* Klipper-Startfehler durch einen verbliebenen Konfigurationsverweis nach unterbrochener Plugin-Entfernung behoben.
+
+	#### Klipper
+
+	* AD5M / AD5M Pro / AD5X: Fehler in `delayed_gcode`-Vorlagen werden in der Konsole angezeigt.
+	* AD5M / AD5M Pro / AD5X: Bereits aktivierte Endschalter werden bei einem Fehler in der Homing-Vorbereitung freigegeben.
+	* C5 Pro: Lange Intervalle zwischen Schritten und die Verlängerung der Endschalter-Synchronisierung (TRSYNC) korrigiert.
+	* C5 Pro: Weniger doppelte Verarbeitung, wenn mehrere Clients dieselben Klipper-Statusdaten abonnieren.
 
 	#### GuppyScreen
 
