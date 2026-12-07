@@ -160,9 +160,10 @@
     
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
-    Pro rychlejší výpočet oblasti KAMP otevřete v OrcaSliceru nastavení tiskárny a přejděte na **G-code zařízení** → **G-code hlavičky souboru**. Na začátek pole přidejte tento řádek.
+    <a id="orca-file-header-gcode"></a>Pro rychlejší výpočet oblasti KAMP otevřete v OrcaSliceru nastavení tiskárny a přejděte na **G-code zařízení** → **G-code hlavičky souboru**. Nahraďte obsah pole těmito dvěma řádky.
 
     ```gcode
+    ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
     ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
     ```
 

@@ -210,6 +210,15 @@ Für eine korrekte Schichtzählung in Fluidd fügen Sie im „G-Code vor dem Sch
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+Für eine schnellere KAMP-Berechnung öffnen Sie in OrcaSlicer die Druckereinstellungen und wählen Sie **Maschinen G-Code** → **Datei Header G-Code**. Ersetzen Sie den Inhalt des Feldes durch diese beiden Zeilen.
+
+```gcode
+; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+```
+
+Speichern Sie das Druckerprofil und slicen Sie das Modell erneut. OrcaSlicer setzt die Koordinaten der ersten Schicht ein.
+
 Um die automatische Nivellierung für jeden Druck zu aktivieren, geben Sie dies einmalig in der Fluidd/Mainsail-Konsole ein:
 ```
 SAVE_ZMOD_DATA CLOSE_DIALOGS=2 PRINT_LEVELING=1 USE_KAMP=1

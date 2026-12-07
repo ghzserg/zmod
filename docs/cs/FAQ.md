@@ -176,6 +176,15 @@ Pro správné počítání vrstev ve Fluidd přidejte do G-code před změnou vr
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+Pro rychlejší výpočet oblasti KAMP otevřete v OrcaSliceru nastavení tiskárny a přejděte na **G-code zařízení** → **G-code hlavičky souboru**. Nahraďte obsah pole těmito dvěma řádky.
+
+```gcode
+; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+```
+
+Uložte profil tiskárny a znovu naslicujte model. OrcaSlicer doplní souřadnice hranic první vrstvy.
+
 Chcete-li při každém tisku měřit síť podložky, zadejte jednou v konzoli Fluidd/Mainsail:
 ```
 SAVE_ZMOD_DATA CLOSE_DIALOGS=2 PRINT_LEVELING=1 USE_KAMP=1

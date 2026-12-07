@@ -64,6 +64,8 @@ Add to layer change G-code:
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+To speed up KAMP, [set the file header G-code in OrcaSlicer](/Setup/#orca-file-header-gcode).
+
 [Bed leveling options](/FAQ/#what-options-are-available-for-bed-leveling)
 
 ---

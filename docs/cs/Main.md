@@ -64,6 +64,8 @@ Přidejte do G-code pro změnu vrstvy:
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+Pro rychlejší výpočet oblasti KAMP [nastavte G-code hlavičky souboru v OrcaSliceru](/cs/Setup/#orca-file-header-gcode).
+
 [Možnosti vyrovnání podložky](/cs/FAQ/#jaké-jsou-možnosti-pro-vyrovnávání-podložky)
 
 ---
