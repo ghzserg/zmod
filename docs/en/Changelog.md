@@ -65,6 +65,15 @@
 * Spaghetti restarts automatically after an update through Fluidd when no print is running or paused.
 * Fixed MIDI playback failing to start on printers with a broken library link.
 * AD5X / C5 / C5 Pro: Fixed incorrect note pitches during MIDI playback.
+* Fast KAMP reads first-layer bounds from 3MF metadata or the `ZMOD_BOUNDS` G-code header without scanning the entire file.
+* Fixed a Klipper startup error caused by a stale configuration reference after interrupted plugin removal.
+
+#### Klipper
+
+* AD5M / AD5M Pro / AD5X: `delayed_gcode` template errors are shown in the console.
+* AD5M / AD5M Pro / AD5X: Endstops that have already started are released if homing setup fails.
+* C5 Pro: Fixed handling of long intervals between steps and renewal of endstop synchronization (TRSYNC).
+* C5 Pro: Reduced duplicate work when multiple clients subscribe to the same Klipper status data.
 
 #### GuppyScreen
 

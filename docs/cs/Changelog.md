@@ -65,6 +65,15 @@
 * Spaghetti se po aktualizaci přes Fluidd automaticky restartuje, pokud neprobíhá tisk ani není pozastavený.
 * Opraveno spuštění přehrávání MIDI na tiskárnách s neplatným odkazem na knihovnu.
 * AD5X / C5 / C5 Pro: Opravena výška tónů při přehrávání MIDI.
+* Rychlý KAMP načítá hranice první vrstvy z metadat 3MF nebo z řádku `ZMOD_BOUNDS` v hlavičce G-code bez procházení celého souboru.
+* Opravena chyba při spuštění Klipperu způsobená zbylým odkazem na konfiguraci po přerušeném odebrání pluginu.
+
+#### Klipper
+
+* AD5M / AD5M Pro / AD5X: Chyby šablon `delayed_gcode` se zobrazují v konzoli.
+* AD5M / AD5M Pro / AD5X: Při chybě během přípravy návratu do výchozí polohy se uvolní již aktivované koncové spínače.
+* C5 Pro: Opraveno zpracování dlouhých intervalů mezi kroky a prodlužování synchronizace koncových spínačů (TRSYNC).
+* C5 Pro: Omezeno opakované zpracování při odběru stejných stavových údajů Klipperu více klienty.
 
 #### GuppyScreen
 
