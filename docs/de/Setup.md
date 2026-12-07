@@ -140,6 +140,14 @@
 
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
+    Für eine schnellere KAMP-Berechnung öffnen Sie in OrcaSlicer die Druckereinstellungen und wählen Sie **Maschinen G-Code** → **Datei Header G-Code**. Fügen Sie diese Zeile am Anfang des Feldes ein.
+
+    ```gcode
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Speichern Sie das Druckerprofil und slicen Sie das Modell erneut. OrcaSlicer setzt die Koordinaten der ersten Schicht ein.
+
     Wechseln Sie auf das Protokoll „Octo/Klipper“:
 
     - **Host Type**: `Octo/Klipper`

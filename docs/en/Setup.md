@@ -164,6 +164,14 @@
     
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
+    To speed up KAMP, open your OrcaSlicer printer settings and go to **Machine G-code** → **File header G-code**. Add this line at the top of the field.
+
+    ```gcode
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Save the printer preset and slice the model again. OrcaSlicer will insert the first-layer bounds.
+
 20. [Enable MD5 verification](/Recommendations/#enable-md5-checksum-control)
 
     <img width="476" height="355" alt="image" src="../../images/0b59a617-5613-4def-aa01-7fe038898863.png" />

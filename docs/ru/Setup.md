@@ -142,6 +142,14 @@
 
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
+    Для быстрого расчёта области KAMP откройте в OrcaSlicer настройки принтера → **Вставка G-кода** → **G-код заголовка файла**. Добавьте эту строку в начало поля.
+
+    ```gcode
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Сохраните профиль принтера и заново нарежьте модель. OrcaSlicer подставит координаты границ первого слоя.
+
     Включить исключение объектов:
     
     <img width="473" height="395" alt="image" src="../../images/ca4c5330-dc88-4372-a3c8-51527ae76146.png" />
