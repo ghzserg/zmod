@@ -85,6 +85,10 @@
 
 	* AD5X / C5 / C5 Pro: OrcaSlicer erhält für die automatische Filamentzuordnung die exakten Spulenfarben aus Spoolman/AFC.
 
+	#### OrcaSlicer
+
+	* Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer dokumentiert: Druckaufträge, Filamentzuordnung und Druckersteuerung.
+
 ??? note "Version 1.7.7"
 	### Version 1.7.7
 	01.12.2026

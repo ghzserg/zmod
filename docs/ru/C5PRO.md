@@ -32,6 +32,8 @@
 
 Альтернатива: с параметром [ORCA_FF](/ru/Global/#orca_ff) катушки для цветов выбираются прямо в OrcaSlicer или Flash Studio при отправке на печать.
 
+Для выбора катушек в оригинальной OrcaSlicer также можно использовать [Z-Mod Printer Agent](OrcaSlicer.md).
+
 <img width="851" height="582" alt="{8C3C174F-A553-405C-8228-7BC8EB293094}" src="../../images/d8089f7d-fcf5-4a47-b664-a27db8b7e9d8.png" />
 
 **Что написано в меню печати:**

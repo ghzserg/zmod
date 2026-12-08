@@ -119,6 +119,8 @@
 
 18. [Send Files via "Octo/Klipper" for Printing](/Recommendations/#send-files-via-octoklipper-for-printing)
 
+    You can also use [Z-Mod Printer Agent](OrcaSlicer.md) to send prints and control the printer from OrcaSlicer.
+
     You **need to switch to the Octo/Klipper protocol**:
     
     - **Host Type**: `Octo/Klipper`

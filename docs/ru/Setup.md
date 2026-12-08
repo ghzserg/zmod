@@ -116,6 +116,8 @@
 
 19. [Настройте Orca](/ru/Recommendations/#отправляйте-файлы-на-печать-через-octoklipper)
 
+    Также можно использовать [Z-Mod Printer Agent](OrcaSlicer.md) для отправки на печать и управления принтером из OrcaSlicer.
+
 	[Готовые профили](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
     
     Весь стартовый код нужно заменить на этот:

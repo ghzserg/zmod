@@ -138,6 +138,8 @@ Es wird empfohlen, den [globalen Parameter FORCE_MD5](/de/Global/#force_md5) `SA
 
 ### Senden Sie Dateien zum Drucken über "Octo/Klipper"
 
+Alternativ können Sie mit dem [Z-Mod Printer Agent](OrcaSlicer.md) Druckaufträge senden und den Drucker direkt in OrcaSlicer steuern.
+
 Das native FF-Protokoll überträgt gelegentlich beschädigte Dateien und erzeugt keine Vorschaubilder und Metadaten für den Telegram-Bot.
 
 In Orca: Klicken Sie auf das WLAN-Symbol neben dem Drucker:

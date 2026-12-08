@@ -602,6 +602,8 @@ Um auf den Drucker zuzugreifen, geben Sie einfach die IP-Adresse des Druckers ei
 
 [So richten Sie Orca ein](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper)
 
+Alternativ können Sie mit dem [Z-Mod Printer Agent](OrcaSlicer.md) Druckaufträge senden und den Drucker direkt in OrcaSlicer steuern.
+
 #### Ich habe die Weboberfläche umgestellt, und jetzt funktioniert nichts mehr
 
 Wenn Sie die Weboberfläche mit dem Makro [WEB](/de/System/#web) umschalten *whoosh*

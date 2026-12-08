@@ -28,7 +28,7 @@ Zde je, co získáte instalací Z-Mod:
 **Z-Mod**: Kompletní ovládání přes prohlížeč z vašeho PC nebo telefonu:
 
 - **Fluidd / Mainsail**: Intuitivní webová rozhraní zobrazující živé statistiky tisku, teploty, ovládání rychlosti ventilátoru, pohyb os a plný přístup ke konzoli.
-- **Odesílání souborů přes „Octo/Klipper“**: Bezproblémová integrace s Orca Slicer a dalšími slicery pro přímý přenos G-code souborů. V OrcaSliceru vyberte agenta `Moonraker`.
+- **Odesílání souborů přes „Octo/Klipper“**: Bezproblémová integrace s Orca Slicer a dalšími slicery pro přímý přenos G-code souborů. V OrcaSliceru vyberte agenta `Moonraker`. K odesílání tisku a ovládání tiskárny přímo z OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
 - **Přístup k webovému rozhraní tiskárny přes internet** pomocí cloudové služby [zmod.link](https://zmod.link)
 - **Oznámení v Telegramu a více než 100 dalších službách** [plugin notify](https://github.com/ghzserg/notify/) nebo pouze Telegram s menší spotřebou paměti: [plugin Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme.md)
 
