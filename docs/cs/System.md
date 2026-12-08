@@ -30,7 +30,7 @@ Použijte tlačítko s výběrem parametru v seznamu „Makra“ nebo příkaz v
 **GuppyScreen** (alternativní implementace obrazovky):
 
 - Podporuje všechny funkce nativní obrazovky kromě nastavení Wi-Fi.
-- Používá 4,8 MiB RAM na AD5M / AD5M Pro a 8,8 MiB na AD5X / C5 / C5 Pro.
+- Používá 4,8 MiB RAM na AD5M / AD5M Pro (nativní obrazovka: 26,4 MiB), 8,8 MiB na AD5X (nativní obrazovka: 44,8 MiB) a 8,8 MiB na C5 / C5 Pro.
 - Nezamrzá při restartu Klipperu.
 - Obsahuje další funkce, např. seznam všech maker včetně vašich vlastních.
 - Doporučeno pro pracovní postupy bez nativní obrazovky.
