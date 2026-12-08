@@ -69,6 +69,7 @@
 	* Schnelles KAMP liest die Grenzen der ersten Schicht aus den 3MF-Metadaten oder aus `ZMOD_BOUNDS` im G-Code-Header, ohne die gesamte Datei zu durchsuchen.
 	* Klipper-Startfehler durch einen verbliebenen Konfigurationsverweis nach unterbrochener Plugin-Entfernung behoben.
 	* AD5M / AD5M Pro / AD5X: Während des Drucks in Z-Mod geänderter Z-Offset wird bei [LOAD_ZOFFSET=1](Global.md#load_zoffset), aktiviertem LAN-Modus und einer temporären automatischen Offset-Korrektur von null auf dem nativen Bildschirm gespeichert.
+	* Auswahl des Aufnahmeformats für USB-Kameras mit uStreamer korrigiert.
 
 	#### Klipper
 
@@ -85,6 +86,10 @@
 	#### Orca FF
 
 	* AD5X / C5 / C5 Pro: OrcaSlicer erhält für die automatische Filamentzuordnung die exakten Spulenfarben aus Spoolman/AFC.
+
+	#### Fluidd
+
+	* Das AFC-Panel zeigt die Farben mehrfarbiger Filamente aus Spoolman an.
 
 	#### OrcaSlicer
 
