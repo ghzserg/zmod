@@ -121,6 +121,8 @@ Here are the options for adding:
 
 ### Send Files via "Octo/Klipper" for Printing
 
+You can also use [Z-Mod Printer Agent](OrcaSlicer.md) to send prints and control the printer from OrcaSlicer.
+
 The native FF protocol occasionally transfers corrupted files and lacks metadata support for the Telegram bot.
 
 **In Orca:**

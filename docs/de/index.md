@@ -32,7 +32,7 @@ Das erhalten Sie, wenn Sie Z-Mod installieren:
 * **Z-Mod:** Sie haben die volle Kontrolle auf all Ihren Geräten – **egal ob im Browser, auf dem Computer oder dem Smartphone** – und können auch andere Slicer wie OrcaSlicer nutzen.
 
     - **Fluidd / Mainsail:** Benutzerfreundliche Weboberflächen, mit allen Druckinformationen, Temperaturen, Lüftersteuerung, Achsbewegung und vollem Zugriff auf die Befehlskonsole.
-    - **Dateiversand über "Octo/Klipper":** Integration mit Orca Slicer und anderen Slicern für den direkten G-Code-Versand. Wählen Sie in OrcaSlicer den Printer Agent `Moonraker`.
+    - **Dateiversand über "Octo/Klipper":** Integration mit Orca Slicer und anderen Slicern für den direkten G-Code-Versand. Wählen Sie in OrcaSlicer den Printer Agent `Moonraker`. Alternativ können Sie mit dem [Z-Mod Printer Agent](OrcaSlicer.md) Druckaufträge senden und den Drucker direkt in OrcaSlicer steuern.
     - **Zugriff auf die Weboberfläche des Druckers über das Internet:** Cloud-Dienst [zmod.link](https://zmod.link)
     - **Benachrichtigungen in Telegram und über 100 anderen Diensten:** [Plugin notify](https://github.com/ghzserg/notify/blob/main/Readme.md) oder nur Telegram mit weniger Speicherbedarf: [Plugin Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme.md)
 

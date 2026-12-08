@@ -1,0 +1,63 @@
+# Z-Mod Printer Agent für OrcaSlicer
+
+[Z-Mod Printer Agent](https://github.com/ghzserg/zmod_orca) ist ein Plugin für den originalen OrcaSlicer ab 2.5.3 mit Python-Agenten-Unterstützung. Die Verbindung zu Z-Mod erfolgt über Moonraker im lokalen Netzwerk.
+
+- AD5M / AD5M Pro: Dateiübertragung, Kamera und Druckersteuerung.
+- AD5X: zusätzlich Filamentzuordnung beim Senden eines Druckauftrags (IFS, einschließlich IFS Jacker mit bis zu 16 Slots).
+- Creator 5 / Creator 5 Pro: Werkzeug- und Spulenauswahl, Auto PA.
+
+!!! warning
+    Das Plugin ist experimentell. Grundfunktionen wurden auf dem C5 Pro getestet; AD5M, AD5X und neue Funktionen müssen noch getestet werden. Nur in einem vertrauenswürdigen lokalen Netzwerk verwenden; Moonraker nicht im Internet freigeben.
+
+## Installation
+
+- **Orca Plugin Hub:** Z-Mod Printer Agent im Katalog abonnieren, in OrcaSlicer mit demselben Orca-Cloud-Konto anmelden und **Plugins → Refresh → Activate** wählen.
+- **Manuell:** `zmod_orca_any.py` aus dem [aktuellen Release](https://github.com/ghzserg/zmod_orca/releases/latest) herunterladen, **Plugins → Install plugin** öffnen, Datei auswählen und Plugin aktivieren. OrcaSlicer bei Bedarf neu starten.
+
+![Plugins](../images/orca-03_plugins_window.jpg)
+
+## Verbindung einrichten
+
+Das passende Druckerprofil wählen. Vor dem Aktivieren der Druckeragenten auf das WLAN-Symbol neben dem Drucker klicken und die Verbindung einrichten:
+
+| Einstellung | Beispiel |
+|---|---|
+| Host Type | `Octo/Klipper` |
+| Printer Agent | `Moonraker` |
+| Hostname | `192.168.1.100:7125` |
+| Device UI URL | `http://192.168.1.100` |
+
+Das Benutzerprofil speichern. Falls die WLAN-Schaltfläche nicht verfügbar ist, die Druckeragenten vorübergehend deaktivieren (siehe unten). Für jeden Drucker die richtige IP-Adresse eintragen.
+
+## Agent aktivieren
+
+Im Hauptmenü **Preferences** öffnen.
+
+![Preferences](../images/orca-01_preferences_menu.jpg)
+
+Unter **Developer → Experimental Features** die Option **Use printer agents instead of print hosts** aktivieren.
+
+![Experimental Features](../images/orca-02_enable_printer_agents.jpg)
+
+In den Druckerprofileinstellungen (Expert mode) **Printer Agent → Z-Mod (Moonraker)** auswählen, falls der Agent nicht automatisch zugewiesen wurde. Profil speichern und die angeforderten Datei-, Hintergrundthread- und Netzwerkberechtigungen erteilen.
+
+## Drucken
+
+Modell slicen und **Print plate** oder **Send to printer** wählen. IP-Adresse, Farben und Materialien prüfen. Bei AD5X und C5 / Pro die Filamentzuordnung prüfen. Mit [Spoolman](Spoolman.md) und AFC stammen die Spulendaten aus Z-Mod. Bettnivellierung ist verfügbar, bei C5 / Pro auch Auto PA.
+
+![Print plate](../images/orca-04_send_print_job.jpg)
+
+## Druckersteuerung
+
+Im Tab **Device** stehen Kamera, Temperaturen, Druckfortschritt, Bewegung, Beleuchtung und unterstützte Filamentfunktionen zur Verfügung. Die Bedienelemente hängen vom Druckermodell und der OrcaSlicer-Version ab.
+
+![Device — C5 Pro](../images/orca-05_device_tab.jpg)
+
+Die Bilder zeigen eine frühere Plugin-Version und den C5 Pro; die Oberfläche kann abweichen.
+
+## Fehlerbehebung
+
+- OrcaSlicer-Version, Plugin-Aktivierung, Agenten-Einstellung und Drucker-IP prüfen.
+- Wenn der Agent nicht automatisch zugewiesen wird, das Profil bei erreichbarem Drucker erneut auswählen.
+- Für den normalen Moonraker Print Host die experimentellen Druckeragenten deaktivieren.
+- [Fehler melden](https://github.com/ghzserg/zmod_orca/issues): Druckermodell, Versionen von OrcaSlicer, Z-Mod und Plugin sowie relevante `[zmod]`-Logzeilen ohne Passwörter und Schlüssel angeben.

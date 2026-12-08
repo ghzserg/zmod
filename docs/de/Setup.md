@@ -114,6 +114,8 @@
 
 18. [OrcaSlicer einrichten](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper)
 
+    Alternativ können Sie mit dem [Z-Mod Printer Agent](OrcaSlicer.md) Druckaufträge senden und den Drucker direkt in OrcaSlicer steuern.
+
     [Fertige Profile](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
 
     Der gesamte Startcode muss durch diesen ersetzt werden:

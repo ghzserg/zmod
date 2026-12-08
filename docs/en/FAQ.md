@@ -578,6 +578,8 @@ To access the printer, enter its IP address **without specifying a port**. *rabb
 
 [How to configure in Orca](/Recommendations/#send-files-via-octoklipper-for-printing)
 
+You can also use [Z-Mod Printer Agent](OrcaSlicer.md) to send prints and control the printer from OrcaSlicer.
+
 ---
 
 ### What is Firmware Retraction?

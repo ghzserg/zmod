@@ -84,6 +84,10 @@
 
 * AD5X / C5 / C5 Pro: OrcaSlicer receives exact spool colors from Spoolman/AFC for automatic filament mapping.
 
+#### OrcaSlicer
+
+* Documented the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: print submission, filament mapping and printer control.
+
 ### Version 1.7.7
 01.12.2026
 

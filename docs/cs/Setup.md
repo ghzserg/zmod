@@ -115,6 +115,8 @@
 
 18. [Odesílání souborů k tisku pomocí „Octo/Klipper“](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper)
 
+    K odesílání tisku a ovládání tiskárny přímo z OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
+
     **Přepněte na protokol Octo/Klipper**:
     
     - **Host Type**: `Octo/Klipper`

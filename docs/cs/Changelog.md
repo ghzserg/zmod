@@ -84,6 +84,10 @@
 
 * AD5X / C5 / C5 Pro: OrcaSlicer dostává přesné barvy cívek ze Spoolmanu/AFC pro automatické přiřazení filamentu.
 
+#### OrcaSlicer
+
+* Přidána dokumentace experimentálního [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: odesílání tisku, přiřazení filamentů a ovládání tiskárny.
+
 ### Verze 1.7.7
 01.12.2026
 

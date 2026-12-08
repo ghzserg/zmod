@@ -505,6 +505,8 @@ Pro přístup k tiskárně zadejte její IP adresu **bez specifikace portu**. *k
 
 [Jak nastavit Orca](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper)
 
+K odesílání tisku a ovládání tiskárny přímo z OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
+
 ---
 
 ### Co je to firmwarová retrakce?
