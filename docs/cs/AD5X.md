@@ -471,6 +471,8 @@ Sloty IFS (AD5X) a tiskové hlavy (Creator 5 Pro) se ve Fluidd a Mainsail zobraz
 - Tisk bez přiřazení (OrcaSlicer přes Moonraker, GuppyScreen, KlipperScreen, makra) zobrazí okno výběru barvy nebo provede automatické přiřazení, podle nastavení, stejně jako bez AFC.
 - Tlačítko nekonečné cívky hlásí, že náhrada se vybírá podle typu a barvy filamentu.
 
+Přiřazení cívek a evidence spotřeby: [Spoolman](/cs/Spoolman/#spoolman-a-afc).
+
 ### Plugin zmod_afclite
 
 Plugin zmod_afclite byl odstraněn a nahrazen vestavěnou podporou AFC. Při aktualizaci:

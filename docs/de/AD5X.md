@@ -478,6 +478,8 @@ Die IFS-Slots (AD5X) und die Werkzeugköpfe (Creator 5 Pro) werden in Fluidd und
 - Drucken ohne Zuordnung (OrcaSlicer über Moonraker, GuppyScreen, KlipperScreen, Makros) zeigt das Farbauswahlfenster oder führt die automatische Zuordnung aus, je nach Einstellungen, wie ohne AFC.
 - Die Schaltfläche für die Endlosspule meldet, dass der Ersatz nach Filamenttyp und -farbe gewählt wird.
 
+Rollenzuordnung und Verbrauchserfassung: [Spoolman](/de/Spoolman/#spoolman-und-afc).
+
 ### Plugin zmod_afclite
 
 Das Plugin zmod_afclite wurde entfernt und durch die integrierte AFC-Unterstützung ersetzt. Beim Update:
