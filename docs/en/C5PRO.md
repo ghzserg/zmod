@@ -315,6 +315,8 @@ The IFS slots (AD5X) and toolheads (Creator 5 Pro) are shown in Fluidd and Mains
 - Printing without a mapping (OrcaSlicer via Moonraker, GuppyScreen, KlipperScreen, macros) shows the color selection window or runs automatic matching, depending on the settings, just as without AFC.
 - The infinite spool button reports that the replacement is picked by filament type and color.
 
+Spool assignments and filament usage tracking: [Spoolman](/Spoolman/#spoolman-and-afc).
+
 ### zmod_afclite plugin
 
 The zmod_afclite plugin has been removed and replaced by built-in AFC support. On update:
