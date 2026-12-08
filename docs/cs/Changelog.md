@@ -79,6 +79,7 @@
 #### GuppyScreen
 
 * Změna doby vypnutí displeje se použije ihned. Volba `None` časovač vypne.
+* AD5X / C5 Pro: Přiřazení cívek ze [Spoolmanu](Spoolman.md) prázdným slotům ve Fluidd a GuppyScreen, včetně zadání ID.
 
 #### Orca FF
 

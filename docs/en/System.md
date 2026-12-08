@@ -30,7 +30,7 @@ Use the button with a parameter selector in the "Macros" list, or a console comm
 **GuppyScreen** (alternative screen implementation):
 
 - Supports all native screen features except WiFi configuration.
-- Uses 9 MB RAM (vs. 23 MB for the native screen).
+- Uses 4.8 MiB RAM on AD5M / AD5M Pro and 8.8 MiB on AD5X / C5 / C5 Pro.
 - Does not freeze when Klipper restarts.
 - Includes extra features, such as a list of all macros, including your own.
 - Recommended for screenless workflows.

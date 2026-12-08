@@ -77,6 +77,7 @@
 #### GuppyScreen
 
 * Время отключения экрана применяется сразу. Режим `None` отключает таймер.
+* AD5X / C5 Pro: Назначение катушек [Spoolman](Spoolman.md) пустым слотам через Fluidd и GuppyScreen, в том числе по ID.
 
 #### Orca FF
 
