@@ -55,14 +55,14 @@ Pouze AD5X a Creator 5 Pro. Vyžaduje Z-Mod 1.7.6 nebo novější. AFC funguje s
 ![Nastavení panelů Fluidd](../images/spoolman-dashboard-en.svg)
 
 
-1. Zaveďte filament do požadovaného slotu nebo extruderu.
-2. Klikněte na obrázek cívky příslušného slotu v panelu AFC.
-3. Vyberte odpovídající cívku ze Spoolmanu a stiskněte **Select**. Sloupec **Lane Loaded** ukazuje, ke kterému slotu již byla cívka přiřazena.
+1. Klikněte na obrázek cívky požadovaného slotu v panelu AFC. Od Fluidd 1.38.1 lze cívku přiřadit i prázdnému slotu před zavedením filamentu.
+2. Vyberte odpovídající cívku ze Spoolmanu a stiskněte **Select**. Sloupec **Lane Loaded** ukazuje, ke kterému slotu již byla cívka přiřazena.
+3. V případě potřeby zaveďte filament po výběru cívky.
 
 ![Výběr cívky ze Spoolmanu](../images/spoolman-selection-en.svg)
 
 
-Barva a materiál filamentu se automaticky převezmou ze Spoolmanu. Opakujte pro ostatní obsazené sloty.
+Barva a materiál filamentu se automaticky převezmou ze Spoolmanu. Opakujte pro ostatní sloty. Po zavedení filamentu zkontrolujte, zda přiřazení zůstalo zachováno.
 
 ![Cívky v panelu AFC](../images/spoolman-afc-en.svg)
 
@@ -70,6 +70,29 @@ Barva a materiál filamentu se automaticky převezmou ze Spoolmanu. Opakujte pro
 Při změně nástroje Z-Mod automaticky přepne aktivní cívku v Moonrakeru. Spotřeba se eviduje u aktivní cívky. Vyjmutí filamentu nebo ruční změna barvy či materiálu může přiřazení zrušit; po výměně cívky jej zkontrolujte.
 
 Viz také: [AD5X](/cs/AD5X/#panel-afc), [Creator 5 Pro](/cs/C5PRO/#panel-afc).
+
+## Spoolman v GuppyScreen
+
+Na displeji tiskárny otevřete **Extrude → Spoolman**. Tabulka zobrazuje ID, název, materiál, barvu a zbývající množství v gramech a metrech.
+
+Na AD5M / AD5M Pro a Creator 5 klepněte na ▶ vedle požadované cívky a vyberte ji jako aktivní.
+
+![Výběr aktivní cívky v GuppyScreen](../images/spoolman-ad5m-en.png)
+
+Na AD5X a Creator 5 Pro se zapnutým AFC:
+
+1. Vyberte slot (S1, S2 atd.) v horním seznamu. Filament není nutné zavádět předem.
+2. Klepněte na ▶ vedle požadované cívky nebo na **ID** a zadejte číslo cívky.
+3. Potvrďte přiřazení. Zaškrtnutí označuje cívku vybraného slotu; v pravém sloupci je uveden přiřazený slot.
+4. Po zavedení filamentu zkontrolujte přiřazení.
+
+![Přiřazení cívky slotu AFC v GuppyScreen](../images/spoolman-ad5x-en.png)
+
+Tlačítko × zruší přiřazení vybraného slotu. **Archived** zobrazí archivované cívky, tlačítko s kruhovou šipkou obnoví seznam. Archivovanou cívku ani cívku přiřazenou jinému slotu nelze přiřadit.
+
+Přiřazení lze změnit mimo tisk nebo při pozastavení tisku, nikoli během aktivního tisku.
+
+Snímky GuppyScreen pocházejí z testovacího prostředí s ukázkovými cívkami.
 
 ## Řešení problémů
 
