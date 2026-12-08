@@ -80,6 +80,7 @@
 	#### GuppyScreen
 
 	* Änderungen an der Bildschirm-Abschaltzeit gelten sofort. `None` deaktiviert den Timer.
+	* AD5X / C5 Pro: [Spoolman](Spoolman.md)-Rollen können in Fluidd und GuppyScreen leeren Slots zugeordnet werden, auch per ID.
 
 	#### Orca FF
 

@@ -79,6 +79,7 @@
 #### GuppyScreen
 
 * Screen sleep timeout changes take effect immediately. `None` disables the timer.
+* AD5X / C5 Pro: Assign [Spoolman](Spoolman.md) spools to empty slots in Fluidd and GuppyScreen, including by ID.
 
 #### Orca FF
 

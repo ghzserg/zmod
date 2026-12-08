@@ -31,7 +31,7 @@ Verwenden Sie die Schaltfläche mit Parameterauswahl in der Liste „Makros“ o
 GuppyScreen ist eine alternative Bildschirm-Implementierung:
 
 - Unterstützt alle Funktionen des nativen Bildschirms mit Ausnahme der WLAN-Einstellungen
-- Benötigt 9 MB RAM, verglichen mit 23 MB für den nativen Bildschirm
+- Benötigt 4,8 MiB RAM auf AD5M / AD5M Pro und 8,8 MiB auf AD5X / C5 / C5 Pro.
 - Bleibt nicht hängen, wenn Klipper neu gestartet wird
 - Bietet zusätzliche Funktionen, z. B. eine Liste aller Makros einschließlich Ihrer eigenen
 - Empfohlen als Ersatz für den nativen Bildschirm
