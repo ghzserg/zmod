@@ -239,15 +239,11 @@ SET_RETRACTION RETRACT_LENGTH=[filament_retraction_length]
 
 Read the article: [How Z-Offset Works on Your Printer](/SetupCalibrations/#how-z-offset-works-on-your-printer)
 
-When using the screen, the mod doesn't interfere with z-offset. The z-offset saved on the screen is used.
+On AD5M / AD5M Pro / AD5X with the native screen, the native screen's Z-offset is used. Since 1.7.8, changes from Z-Mod interfaces can be saved to the native screen during printing when [LOAD_ZOFFSET](/Global/#load_zoffset) is enabled (default: 1), "Local network only" is enabled, and the temporary automatic offset correction is zero. Otherwise, changes from Z-Mod apply to the current print only and are not saved to the native screen.
 
-The Z-offset for native-screen mode and screenless mode is not the same: each lives its own life and is configured separately.
+The native-screen and screenless values are stored separately. Use `LOAD_ZOFFSET_NATIVE` to copy the Z-offset from the native screen to screenless mode. _Not required for Creator 5 / Creator 5 Pro._
 
-Use ```LOAD_ZOFFSET_NATIVE``` to copy the Z-offset from the native screen to screenless mode. _Not required for Creator 5 / Creator 5 Pro._
-
-Z-offset adjustments via Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet only apply until reboot. Changing it without understanding nozzle movement is not recommended.
-
-Any `SET_GCODE_OFFSET` call (automatically triggered when adjusting Z-offset from Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet) saves the current z-offset to the mod's global parameters. This saved value is used only if the [LOAD_ZOFFSET](/Global/#load_zoffset) global parameter is enabled (disabled by default; enable with `SAVE_ZMOD_DATA LOAD_ZOFFSET=1`), native screen isn't used, and the [START_PRINT](/Main/#start_print) macro is utilized.
+In screenless mode, Z-offset changes are saved in the mod's global parameters without the temporary automatic offset correction. With `LOAD_ZOFFSET=1`, the saved value is loaded during `START_PRINT`.
 
 Z-offset can also be set via [START_PRINT](/Main/#start_print) parameters:
 

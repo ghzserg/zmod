@@ -333,7 +333,7 @@ The stock screen is the primary tool for Z-Offset adjustment. It automatically m
 
 *   For the AD5M printer, the stock screen always adds a fixed value of **0.025 mm** to your setting.
 *   Therefore, the Z-Offset you see in the Fluidd or Mainsail interface will always be **0.025 mm MORE** than the value you set on the printer screen. This is normal!
-*   Adjusting the Z-Offset via Fluidd/Mainsail while using the native screen is not advisable, because the native screen is not aware of the existence of Fluidd/Mainsail.
+*   Since 1.7.8, AD5M / AD5M Pro / AD5X support adjustment from Z-Mod interfaces with the native screen enabled. See [LOAD_ZOFFSET](/Global/#load_zoffset) for the conditions for saving. On Creator 5 / Pro with the native screen enabled, adjust Z-offset on the native screen.
 
 **Second important rule:**
 **The Z-Offset for native-screen mode and screenless mode is different; each has its own setting.** Use ```LOAD_ZOFFSET_NATIVE``` to copy the Z-Offset from the native screen to screenless mode. _Not required for Creator 5 / Creator 5 Pro._
@@ -342,7 +342,7 @@ The stock screen is the primary tool for Z-Offset adjustment. It automatically m
 
 **How it Works:**
 
-1.  To make the printer remember the Z-Offset from the web interface and GuppyScreen/HelixScreen/Rivet, you need to activate a special setting once [SAVE_ZMOD_DATA LOAD_ZOFFSET=1](/Global/#load_zoffset):
+1.  To load the saved Z-offset in screenless mode, use [SAVE_ZMOD_DATA LOAD_ZOFFSET=1](/Global/#load_zoffset) (enabled by default):
     ```gcode
     SAVE_ZMOD_DATA LOAD_ZOFFSET=1
     ```
@@ -358,7 +358,7 @@ The stock screen is the primary tool for Z-Offset adjustment. It automatically m
 
 **Key Advantages:**
 
-*   **Automatically saved.** Regardless of the adjustment method (screen or web interface), the Z-Offset value is automatically saved and automatically applied on the next print.
+*   **Automatically saved.** In screenless mode, manual adjustments are saved without the temporary automatic offset correction and applied to the next print when `LOAD_ZOFFSET=1`.
 *   **No manual commands required.** You do NOT need to use the `Z_OFFSET_APPLY_PROBE` or `Z_OFFSET_APPLY_ENDSTOP` commands. Everything happens "under the hood."
 
 #### About Z-Offset in Simple Terms:
@@ -367,9 +367,9 @@ The stock screen is the primary tool for Z-Offset adjustment. It automatically m
     On Creator 5 / Creator 5 Pro the Z-offset with the native screen and in screenless mode is the same — they are fully synchronized. If the native screen is disabled, you can change the Z-offset during printing via GuppyScreen, HelixScreen, Fluidd or Mainsail — it will be saved.
 
 *   **Adjust Z-Offset only during the first layer printing.**
-*   **When working with the stock screen — adjust z-offset on it.**
-*   **When working without the stock screen**, first execute the command ```SAVE_ZMOD_DATA LOAD_ZOFFSET=1```.
-*   The system will save everything itself. You have nothing to worry about.
+*   **With the native screen enabled**, AD5M / AD5M Pro / AD5X can save adjustments from Z-Mod under the conditions described in [LOAD_ZOFFSET](/Global/#load_zoffset). On Creator 5 / Pro, adjust Z-offset on the native screen.
+*   **In screenless mode**, leave `LOAD_ZOFFSET=1` enabled (default) on AD5M / AD5M Pro / AD5X.
+*   When the temporary automatic offset correction is nonzero, changes from Z-Mod are not saved to the native screen.
 
 !!! danger
     You cannot use `Z_OFFSET_APPLY_ENDSTOP` on this printer.

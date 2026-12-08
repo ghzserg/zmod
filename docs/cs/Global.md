@@ -398,7 +398,14 @@ Příklad: `SAVE_ZMOD_DATA DISABLE_SKEW=1`
 !!! note "Creator 5 / Creator 5 Pro"
     U Creator 5 / Creator 5 Pro je Z-offset s nativní obrazovkou i v režimu bez nativní obrazovky stejný – oba jsou plně synchronizované. Pokud je nativní obrazovka vypnutá, můžete Z-offset měnit během tisku přes GuppyScreen, HelixScreen, Fluidd nebo Mainsail – uloží se.
 
-Načíst Z-offset z globálních parametrů uložených přes SET_GCODE_OFFSET: 1 (ano), 0 (ne) (1).
+Pro AD5M / AD5M Pro / AD5X. Výchozí hodnota: 1.
+
+- 1 – ukládat Z-offset (s nativní obrazovkou) nebo načítat uložený Z-offset při `START_PRINT` (bez nativní obrazovky).
+- 0 – neukládat změny Z-offsetu ze Z-Mod na nativní obrazovku nebo nenačítat uloženou hodnotu při `START_PRINT` bez nativní obrazovky. Změny přímo na nativní obrazovce se ukládají jako dříve.
+
+Při použití nativní obrazovky zapněte režim „Pouze místní síť“ (Nastavení → Wi-Fi → Síťový režim). Změny Z-offsetu z rozhraní Z-Mod se ukládají na nativní obrazovku pouze během aktivního tisku a při nulové dočasné automatické korekci offsetu ([MESH_TEST](#mesh_test)). Při nenulové korekci se změny použijí pro aktuální tisk, ale neuloží se na nativní obrazovku.
+
+U AD5M / AD5M Pro se standardní rozdíl 0,025 mm mezi hodnotou na nativní obrazovce a skutečným Z-offsetem zohledňuje automaticky. Creator 5 / Creator 5 Pro nepodporují ukládání na nativní obrazovku přes síť; parametr není dostupný.
 
 [Jak funguje Z-Offset](/cs/FAQ/#jak-funguje-z-offset)
 
