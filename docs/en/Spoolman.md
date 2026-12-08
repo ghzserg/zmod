@@ -55,14 +55,14 @@ AD5X and Creator 5 Pro only. Requires Z-Mod 1.7.6 or later. AFC works with and w
 ![Fluidd dashboard settings](../images/spoolman-dashboard-en.svg)
 
 
-1. Load filament into the desired slot or extruder.
-2. Click the spool image for that slot in the AFC card.
-3. Select the corresponding spool from Spoolman and click **Select**. The **Lane Loaded** column shows the slot to which a spool is already assigned.
+1. Click the spool image for the desired slot in the AFC card. Starting with Fluidd 1.38.1, a spool can also be assigned to an empty slot before inserting filament.
+2. Select the corresponding spool from Spoolman and click **Select**. The **Lane Loaded** column shows the slot to which a spool is already assigned.
+3. If necessary, load filament after selecting the spool.
 
 ![Selecting a Spoolman spool](../images/spoolman-selection-en.svg)
 
 
-Filament color and material are taken automatically from Spoolman. Repeat for the other loaded slots.
+Filament color and material are taken automatically from Spoolman. Repeat for the other slots. Check that the assignment is retained after loading filament.
 
 ![Spools in the AFC card](../images/spoolman-afc-en.svg)
 
@@ -70,6 +70,29 @@ Filament color and material are taken automatically from Spoolman. Repeat for th
 On a tool change, Z-Mod automatically switches the active spool in Moonraker. Usage is tracked for the active spool. Removing filament or manually changing its color/material can clear the assignment; check it after replacing a spool.
 
 See also: [AD5X](/AD5X/#afc-panel), [Creator 5 Pro](/C5PRO/#afc-panel).
+
+## Spoolman in GuppyScreen
+
+Open **Extrude → Spoolman** on the printer screen. The table shows the ID, name, material, color and remaining filament in grams and meters.
+
+On AD5M / AD5M Pro and Creator 5, tap ▶ next to the desired spool to select it as the active spool.
+
+![Selecting the active spool in GuppyScreen](../images/spoolman-ad5m-en.png)
+
+On AD5X and Creator 5 Pro with AFC enabled:
+
+1. Select the slot (S1, S2, etc.) in the list at the top. Filament does not need to be inserted first.
+2. Tap ▶ next to the desired spool or tap **ID** and enter its spool number.
+3. Confirm the assignment. A check mark identifies the spool for the selected slot; the rightmost column shows the slot to which a spool is assigned.
+4. Check the assignment after inserting filament.
+
+![Assigning a spool to an AFC slot in GuppyScreen](../images/spoolman-ad5x-en.png)
+
+The × button clears the selected slot's assignment. **Archived** shows archived spools, and the circular arrow button refreshes the list. Archived spools and spools assigned to another slot cannot be assigned.
+
+Assignments can be changed while idle or paused, but not during active printing.
+
+GuppyScreen screenshots were captured on the test bench with sample spools.
 
 ## Troubleshooting
 
