@@ -209,15 +209,11 @@ SET_RETRACTION RETRACT_LENGTH=[filament_retraction_length]
 
 Přečtěte si článek „[Jak funguje Z-offset na vaší tiskárně](/cs/SetupCalibrations/#jak-funguje-z-offset-na-vaší-tiskárně)“
 
-Při použití nativní obrazovky mod do Z-offsetu nezasahuje; používá se Z-offset uložený na obrazovce.
+U AD5M / AD5M Pro / AD5X s nativní obrazovkou se používá Z-offset z nativní obrazovky. Od verze 1.7.8 lze změny z rozhraní Z-Mod během tisku ukládat na nativní obrazovku, pokud je povolen [LOAD_ZOFFSET](/cs/Global/#load_zoffset) (výchozí hodnota: 1), režim „Pouze místní síť“ a dočasná automatická korekce offsetu je nulová. Jinak změny ze Z-Mod platí pouze pro aktuální tisk a neuloží se na nativní obrazovku.
 
-Z-offset s nativní obrazovkou a v režimu bez nativní obrazovky není stejný: každý žije vlastním životem a nastavuje se samostatně.
+Hodnoty s nativní obrazovkou a bez ní se ukládají odděleně. Použijte `LOAD_ZOFFSET_NATIVE` ke zkopírování Z-offsetu z nativní obrazovky do režimu bez nativní obrazovky. _Pro Creator 5 / Creator 5 Pro není potřeba._
 
-Pro zkopírování Z-offsetu z nativní obrazovky do režimu bez nativní obrazovky použijte `LOAD_ZOFFSET_NATIVE`. _Pro Creator 5 / Creator 5 Pro není potřeba._
-
-Úpravy Z-offsetu přes Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet ovlivňují tisk pouze do restartu. Neměňte ho, pokud nerozumíte, kam se tryska pohybuje.
-
-Každé volání `SET_GCODE_OFFSET` (automaticky spuštěné při úpravě Z-offsetu z Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet) uloží aktuální z-offset do globálních parametrů modu. Tato uložená hodnota se použije pouze pokud je povolen globální parametr [LOAD_ZOFFSET](/cs/Global/#load_zoffset) (ve výchozím stavu vypnutý; zapnete ho pomocí `SAVE_ZMOD_DATA LOAD_ZOFFSET=1`), není použita nativní obrazovka a je využito makro [START_PRINT](/cs/Main/#start_print).
+Bez nativní obrazovky se změny Z-offsetu ukládají do globálních parametrů modu bez dočasné automatické korekce offsetu. Při `LOAD_ZOFFSET=1` se uložená hodnota načte během `START_PRINT`.
 
 Z-offset lze také nastavit pomocí parametrů [START_PRINT](/cs/Main/#start_print):
 

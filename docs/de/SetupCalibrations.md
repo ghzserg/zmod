@@ -355,7 +355,7 @@ Der native Bildschirm ist das wichtigste Werkzeug zur Einstellung des Z-Offsets.
     
     * Für den AD5M-Drucker wird auf dem nativen Bildschirm immer ein fester Wert von **0,025 mm** zu Ihrem Wert hinzugefügt.
     * Der Z-Offset, den Sie in Fluidd oder Mainsail sehen, wird also immer **0,025 mm MEHR** sein als der Wert, den Sie auf dem Druckerbildschirm eingestellt haben. Das ist normal!
-    * Das Anpassen des Z-Offsets über Fluidd/Mainsail bei Verwendung des nativen Bildschirms ist nicht empfehlenswert, da der native Bildschirm nichts von der Existenz von Fluidd/Mainsail weiß.
+    * Seit 1.7.8 unterstützen AD5M / AD5M Pro / AD5X die Einstellung über Z-Mod-Oberflächen auch mit nativem Bildschirm. Die Voraussetzungen für das Speichern stehen unter [LOAD_ZOFFSET](/de/Global/#load_zoffset). Stellen Sie bei Creator 5 / Pro mit nativem Bildschirm den Z-Offset dort ein.
 
 **Zweite wichtige Regel:**
 
@@ -365,7 +365,7 @@ Der native Bildschirm ist das wichtigste Werkzeug zur Einstellung des Z-Offsets.
 
 **Wie es funktioniert:**
 
-1.  Damit sich der Drucker den Z-Offset aus der Weboberfläche und GuppyScreen/HelixScreen/Rivet merkt, muss einmalig die spezielle Einstellung [SAVE_ZMOD_DATA LOAD_ZOFFSET=1](/de/Global/#load_zoffset) aktiviert werden:
+1.  Um den gespeicherten Z-Offset ohne nativen Bildschirm zu laden, verwenden Sie [SAVE_ZMOD_DATA LOAD_ZOFFSET=1](/de/Global/#load_zoffset) (standardmäßig aktiviert):
    
 ```gcode
 SAVE_ZMOD_DATA LOAD_ZOFFSET=1
@@ -382,7 +382,7 @@ Wenn Sie den Z-Offset vom nativen Bildschirm in den Modus ohne nativen Bildschir
 
 **Wichtigste Vorteile:**
 
-* **Automatische Speicherung.** Unabhängig von der Anpassungsmethode (Bildschirm oder Weboberfläche) wird der Z-Offset automatisch gespeichert und beim nächsten Druckvorgang automatisch angewendet.
+* **Automatische Speicherung.** Ohne nativen Bildschirm wird die manuelle Korrektur ohne die temporäre automatische Offset-Korrektur gespeichert und mit `LOAD_ZOFFSET=1` beim nächsten Druck angewendet.
 * **Es sind keine manuellen Befehle erforderlich.** Sie müssen NICHT die Befehle `Z_OFFSET_APPLY_PROBE` oder `Z_OFFSET_APPLY_ENDSTOP` verwenden. Alles passiert „unter der Haube“.
 
 #### Z-Offset in einfachen Worten:
@@ -391,9 +391,9 @@ Wenn Sie den Z-Offset vom nativen Bildschirm in den Modus ohne nativen Bildschir
     Beim Creator 5 / Creator 5 Pro ist der Z-Offset mit nativem Bildschirm und im Modus ohne nativen Bildschirm identisch – beide sind vollständig synchronisiert. Ist der native Bildschirm deaktiviert, können Sie den Z-Offset während des Drucks über GuppyScreen, HelixScreen, Fluidd oder Mainsail ändern – er wird gespeichert.
 
 * **Z-Offset nur beim Drucken der ersten Schicht einstellen.**
-* **Wenn Sie mit dem nativen Bildschirm arbeiten, passen Sie den Z-Offset auf dem nativen Bildschirm an.**
-* **Wenn Sie im Modus ohne nativen Bildschirm arbeiten**, führen Sie zuerst den Befehl ```SAVE_ZMOD_DATA LOAD_ZOFFSET=1``` aus.
-* Das System wird alles von selbst speichern. Sie brauchen sich um nichts zu kümmern.
+* **Mit nativem Bildschirm** können AD5M / AD5M Pro / AD5X Änderungen aus Z-Mod unter den in [LOAD_ZOFFSET](/de/Global/#load_zoffset) beschriebenen Bedingungen speichern. Bei Creator 5 / Pro stellen Sie den Z-Offset am nativen Bildschirm ein.
+* **Ohne nativen Bildschirm** lassen Sie bei AD5M / AD5M Pro / AD5X `LOAD_ZOFFSET=1` aktiviert (Standard).
+* Bei einer temporären automatischen Offset-Korrektur ungleich null werden Änderungen aus Z-Mod nicht auf dem nativen Bildschirm gespeichert.
 
 !!! warning "Wichtig"
     Sie können `Z_OFFSET_APPLY_ENDSTOP` auf diesem Drucker nicht verwenden.

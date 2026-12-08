@@ -243,16 +243,11 @@ SET_RETRACTION RETRACT_LENGTH=[filament_retraction_length]
 
 Lesen Sie den Artikel „[Wie Z-Offset auf unserem Drucker funktioniert](/de/SetupCalibrations/#wie-funktioniert-z-offset-auf-ihrem-drucker)“.
 
-Bei Verwendung des nativen Bildschirms beeinflusst der Mod den Z-Offset nicht; es wird der auf dem Bildschirm gespeicherte Z-Offset verwendet.
+Bei AD5M / AD5M Pro / AD5X mit nativem Bildschirm wird dessen Z-Offset verwendet. Seit 1.7.8 können Änderungen über die Z-Mod-Oberflächen während des Drucks auf dem nativen Bildschirm gespeichert werden, wenn [LOAD_ZOFFSET](/de/Global/#load_zoffset) aktiviert ist (Standard: 1), „Nur lokales Netzwerk“ aktiviert ist und die temporäre automatische Offset-Korrektur null beträgt. Andernfalls gelten Änderungen aus Z-Mod nur für den aktuellen Druck und werden nicht auf dem nativen Bildschirm gespeichert.
 
-Der Z-Offset mit nativem Bildschirm und im Modus ohne nativen Bildschirm ist unterschiedlich: Jeder lebt sein eigenes Leben und wird separat eingestellt.
+Die Werte mit und ohne nativen Bildschirm werden getrennt gespeichert. Verwenden Sie `LOAD_ZOFFSET_NATIVE`, um den Z-Offset vom nativen Bildschirm in den Modus ohne nativen Bildschirm zu kopieren. _Für Creator 5 / Creator 5 Pro nicht erforderlich._
 
-Verwenden Sie ```LOAD_ZOFFSET_NATIVE```, um den Z-Offset vom nativen Bildschirm in den Modus ohne nativen Bildschirm zu kopieren. _Für Creator 5 / Creator 5 Pro nicht erforderlich._
-
-Z-Offset-Anpassungen über Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet sind **nur bis zum Neustart** wirksam. Ändern Sie ihn nicht, ohne zu verstehen, wohin sich die Düse bewegt.
-
-Jeder Aufruf von `SET_GCODE_OFFSET` (wird automatisch aufgerufen, wenn man den Z-Offset in Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet ändert) speichert den aktuellen Z-Offset in den globalen Parametern des Mods. 
-Dieser gespeicherte Wert wird aber nur verwendet, wenn der globale Parameter [LOAD_ZOFFSET](/de/Global/#load_zoffset) gesetzt ist (standardmäßig deaktiviert; aktivieren mit `SAVE_ZMOD_DATA LOAD_ZOFFSET=1`), der native Bildschirm nicht verwendet wird und das Makro [START_PRINT](/de/Main/#start_print) verwendet wird.
+Ohne nativen Bildschirm werden Änderungen des Z-Offsets ohne die temporäre automatische Offset-Korrektur in den globalen Parametern des Mods gespeichert. Mit `LOAD_ZOFFSET=1` wird der gespeicherte Wert bei `START_PRINT` geladen.
 
 Sie können auch die Parameter [START_PRINT](/de/Main/#start_print) verwenden, um den Z-Offset zu setzen:
 

@@ -479,10 +479,14 @@ Beispiel: `SAVE_ZMOD_DATA DISABLE_SKEW=1`.
 !!! note "Creator 5 / Creator 5 Pro"
     Beim Creator 5 / Creator 5 Pro ist der Z-Offset mit nativem Bildschirm und im Modus ohne nativen Bildschirm identisch – beide sind vollständig synchronisiert. Ist der native Bildschirm deaktiviert, können Sie den Z-Offset während des Drucks über GuppyScreen, HelixScreen, Fluidd oder Mainsail ändern – er wird gespeichert.
 
-Z-Offset aus den globalen Parametern laden, die zuvor über SET_GCODE_OFFSET gespeichert wurden:
+Für AD5M / AD5M Pro / AD5X. Standard: 1.
 
-- 1 - ja
-- 0 - nein
+- 1 – Z-Offset speichern (mit nativem Bildschirm) oder den gespeicherten Z-Offset bei `START_PRINT` laden (ohne nativen Bildschirm).
+- 0 – Änderungen des Z-Offsets aus Z-Mod nicht auf dem nativen Bildschirm speichern oder den gespeicherten Wert bei `START_PRINT` ohne nativen Bildschirm nicht laden. Änderungen direkt am nativen Bildschirm werden wie bisher gespeichert.
+
+Aktivieren Sie bei Verwendung des nativen Bildschirms „Nur lokales Netzwerk“ (Einstellungen → WLAN → Netzwerkmodus). Änderungen des Z-Offsets über die Z-Mod-Oberflächen werden nur während eines laufenden Drucks und bei einer temporären automatischen Offset-Korrektur ([MESH_TEST](#mesh_test)) von null auf dem nativen Bildschirm gespeichert. Bei einer Korrektur ungleich null gelten die Änderungen für den aktuellen Druck, werden aber nicht auf dem nativen Bildschirm gespeichert.
+
+Bei AD5M / AD5M Pro wird die werkseitige Differenz von 0,025 mm zwischen dem Wert am nativen Bildschirm und dem tatsächlichen Z-Offset automatisch berücksichtigt. Creator 5 / Creator 5 Pro unterstützen das Speichern auf dem nativen Bildschirm über das Netzwerk nicht; der Parameter ist dort nicht verfügbar.
 
 [So funktioniert der Z-Offset](/de/FAQ/#so-funktioniert-der-z-offset)
 

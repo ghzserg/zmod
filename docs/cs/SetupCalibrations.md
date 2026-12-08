@@ -333,7 +333,7 @@ Nativní obrazovka je hlavní nástroj pro úpravu Z-offsetu. Automaticky jej sp
 
 *   U tiskárny AD5M nativní obrazovka vždy přičítá fixní hodnotu **0,025 mm** k vašemu nastavení.
 *   Proto hodnota Z-offsetu, kterou vidíte ve Fluidd nebo Mainsail, bude vždy **o 0,025 mm VYŠŠÍ** než ta, kterou nastavíte na obrazovce tiskárny. Je to v pořádku!
-*   Seřizování Z-offsetu přes Fluidd/Mainsail při práci s nativní obrazovkou není vhodné, protože nativní obrazovka neví o existenci Fluidd/Mainsail.
+*   Od verze 1.7.8 podporují AD5M / AD5M Pro / AD5X úpravy z rozhraní Z-Mod i s nativní obrazovkou. Podmínky ukládání najdete u [LOAD_ZOFFSET](/cs/Global/#load_zoffset). U Creator 5 / Pro s nativní obrazovkou upravujte Z-offset na ní.
 
 **Druhé důležité pravidlo:**
 **Z-offset v režimu s nativní obrazovkou a v režimu bez nativní obrazovky je odlišný; každý má své vlastní nastavení. Použijte ```LOAD_ZOFFSET_NATIVE``` pro zkopírování Z-offsetu z nativní obrazovky do režimu bez nativní obrazovky.** _Pro Creator 5 / Creator 5 Pro není potřeba._
@@ -342,7 +342,7 @@ Nativní obrazovka je hlavní nástroj pro úpravu Z-offsetu. Automaticky jej sp
 
 **Jak to funguje:**
 
-1.  Aby si tiskárna pamatovala Z-offset z webového rozhraní a GuppyScreen/HelixScreen/Rivet, je potřeba jednorázově aktivovat speciální nastavení [SAVE_ZMOD_DATA LOAD_ZOFFSET=1](/cs/Global/#load_zoffset):
+1.  Pro načtení uloženého Z-offsetu v režimu bez nativní obrazovky použijte [SAVE_ZMOD_DATA LOAD_ZOFFSET=1](/cs/Global/#load_zoffset) (ve výchozím stavu povoleno):
     ```gcode
     SAVE_ZMOD_DATA LOAD_ZOFFSET=1
     ```
@@ -358,7 +358,7 @@ Nativní obrazovka je hlavní nástroj pro úpravu Z-offsetu. Automaticky jej sp
 
 **Hlavní výhody:**
 
-*   **Automatické uložení.** Bez ohledu na způsob úpravy (obrazovka nebo webové rozhraní) se hodnota Z-offsetu automaticky uloží a použije při dalším tisku.
+*   **Automatické uložení.** V režimu bez nativní obrazovky se ruční korekce uloží bez dočasné automatické korekce offsetu a při `LOAD_ZOFFSET=1` se použije při příštím tisku.
 *   **Žádné ruční příkazy nejsou potřeba.** Není nutné používat příkazy `Z_OFFSET_APPLY_PROBE` ani `Z_OFFSET_APPLY_ENDSTOP`. Vše probíhá automaticky „na pozadí“.
 
 #### Z-offset jednoduše:
@@ -367,9 +367,9 @@ Nativní obrazovka je hlavní nástroj pro úpravu Z-offsetu. Automaticky jej sp
     U Creator 5 / Creator 5 Pro je Z-offset s nativní obrazovkou i v režimu bez nativní obrazovky stejný – oba jsou plně synchronizované. Pokud je nativní obrazovka vypnutá, můžete Z-offset měnit během tisku přes GuppyScreen, HelixScreen, Fluidd nebo Mainsail – uloží se.
 
 *   **Z-offset upravujte pouze během tisku první vrstvy.**
-*   **Při práci s nativní obrazovkou upravujte Z-offset na ní.**
-*   **Při práci bez nativní obrazovky** nejprve spusťte příkaz ```SAVE_ZMOD_DATA LOAD_ZOFFSET=1```.
-*   Systém vše uloží sám, nemusíte se o nic starat.
+*   **S nativní obrazovkou** mohou AD5M / AD5M Pro / AD5X ukládat změny ze Z-Mod za podmínek uvedených u [LOAD_ZOFFSET](/cs/Global/#load_zoffset). U Creator 5 / Pro upravujte Z-offset na nativní obrazovce.
+*   **Bez nativní obrazovky** ponechte u AD5M / AD5M Pro / AD5X `LOAD_ZOFFSET=1` (výchozí hodnota).
+*   Při nenulové dočasné automatické korekci offsetu se změny ze Z-Mod na nativní obrazovku neukládají.
 
 !!! danger
     Na této tiskárně nelze použít `Z_OFFSET_APPLY_ENDSTOP`.

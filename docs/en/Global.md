@@ -397,7 +397,14 @@ Example: `SAVE_ZMOD_DATA DISABLE_SKEW=1`
 !!! note "Creator 5 / Creator 5 Pro"
     On Creator 5 / Creator 5 Pro the Z-offset with the native screen and in screenless mode is the same — they are fully synchronized. If the native screen is disabled, you can change the Z-offset during printing via GuppyScreen, HelixScreen, Fluidd or Mainsail — it will be saved.
 
-Load Z-offset from global parameters saved via SET_GCODE_OFFSET: 1 (yes), 0 (no) (1).
+For AD5M / AD5M Pro / AD5X. Default: 1.
+
+- 1 — save Z-offset (with the native screen), or load the saved Z-offset during `START_PRINT` (without the native screen).
+- 0 — do not save Z-offset changes from Z-Mod to the native screen, or do not load the saved value during `START_PRINT` in screenless mode. Changes made directly on the native screen are saved as before.
+
+With the native screen, enable "Local network only" (Settings → Wi-Fi → Network mode). Z-offset adjustments from Z-Mod interfaces are saved to the native screen only during active printing and when the temporary automatic offset correction ([MESH_TEST](#mesh_test)) is zero. With a nonzero correction, adjustments apply to the current print but are not saved to the native screen.
+
+On AD5M / AD5M Pro, the standard 0.025 mm difference between the native screen value and the actual Z-offset is handled automatically. Creator 5 / Creator 5 Pro do not support saving to the native screen over the network; this parameter is not available.
 
 [How Z-Offset Works](/FAQ/#how-does-z-offset-work)
 
