@@ -81,6 +81,7 @@
 
 * Screen sleep timeout changes take effect immediately. `None` disables the timer.
 * AD5X / C5 Pro: Assign [Spoolman](Spoolman.md) spools to empty slots in Fluidd and GuppyScreen, including by ID.
+* Larger buttons and slot picker entries in the Spoolman window.
 
 #### Orca FF
 
@@ -93,6 +94,9 @@
 #### OrcaSlicer
 
 * Documented the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: print submission, filament mapping and printer control.
+* `Configure Z-Mod G-code` applies the printer profile’s G-code settings and enables 3MF sending after confirmation.
+* Starting a print and sending printer controls no longer block the OrcaSlicer interface while waiting for the printer.
+* AD5X / C5 / C5 Pro: Change the material and color of physical slots from OrcaSlicer for spools without a Spoolman assignment.
 
 ### Version 1.7.7
 01.12.2026
