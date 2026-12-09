@@ -41,6 +41,19 @@ Under **Developer → Experimental Features**, enable **Use printer agents inste
 
 In the printer preset settings (Expert mode), select **Printer Agent → Z-Mod (Moonraker)** if not assigned automatically. Save the preset and allow the requested file, background thread and network permissions.
 
+## Automatic G-code setup
+
+1. Select a saved user printer preset with its IP configured. The printer running Z-Mod must be reachable.
+2. Open **Plugins** and expand **Z-Mod Printer Agent** using the triangle to the left of its name.
+3. Click the green ▶ button to the right of **Configure Z-Mod G-code**.
+
+![Configure Z-Mod G-code](../images/orca-06_configure_gcode.jpg)
+
+4. Review and confirm the proposed changes.
+5. Save the printer preset and slice the model again.
+
+The plugin configures start G-code with bed mesh selection by temperature, end G-code, before-layer-change G-code, the file header, timelapse and 3MF upload. Changed fields are replaced after confirmation. Repeat for each printer preset you use.
+
 ## Printing
 
 Slice the model, click **Print plate** or **Send to printer**. Verify the selected printer IP, colors and materials. On AD5X and C5 / Pro, verify filament mapping. With [Spoolman](Spoolman.md) and AFC, spool data comes from Z-Mod. Bed leveling is available, as is Auto PA on C5 / Pro.

@@ -189,6 +189,8 @@ Ohne diese Zeilen weiß der Druckerbildschirm nicht, auf welche Temperatur die D
 
 Wenn Sie mit dem nativen Bildschirm arbeiten, brauchen Sie nichts zu ändern.
 
+In OrcaSlicer lassen sich Start- und End-G-Code mit dem [Z-Mod Printer Agent](OrcaSlicer.md#automatische-g-code-konfiguration) automatisch konfigurieren.
+
 Wenn Sie ohne nativen Bildschirm bzw. mit GuppyScreen/HelixScreen/Rivet arbeiten (empfohlen auch bei Arbeit mit dem nativen Bildschirm), ersetzen Sie den gesamten Startcode:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

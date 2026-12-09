@@ -139,6 +139,8 @@
 
 19. [Hotové profily](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
 
+    V OrcaSliceru lze místo ruční úpravy použít [Z-Mod Printer Agent](OrcaSlicer.md) pro [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code).
+
     Celý startovací kód nahraďte tímto:
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

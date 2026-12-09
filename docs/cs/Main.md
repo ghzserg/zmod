@@ -35,6 +35,8 @@ Parametry:
 - Jakákoli kalibrace (např. `FORCE_KAMP`/`FORCE_LEVELING`) spustí [CLEAR_NOZZLE](/cs/Main/#clear_nozzle).
 - [`ZSSH_RELOAD`](/cs/Zmod/#zssh_reload) se volá během `START_PRINT` pro obnovení SSH, pokud je potřeba.
 
+V OrcaSliceru lze použít [Z-Mod Printer Agent](OrcaSlicer.md) pro [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code). Níže jsou příklady ručního nastavení.
+
 **Příklad pro Orca Slicer s nativní obrazovkou:**
 Nahraďte spouštěcí G-code tímto:
 ```gcode

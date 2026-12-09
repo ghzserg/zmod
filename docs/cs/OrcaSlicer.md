@@ -41,6 +41,19 @@ V části **Developer → Experimental Features** zapněte **Use printer agents 
 
 V nastavení profilu (Expert mode) vyberte **Printer Agent → Z-Mod (Moonraker)**, pokud nebyl přiřazen automaticky. Uložte profil a povolte požadovaný přístup k souborům, vláknům na pozadí a síti.
 
+## Automatické nastavení G-code
+
+1. Vyberte uložený uživatelský profil s nastavenou IP adresou. Tiskárna se Z-Modem musí být dostupná.
+2. Otevřete **Plugins** a rozbalte **Z-Mod Printer Agent** pomocí trojúhelníku vlevo od názvu.
+3. Klikněte na zelené tlačítko ▶ vpravo od **Configure Z-Mod G-code**.
+
+![Configure Z-Mod G-code](../images/orca-06_configure_gcode.jpg)
+
+4. Zkontrolujte navržené změny a potvrďte je.
+5. Uložte profil tiskárny a znovu naslicujte model.
+
+Plugin nastaví startovací G-code s výběrem mapy podložky podle teploty, koncový G-code, G-code před změnou vrstvy, hlavičku souboru, časosběr a odesílání 3MF. Změněná pole se po potvrzení nahradí. Postup opakujte pro každý používaný profil tiskárny.
+
 ## Tisk
 
 Naslicujte model, klikněte na **Print plate** nebo **Send to printer**. Zkontrolujte IP adresu vybrané tiskárny, barvy a materiály. U AD5X a C5 / Pro zkontrolujte přiřazení filamentů. Při použití [Spoolmanu](Spoolman.md) a AFC pocházejí údaje o cívkách ze Z-Modu. Lze zvolit měření podložky, u C5 / Pro také Auto PA.

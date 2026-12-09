@@ -185,6 +185,8 @@ Without these lines, the printer screen doesn't know the target temperatures for
 
 If using the native screen, no changes are needed.
 
+In OrcaSlicer, start and end G-code can be configured automatically with [Z-Mod Printer Agent](OrcaSlicer.md#automatic-g-code-setup).
+
 For operation without the native screen/Guppy (Helixscreen) (also recommended with the screen), replace the entire start code with:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

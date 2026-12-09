@@ -118,6 +118,8 @@
 
     [Fertige Profile](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
 
+    In OrcaSlicer kann der [Z-Mod Printer Agent](OrcaSlicer.md) den [G-Code automatisch konfigurieren](OrcaSlicer.md#automatische-g-code-konfiguration), statt ihn manuell zu bearbeiten.
+
     Der gesamte Startcode muss durch diesen ersetzt werden:
 
     ```
