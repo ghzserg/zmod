@@ -41,6 +41,19 @@ Unter **Developer → Experimental Features** die Option **Use printer agents in
 
 In den Druckerprofileinstellungen (Expert mode) **Printer Agent → Z-Mod (Moonraker)** auswählen, falls der Agent nicht automatisch zugewiesen wurde. Profil speichern und die angeforderten Datei-, Hintergrundthread- und Netzwerkberechtigungen erteilen.
 
+## Automatische G-Code-Konfiguration
+
+1. Ein gespeichertes Benutzerprofil mit eingetragener IP-Adresse wählen. Der Drucker mit Z-Mod muss erreichbar sein.
+2. **Plugins** öffnen und **Z-Mod Printer Agent** über das Dreieck links neben dem Namen aufklappen.
+3. Rechts neben **Configure Z-Mod G-code** auf die grüne Schaltfläche ▶ klicken.
+
+![Configure Z-Mod G-code](../images/orca-06_configure_gcode.jpg)
+
+4. Die vorgeschlagenen Änderungen prüfen und bestätigen.
+5. Das Druckerprofil speichern und das Modell erneut slicen.
+
+Das Plugin konfiguriert den Start-G-Code mit temperaturabhängiger Auswahl des Bett-Meshs, den End-G-Code, den G-Code vor dem Schichtwechsel, den Dateikopf, den Zeitraffer und den 3MF-Upload. Geänderte Felder werden nach Bestätigung ersetzt. Für jedes verwendete Druckerprofil wiederholen.
+
 ## Drucken
 
 Modell slicen und **Print plate** oder **Send to printer** wählen. IP-Adresse, Farben und Materialien prüfen. Bei AD5X und C5 / Pro die Filamentzuordnung prüfen. Mit [Spoolman](Spoolman.md) und AFC stammen die Spulendaten aus Z-Mod. Bettnivellierung ist verfügbar, bei C5 / Pro auch Auto PA.

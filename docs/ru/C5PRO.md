@@ -21,6 +21,7 @@
 
 - [Отправляйте файлы на печать через Octo/Klipper.](/ru/Recommendations/#отправляйте-файлы-на-печать-через-octoklipper)
 - [Профили для Orca Slicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
+- [Z-Mod Printer Agent — автоматическая настройка G-code](OrcaSlicer.md#автоматическая-настройка-g-code)
 - [Настоятельно рекомендуется включить препроцессор](/ru/Global/#force_md5)
 
 ---

@@ -29,6 +29,8 @@
 
 *Во время запуска START_PRINT вызывается [ZSSH_RELOAD](/ru/Zmod/#zssh_reload), который восстанавливает SSH-подключение, если это требуется*
 
+В OrcaSlicer можно использовать [Z-Mod Printer Agent](OrcaSlicer.md) для [автоматической настройки G-code](OrcaSlicer.md#автоматическая-настройка-g-code). Ниже приведены примеры ручной настройки.
+
 Пример для Orca с родным экраном. Удаляете стартовый код и ставите то, что ниже
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

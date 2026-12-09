@@ -348,6 +348,8 @@ Při použití OrcaSliceru nelze v tomto režimu použít volby jako „Čiště
 
 ##### Profily tiskáren
 
+Pro běžný tisk lze použít [automatické nastavení G-code v Z-Mod Printer Agent](OrcaSlicer.md#automatické-nastavení-g-code). Pro čištění řízené slicerem použijte speciální profily uvedené níže.
+
 Profily tiskáren nastavené pro čištění řízené slicerem jsou k dispozici pro - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer) a [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio). Tyto profily se blíží výchozím profilům AD5X s výjimkou:
 - Přidány všechny vlastní gcode Z-Mod, včetně příslušného gcode pro výměnu filamentu pro USE_TRASH_ON_PRINT=2
 - Povoleno „Čištění v čisticí věži“ (pouze OrcaSlicer)

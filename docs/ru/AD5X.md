@@ -344,6 +344,8 @@ SET_EXTRUDER_SLOT SLOT=1
 - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
 - [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
+Для обычной печати можно использовать [автоматическую настройку G-code в Z-Mod Printer Agent](OrcaSlicer.md#автоматическая-настройка-g-code). Для очистки под управлением слайсера используйте специальные профили выше.
+
 Эти профили близки к стандартным профилям AD5X, за исключением:
 
 - Добавлен весь кастомный G-код Z-Mod, включая соответствующий G-код смены филамента для ```USE_TRASH_ON_PRINT=2```

@@ -119,6 +119,8 @@
     Также можно использовать [Z-Mod Printer Agent](OrcaSlicer.md) для отправки на печать и управления принтером из OrcaSlicer.
 
 	[Готовые профили](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
+
+    В OrcaSlicer с плагином [Z-Mod Printer Agent](OrcaSlicer.md) можно выполнить [автоматическую настройку G-code](OrcaSlicer.md#автоматическая-настройка-g-code) вместо ручного редактирования.
     
     Весь стартовый код нужно заменить на этот:
 

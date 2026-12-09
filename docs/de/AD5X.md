@@ -355,6 +355,8 @@ Druckerprofile, die für die Slicer-gesteuerte Reinigung eingerichtet sind, steh
 - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
 - [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
+Für den normalen Druck ist die [automatische G-Code-Konfiguration im Z-Mod Printer Agent](OrcaSlicer.md#automatische-g-code-konfiguration) verfügbar. Für die vom Slicer gesteuerte Reinigung verwenden Sie die speziellen Profile oben.
+
 Diese Profile entsprechen weitgehend den Standard-AD5X-Profilen, mit folgenden Ausnahmen:
 
 - Alle benutzerdefinierten Z-Mod-G-Codes hinzugefügt, einschließlich des entsprechenden Filamentwechsel-G-Codes für ```USE_TRASH_ON_PRINT=2```

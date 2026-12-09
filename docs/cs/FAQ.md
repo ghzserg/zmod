@@ -155,6 +155,8 @@ Bez těchto řádků obrazovka tiskárny nezná cílové teploty pro trysku a po
 
 Pokud používáte nativní obrazovku, nejsou potřeba žádné změny.
 
+V OrcaSliceru lze startovací a koncový G-code nastavit automaticky pomocí [Z-Mod Printer Agent](OrcaSlicer.md#automatické-nastavení-g-code).
+
 Pro provoz bez nativní obrazovky / s GuppyScreen (doporučeno i s nativní obrazovkou) nahraďte celý startovací kód tímto:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

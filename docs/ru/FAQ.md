@@ -194,6 +194,8 @@ M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : 
 
 Если работаете с родным экраном, то ничего менять не надо.
 
+В OrcaSlicer стартовый и конечный G-code можно настроить автоматически через [Z-Mod Printer Agent](OrcaSlicer.md#автоматическая-настройка-g-code).
+
 При работе в режиме без родного экрана/Guppy (а также рекомендуется и при работе с экраном) заменить весь стартовый код на:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

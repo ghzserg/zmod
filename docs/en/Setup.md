@@ -143,6 +143,8 @@
 
 19. [Ready-made profiles](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
 
+    In OrcaSlicer, [Z-Mod Printer Agent](OrcaSlicer.md) can [configure G-code automatically](OrcaSlicer.md#automatic-g-code-setup) instead of manual editing.
+
     The entire start code should be replaced with this:
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

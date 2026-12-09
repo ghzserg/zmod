@@ -354,6 +354,8 @@ Printer profiles set up for slicer-controlled purge are available for
 - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
 - [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
+For standard printing, use [automatic G-code setup in Z-Mod Printer Agent](OrcaSlicer.md#automatic-g-code-setup). For slicer-controlled purging, use the special profiles above.
+
 These profiles are close to the stock AD5X profiles except for:
   
 - All Z-Mod custom gcode added, including appropriate filament change gcode for ```USE_TRASH_ON_PRINT=2```
