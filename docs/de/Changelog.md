@@ -82,6 +82,7 @@
 
 	* Änderungen an der Bildschirm-Abschaltzeit gelten sofort. `None` deaktiviert den Timer.
 	* AD5X / C5 Pro: [Spoolman](Spoolman.md)-Rollen können in Fluidd und GuppyScreen leeren Slots zugeordnet werden, auch per ID.
+	* Größere Schaltflächen und Einträge zur Slotauswahl im Spoolman-Fenster.
 
 	#### Orca FF
 
@@ -94,6 +95,9 @@
 	#### OrcaSlicer
 
 	* Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer dokumentiert: Druckaufträge, Filamentzuordnung und Druckersteuerung.
+	* `Configure Z-Mod G-code` richtet den G-Code im Druckerprofil ein und aktiviert nach Bestätigung das Senden von 3MF-Dateien.
+	* Druckstart und Steuerbefehle blockieren die OrcaSlicer-Oberfläche beim Warten auf den Drucker nicht mehr.
+	* AD5X / C5 / C5 Pro: Material und Farbe physischer Slots lassen sich in OrcaSlicer ändern, wenn keine Spoolman-Rolle zugeordnet ist.
 
 ??? note "Version 1.7.7"
 	### Version 1.7.7

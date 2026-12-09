@@ -81,6 +81,7 @@
 
 * Změna doby vypnutí displeje se použije ihned. Volba `None` časovač vypne.
 * AD5X / C5 Pro: Přiřazení cívek ze [Spoolmanu](Spoolman.md) prázdným slotům ve Fluidd a GuppyScreen, včetně zadání ID.
+* Větší tlačítka a položky výběru slotu v okně Spoolmanu.
 
 #### Orca FF
 
@@ -93,6 +94,9 @@
 #### OrcaSlicer
 
 * Přidána dokumentace experimentálního [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: odesílání tisku, přiřazení filamentů a ovládání tiskárny.
+* `Configure Z-Mod G-code` nastaví G-code profilu tiskárny a po potvrzení povolí odesílání souborů 3MF.
+* Spuštění tisku a ovládací příkazy už při čekání na odpověď tiskárny neblokují rozhraní OrcaSliceru.
+* AD5X / C5 / C5 Pro: Materiál a barvu fyzických slotů lze měnit z OrcaSliceru, pokud slot nemá přiřazenou cívku ze Spoolmanu.
 
 ### Verze 1.7.7
 01.12.2026
