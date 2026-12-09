@@ -68,6 +68,18 @@ Im Tab **Device** stehen Kamera, Temperaturen, Druckfortschritt, Bewegung, Beleu
 
 Die Bilder zeigen eine frühere Plugin-Version und den C5 Pro; die Oberfläche kann abweichen.
 
+## Zugehörige OrcaSlicer-Änderungen
+
+Diese Funktionen benötigen eine OrcaSlicer-Version, die die jeweiligen Änderungen enthält. Ein Plugin-Update allein reicht nicht aus.
+
+| PR | Funktion |
+|---|---|
+| [#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224) | Korrektur des Dialogs zur Filamentzuordnung für Agenten mit einem logischen Extruder |
+| [#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225) | Dateien in Verzeichnisse hochladen, z. B. `Models/PETG/Cube` |
+| [#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247) | Druckstart über die Moonraker-API statt `SDCARD_PRINT_FILE` im integrierten Moonraker-Agenten (für Z-Mod Printer Agent nicht erforderlich) |
+| [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Aktuelle Bauraumtemperatur beim Creator 5 / Pro; Ext beim Creator 5 / Pro und AD5X mit IFS ausblenden |
+| [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Korrektur der Materialauswahl für Spulen, auch bei 0,25-mm-Düsen |
+
 ## Fehlerbehebung
 
 - OrcaSlicer-Version, Plugin-Aktivierung, Agenten-Einstellung und Drucker-IP prüfen.

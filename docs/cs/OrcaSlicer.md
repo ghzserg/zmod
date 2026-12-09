@@ -68,6 +68,18 @@ Na kartě **Device** je dostupná kamera, teploty, průběh tisku, pohyb, osvět
 
 Snímky zobrazují starší verzi pluginu a C5 Pro; rozhraní se může lišit.
 
+## Související změny OrcaSliceru
+
+Tyto funkce vyžadují sestavení OrcaSliceru obsahující příslušné změny. Samotná aktualizace pluginu nestačí.
+
+| PR | Funkce |
+|---|---|
+| [#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224) | Oprava dialogu přiřazení filamentů pro agenty s jedním logickým extruderem |
+| [#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225) | Odesílání souborů do adresářů, např. `Models/PETG/Cube` |
+| [#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247) | Spuštění tisku přes API Moonrakeru místo `SDCARD_PRINT_FILE` ve vestavěném agentu Moonraker (pro Z-Mod Printer Agent není potřeba) |
+| [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Aktuální teplota komory u Creator 5 / Pro; skrytí Ext u Creator 5 / Pro a AD5X s IFS |
+| [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Oprava výběru materiálu cívek, včetně trysek 0,25 mm |
+
 ## Řešení problémů
 
 - Zkontrolujte verzi OrcaSliceru, aktivaci pluginu, nastavení agentů a IP tiskárny.

@@ -68,6 +68,18 @@
 
 На снимках показана более ранняя версия плагина и C5 Pro; интерфейс может отличаться.
 
+## Связанные изменения OrcaSlicer
+
+Для перечисленных возможностей нужна сборка OrcaSlicer, содержащая соответствующие изменения. Одного обновления плагина недостаточно.
+
+| PR | Возможность |
+|---|---|
+| [#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224) | Исправление окна сопоставления филаментов для агентов с одним логическим экструдером |
+| [#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225) | Отправка файлов в каталоги, например `Models/PETG/Cube` |
+| [#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247) | Запуск печати через API Moonraker вместо `SDCARD_PRINT_FILE` в штатном агенте Moonraker (для Z-Mod Printer Agent не требуется) |
+| [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Отображение текущей температуры камеры на Creator 5 / Pro; скрытие Ext на Creator 5 / Pro и AD5X с IFS |
+| [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Исправление выбора материалов в настройках катушек, включая сопло 0,25 мм |
+
 ## Если не работает
 
 - Проверьте версию OrcaSlicer, активацию плагина, режим агентов и IP принтера.
