@@ -85,6 +85,9 @@ jobs:
           fi
 
           REQUIRED_FILE="opt/config/mod_data/log/console.log"
+          if [ -f "$EXTRACT_DIR/usr/data/zmod/zmod/version_5x.txt" ] || [ -f "$EXTRACT_DIR/usr/data/zmod/zmod/version_c5pro.txt" ]; then
+            REQUIRED_FILE="usr/data/config/mod_data/log/console.log"
+          fi
           if [ ! -f "$EXTRACT_DIR/$REQUIRED_FILE" ]; then
             echo "ERROR: Required file '$REQUIRED_FILE' NOT found."
             echo "file_valid=false" >> $GITHUB_OUTPUT
@@ -497,8 +500,8 @@ jobs:
               commentBody += `**Подробности:** ${verificationError}\n\n`;
             }
 
-            commentBody += '🔧 **You can fix this by:**\n1. Click "Edit" on your original issue comment\n2. Ensure you attach a **correct** `config*.tar.gz` file (it must contain `opt/config/mod_data/log/console.log` and a valid version file)\n3. Save the changes\n\n';
-            commentBody += '🔧 **Вы можете исправить это:**\n1. Нажмите "Edit" (редактировать) на вашем исходном сообщении\n2. Убедитесь, что вы прикрепляете **правильный** файл `config*.tar.gz` (он должен содержать `opt/config/mod_data/log/console.log` и корректный файл версии)\n3. Сохраните изменения\n\n';
+            commentBody += '🔧 **You can fix this by:**\n1. Click "Edit" on your original issue comment\n2. Ensure you attach a **correct** `config*.tar.gz` file (it must contain `opt/config/mod_data/log/console.log` (AD5M) or `usr/data/config/mod_data/log/console.log` (AD5X/C5/C5 Pro), and a valid version file)\n3. Save the changes\n\n';
+            commentBody += '🔧 **Вы можете исправить это:**\n1. Нажмите "Edit" (редактировать) на вашем исходном сообщении\n2. Убедитесь, что вы прикрепляете **правильный** файл `config*.tar.gz` (он должен содержать `opt/config/mod_data/log/console.log` (AD5M) или `usr/data/config/mod_data/log/console.log` (AD5X/C5/C5 Pro) и корректный файл версии)\n3. Сохраните изменения\n\n';
             commentBody += '🔄 After editing, this check will run again automatically.\n🔄 После редактирования эта проверка запустится автоматически снова.';
             commentBody += '\nhttps://wiki.zmod.link/ru/Help/\nhttps://wiki.zmod.link/Help/';
 
