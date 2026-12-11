@@ -642,22 +642,28 @@ Počínaje továrním firmwarem 1.9.9 toto nastavení výrazně zrychluje tisk, 
 
 ---
 
-## Vypnutí rychlého návratu hlavy a předehřevu
+## Nastavení virtual_sdcard
 
-Přidejte do `mod_data/user.cfg`:
+Parametry pro C5/C5 Pro s nativní obrazovkou i bez ní.
+
+| Parametr | Výchozí hodnota v Z-Mod | `False` | `True` |
+| --- | --- | --- | --- |
+| `enable_speed_return` | `False` | Hlava se po uchopení hotendu vrací k modelu rychlostí a po trajektorii nastavené ve sliceru. | Návrat rychlostí 600 mm/s po trajektorii zvolené firmwarem. Může dojít k nárazu do okrajů čisticí věže (prime tower). |
+| `enable_preheat` | `False` | Vypíná prediktivní skenování G-code a snižuje zatížení procesoru i disku. Předehřev přesněji vypočítá OrcaSlicer. | Zapíná vestavěný prediktivní předehřev trysek při použití více než dvou trysek v krátkém intervalu. Tiskárna nedokáže ohřívat více než dvě trysky současně. |
+| `ignore_fan_when_chamberHeat` | `True` | Příkazy pro řízení odtahového ventilátoru z tiskového souboru se provádějí jako obvykle. | Při příkazu `M141` nebo `M191` s teplotou vyšší než nula z tiskového souboru se odtahový ventilátor vypne a následující příkazy `M106 P3` ze souboru se ignorují až do `M141 S0` nebo `M191 S0`. |
+
+Stav blokování odtahového ventilátoru zůstává zachován při pozastavení tisku a obnoví se na výchozí stav při načtení nového souboru. Ruční ovládání odtahového ventilátoru ani ovládání ostatních ventilátorů není blokováno.
+
+Chcete-li změnit nastavení, přidejte potřebné řádky do `mod_data/user.cfg`. Například pro vypnutí všech tří funkcí:
 
 ```
 [virtual_sdcard]
 enable_speed_return: False
 enable_preheat: False
+ignore_fan_when_chamberHeat: False
 ```
 
-- **enable_speed_return**:
-    - `enable_speed_return: False` — hlava se z oblasti uchopení hotendu vrací k modelu rychlostí a po trajektorii nastavené ve sliceru.
-    - `enable_speed_return: True` — hlava se z oblasti uchopení hotendu vrací k modelu rychlostí 600 mm/s po trajektorii zvolené firmwarem tiskárny (možné jsou nárazy do okrajů prime tower).
-- **enable_preheat**:
-    - `enable_preheat: False` — vypne prediktivní skenování G-code souboru na pozadí během tisku a odlehčí procesoru i disku. Prediktivní ohřev přesněji spočítá OrcaSlicer.
-    - `enable_preheat: True` — používá prediktivní skenování G-code souboru na pozadí k předehřevu další trysky. Zrychluje ohřev při použití více než dvou trysek v krátkém intervalu, protože tiskárna nedokáže ohřívat více než dvě trysky současně.
+Pokud již v tomto souboru existuje sekce `[virtual_sdcard]`, přidejte parametry do stávající sekce. Uložte soubor a po dokončení tisku restartujte Klipper.
 
 ---
 

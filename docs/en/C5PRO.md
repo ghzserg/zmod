@@ -643,22 +643,28 @@ Starting with factory firmware 1.9.9, this setting significantly speeds up print
 
 ---
 
-## Disabling fast head return and preheating
+## virtual_sdcard settings
 
-Add to `mod_data/user.cfg`:
+Options for C5/C5 Pro with or without the native screen.
+
+| Option | Z-Mod default | `False` | `True` |
+| --- | --- | --- | --- |
+| `enable_speed_return` | `False` | The head returns to the model after picking up the hotend along the path and at the speed set by the slicer. | Returns at 600 mm/s along a path chosen by the firmware. Collisions with the edges of the prime tower are possible. |
+| `enable_preheat` | `False` | Disables predictive G-code scanning, reducing CPU and disk load. OrcaSlicer calculates preheating more accurately. | Enables built-in predictive nozzle preheating when more than two nozzles are used within a short time. The printer cannot heat more than two nozzles simultaneously. |
+| `ignore_fan_when_chamberHeat` | `True` | Exhaust fan commands from the print file run as usual. | When `M141` or `M191` with a temperature above zero is executed from the print file, the exhaust fan is turned off and subsequent `M106 P3` commands from the file are ignored until `M141 S0` or `M191 S0`. |
+
+The exhaust fan blocking state is preserved during a pause and reset when a new file is loaded. Manual exhaust fan control and control of other fans are not blocked.
+
+To change the options, add the required lines to `mod_data/user.cfg`. For example, to disable all three functions:
 
 ```
 [virtual_sdcard]
 enable_speed_return: False
 enable_preheat: False
+ignore_fan_when_chamberHeat: False
 ```
 
-- **enable_speed_return**:
-    - `enable_speed_return: False` — the head returns to the model from the hotend pickup area at the speed and along the trajectory set in the slicer.
-    - `enable_speed_return: True` — the head returns to the model from the hotend pickup area at 600 mm/s along a trajectory chosen by the printer firmware (collisions with the edges of the prime tower are possible).
-- **enable_preheat**:
-    - `enable_preheat: False` — disables predictive background scanning of the G-code file during printing, unloading the CPU and disk. Predictive heating is calculated more accurately on the OrcaSlicer side.
-    - `enable_preheat: True` — uses predictive background scanning of the G-code file to preheat the next nozzle. Speeds up heating when more than two nozzles are used within a short time, since the printer cannot heat more than two nozzles simultaneously.
+If the `[virtual_sdcard]` section already exists in this file, add the options to the existing section. Save the file and restart Klipper after printing has finished.
 
 ---
 

@@ -642,22 +642,28 @@ Ab der Werksfirmware 1.9.9 beschleunigt diese Einstellung den Druck erheblich, k
 
 ---
 
-## Schnelle Rückkehr des Kopfes und Vorheizen deaktivieren
+## virtual_sdcard-Einstellungen
 
-Fügen Sie in `mod_data/user.cfg` hinzu:
+Optionen für C5/C5 Pro mit und ohne nativen Bildschirm.
+
+| Parameter | Z-Mod-Standard | `False` | `True` |
+| --- | --- | --- | --- |
+| `enable_speed_return` | `False` | Der Kopf kehrt nach der Hotend-Aufnahme mit der im Slicer festgelegten Geschwindigkeit und Bahn zum Modell zurück. | Rückkehr mit 600 mm/s auf einer von der Firmware gewählten Bahn. Kollisionen mit den Kanten des Prime Towers sind möglich. |
+| `enable_preheat` | `False` | Deaktiviert das vorausschauende Scannen des G-Codes und entlastet CPU und Datenträger. OrcaSlicer berechnet das Vorheizen genauer. | Aktiviert das integrierte vorausschauende Vorheizen, wenn mehr als zwei Düsen in kurzer Zeit verwendet werden. Der Drucker kann nicht mehr als zwei Düsen gleichzeitig heizen. |
+| `ignore_fan_when_chamberHeat` | `True` | Befehle zur Steuerung des Abluftlüfters aus der Druckdatei werden wie gewohnt ausgeführt. | Bei `M141` oder `M191` mit einer Temperatur über null aus der Druckdatei wird der Abluftlüfter ausgeschaltet. Nachfolgende `M106 P3`-Befehle aus der Datei werden bis zu `M141 S0` oder `M191 S0` ignoriert. |
+
+Die Sperre des Abluftlüfters bleibt während einer Pause erhalten und wird beim Laden einer neuen Datei zurückgesetzt. Die manuelle Steuerung des Abluftlüfters und die Steuerung anderer Lüfter werden nicht gesperrt.
+
+Um die Einstellungen zu ändern, fügen Sie die benötigten Zeilen in `mod_data/user.cfg` hinzu. Beispiel zum Deaktivieren aller drei Funktionen:
 
 ```
 [virtual_sdcard]
 enable_speed_return: False
 enable_preheat: False
+ignore_fan_when_chamberHeat: False
 ```
 
-- **enable_speed_return**:
-    - `enable_speed_return: False` — der Kopf kehrt aus dem Bereich der Hotend-Aufnahme mit der im Slicer festgelegten Geschwindigkeit und Bahn zum Modell zurück.
-    - `enable_speed_return: True` — der Kopf kehrt aus dem Bereich der Hotend-Aufnahme mit 600 mm/s auf einer von der Druckerfirmware gewählten Bahn zum Modell zurück (Kollisionen mit den Kanten des Prime Towers sind möglich).
-- **enable_preheat**:
-    - `enable_preheat: False` — deaktiviert das vorausschauende Hintergrund-Scannen der G-Code-Datei während des Drucks und entlastet CPU und Speicher. Das vorausschauende Heizen wird von OrcaSlicer genauer berechnet.
-    - `enable_preheat: True` — nutzt das vorausschauende Hintergrund-Scannen der G-Code-Datei zum Vorheizen der nächsten Düse. Beschleunigt das Heizen, wenn mehr als zwei Düsen in kurzer Zeit verwendet werden, da der Drucker nicht mehr als zwei Düsen gleichzeitig heizen kann.
+Falls der Abschnitt `[virtual_sdcard]` in dieser Datei bereits vorhanden ist, fügen Sie die Parameter im vorhandenen Abschnitt hinzu. Speichern Sie die Datei und starten Sie Klipper nach Abschluss des Drucks neu.
 
 ---
 
