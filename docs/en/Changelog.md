@@ -70,6 +70,11 @@
 * Fixed a Klipper startup error caused by a stale configuration reference after interrupted plugin removal.
 * AD5M / AD5M Pro / AD5X: Z-offset adjusted from Z-Mod during printing is saved to the native screen when [LOAD_ZOFFSET=1](Global.md#load_zoffset), LAN mode is enabled, and the temporary automatic offset correction is zero.
 * Fixed USB camera capture format selection when using uStreamer.
+* C5 / C5 Pro: `M141` and `M191` control chamber heating with the stock screen disabled.
+* Fixed bed mesh checks and `START_PRINT` parameter handling.
+* Fixed delayed parking and return speed when resuming a print.
+* Fixed restoration of motion limits and Pressure Advance.
+* C5 / C5 Pro: Canceling the extruder calibration dialog no longer disables the filament motion sensors.
 
 #### Klipper
 
@@ -83,6 +88,7 @@
 * Screen sleep timeout changes take effect immediately. `None` disables the timer.
 * AD5X / C5 Pro: Assign [Spoolman](Spoolman.md) spools to empty slots in Fluidd and GuppyScreen, including by ID.
 * Larger buttons and slot picker entries in the Spoolman window.
+* Negative time remaining on the print screen and mini panel shows how far a print has run past its estimate.
 
 #### Orca FF
 
@@ -91,6 +97,13 @@
 #### Fluidd
 
 * The AFC panel displays the colors of multicolor filament from Spoolman.
+* Fixed interface recovery after a Klipper restart.
+* CPU load is calculated using the actual interval between Klipper samples.
+
+#### Mainsail
+
+* AFC auto-mapping before printing considers material, remaining filament and color distance across the full slot assignment.
+* The AFC panel shows the colors of multicolor filament on spools.
 
 #### OrcaSlicer
 

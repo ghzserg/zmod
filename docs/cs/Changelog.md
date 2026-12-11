@@ -70,6 +70,11 @@
 * Opravena chyba při spuštění Klipperu způsobená zbylým odkazem na konfiguraci po přerušeném odebrání pluginu.
 * AD5M / AD5M Pro / AD5X: Z-offset upravený ze Z-Mod během tisku se uloží na nativní obrazovku při [LOAD_ZOFFSET=1](Global.md#load_zoffset), zapnutém režimu LAN a nulové dočasné automatické korekci offsetu.
 * Opraven výběr formátu obrazu USB kamery při použití uStreameru.
+* C5 / C5 Pro: Příkazy `M141` a `M191` ovládají ohřev komory při vypnuté původní obrazovce.
+* Opravena kontrola mapy podložky a zpracování parametrů `START_PRINT`.
+* Opraveno odložené parkování a rychlost návratu při obnovení tisku.
+* Opraveno obnovení limitů pohybu a hodnoty Pressure Advance.
+* C5 / C5 Pro: Zrušení dialogu kalibrace extruderů už nevypíná snímače pohybu filamentu.
 
 #### Klipper
 
@@ -83,6 +88,7 @@
 * Změna doby vypnutí displeje se použije ihned. Volba `None` časovač vypne.
 * AD5X / C5 Pro: Přiřazení cívek ze [Spoolmanu](Spoolman.md) prázdným slotům ve Fluidd a GuppyScreen, včetně zadání ID.
 * Větší tlačítka a položky výběru slotu v okně Spoolmanu.
+* Záporný zbývající čas na obrazovce tisku a v minipanelu ukazuje, o kolik tisk překročil odhadovanou dobu.
 
 #### Orca FF
 
@@ -91,6 +97,13 @@
 #### Fluidd
 
 * Panel AFC zobrazuje barvy vícebarevného filamentu ze Spoolmanu.
+* Opraveno obnovení rozhraní po restartu Klipperu.
+* Vytížení CPU se počítá ze skutečného intervalu mezi měřeními Klipperu.
+
+#### Mainsail
+
+* Automatické přiřazení slotů AFC před tiskem zohledňuje materiál, zbývající filament a podobnost barev v celém přiřazení.
+* Panel AFC zobrazuje barvy vícebarevného filamentu na cívkách.
 
 #### OrcaSlicer
 
