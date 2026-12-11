@@ -58,6 +58,7 @@
 
 #### Z-Mod
 
+* Support for stock firmware 2.0.2 (C5 / C5 Pro).
 * C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).
 * C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`), also available from the Tune tab in GuppyScreen.
 * Removed `SKIP_LEVELING` from `START_PRINT`.

@@ -58,6 +58,7 @@
 
 #### Z-Mod
 
+* Podpora původního firmwaru 2.0.2 (C5 / C5 Pro).
 * C5 / C5 Pro: Experimentální [rozšíření eMMC](System.md#expand_emmc) od 10 GB (`EXPAND_EMMC`).
 * C5 / C5 Pro: Přidána kalibrace parkovacích poloh extruderů (`CALIBRATE_DOCK`), dostupná také na kartě Tune v GuppyScreen.
 * Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.

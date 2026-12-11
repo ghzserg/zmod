@@ -56,6 +56,7 @@
 
 #### Z-Mod
 
+* Поддержка родной прошивки 2.0.2 (C5 / C5 Pro).
 * C5 / C5 Pro: Экспериментальное [расширение eMMC](System.md#expand_emmc) от 10 ГБ (`EXPAND_EMMC`).
 * C5 / C5 Pro: Добавлена калибровка парковки экструдеров (`CALIBRATE_DOCK`), в том числе из вкладки Tune в GuppyScreen.
 * Удалён параметр `SKIP_LEVELING` из `START_PRINT`.
