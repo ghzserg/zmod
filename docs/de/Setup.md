@@ -144,9 +144,7 @@
 
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
-    <a id="orca-file-header-gcode"></a>Bei 3MF-Dateien, die mit OrcaSlicer 2.6.0 oder neuer geslicet wurden, sind die vollständigen Grenzen der ersten Schicht für KAMP bereits in den Metadaten enthalten ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Dafür ist `ZMOD_BOUNDS` nicht nötig. Für normalen G-Code und die Kompatibilität mit älteren Versionen bleibt die folgende Einstellung bestehen.
-
-    Für eine schnellere KAMP-Berechnung öffnen Sie in OrcaSlicer die Druckereinstellungen und wählen Sie **Maschinen G-Code** → **Datei Header G-Code**. Ersetzen Sie den Inhalt des Feldes durch diese beiden Zeilen.
+    <a id="orca-file-header-gcode"></a>Für eine schnellere KAMP-Berechnung öffnen Sie in OrcaSlicer die Druckereinstellungen und wählen Sie **Maschinen G-Code** → **Datei Header G-Code**. Ersetzen Sie den Inhalt des Feldes durch diese beiden Zeilen.
 
     ```gcode
     ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s

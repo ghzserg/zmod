@@ -146,9 +146,7 @@
 
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
-    <a id="orca-file-header-gcode"></a>При печати 3MF, нарезанного в OrcaSlicer 2.6.0 или новее, полные границы первого слоя для KAMP уже содержатся в метаданных ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Добавлять `ZMOD_BOUNDS` ради KAMP в этом случае не требуется. Для обычного G-code и совместимости со старыми версиями сохраняйте настройку ниже.
-
-    Для быстрого расчёта области KAMP откройте в OrcaSlicer настройки принтера → **Вставка G-кода** → **G-код заголовка файла**. Замените содержимое поля на эти две строки.
+    <a id="orca-file-header-gcode"></a>Для быстрого расчёта области KAMP откройте в OrcaSlicer настройки принтера → **Вставка G-кода** → **G-код заголовка файла**. Замените содержимое поля на эти две строки.
 
     ```gcode
     ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s

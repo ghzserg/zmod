@@ -84,7 +84,7 @@ Následující vylepšení se očekávají v OrcaSliceru 2.6.0 a stabilní verze
 
 ## Hranice první vrstvy v 3MF
 
-OrcaSlicer 2.6.0 exportuje úplné hranice první vrstvy včetně podpor, skirtu, brimu a čisticí věže do metadat 3MF ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod je využívá pro rychlý KAMP a čištění trysky. Tato funkce nevyžaduje Z-Mod Printer Agent ani úpravu hlavičky G-code; model stačí znovu naslicovat a odeslat 3MF. Pro běžný G-code zůstává [nastavení hlavičky](Setup.md#orca-file-header-gcode).
+OrcaSlicer 2.6.0 exportuje úplné hranice první vrstvy včetně podpor, skirtu, brimu a čisticí věže do metadat 3MF ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod je využívá pro rychlý KAMP a čištění trysky.
 
 ## Řešení problémů
 

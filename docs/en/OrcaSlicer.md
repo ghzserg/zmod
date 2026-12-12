@@ -84,7 +84,7 @@ The following improvements are expected in OrcaSlicer 2.6.0 and are not included
 
 ## First-layer bounds in 3MF
 
-OrcaSlicer 2.6.0 exports full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod uses them for fast KAMP and nozzle cleaning. No Z-Mod Printer Agent or G-code header changes are required for this feature; reslice the model and send the 3MF. For plain G-code, keep the [file header setup](Setup.md#orca-file-header-gcode).
+OrcaSlicer 2.6.0 exports full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod uses them for fast KAMP and nozzle cleaning.
 
 ## Troubleshooting
 

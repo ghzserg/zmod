@@ -178,8 +178,6 @@ Pro správné počítání vrstev ve Fluidd přidejte do G-code před změnou vr
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
-U souborů 3MF naslicovaných v OrcaSliceru 2.6.0 nebo novějším jsou úplné hranice první vrstvy pro KAMP již v metadatech ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Přidávat `ZMOD_BOUNDS` kvůli KAMP v tomto případě není potřeba. Pro běžný G-code a kompatibilitu se staršími verzemi ponechte níže uvedené nastavení.
-
 Pro rychlejší výpočet oblasti KAMP otevřete v OrcaSliceru nastavení tiskárny a přejděte na **G-code zařízení** → **G-code hlavičky souboru**. Nahraďte obsah pole těmito dvěma řádky.
 
 ```gcode

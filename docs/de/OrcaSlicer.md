@@ -84,7 +84,7 @@ Die folgenden Verbesserungen werden in OrcaSlicer 2.6.0 erwartet und sind in der
 
 ## Grenzen der ersten Schicht in 3MF
 
-OrcaSlicer 2.6.0 exportiert die vollständigen Grenzen der ersten Schicht einschließlich Stützen, Skirt, Brim und Reinigungsturm in die 3MF-Metadaten ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod nutzt sie für schnelles KAMP und die Düsenreinigung. Dafür sind weder Z-Mod Printer Agent noch Änderungen am G-Code-Header nötig; das Modell erneut slicen und die 3MF-Datei senden. Für normalen G-Code bleibt die [Header-Einstellung](Setup.md#orca-file-header-gcode) bestehen.
+OrcaSlicer 2.6.0 exportiert die vollständigen Grenzen der ersten Schicht einschließlich Stützen, Skirt, Brim und Reinigungsturm in die 3MF-Metadaten ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod nutzt sie für schnelles KAMP und die Düsenreinigung.
 
 ## Fehlerbehebung
 
