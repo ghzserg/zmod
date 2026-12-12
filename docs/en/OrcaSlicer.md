@@ -82,6 +82,10 @@ The following improvements are expected in OrcaSlicer 2.6.0 and are not included
 | [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Current chamber temperature on Creator 5 / Pro; hide Ext on Creator 5 / Pro and AD5X with IFS |
 | [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Fix spool material selection, including 0.25 mm nozzles |
 
+## First-layer bounds in 3MF
+
+OrcaSlicer 2.6.0 exports full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod uses them for fast KAMP and nozzle cleaning. No Z-Mod Printer Agent or G-code header changes are required for this feature; reslice the model and send the 3MF. For plain G-code, keep the [file header setup](Setup.md#orca-file-header-gcode).
+
 ## Troubleshooting
 
 - Check the OrcaSlicer version, plugin activation, printer agent setting and printer IP.

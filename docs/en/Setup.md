@@ -168,7 +168,9 @@
     
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
 
-    <a id="orca-file-header-gcode"></a>To speed up KAMP, open your OrcaSlicer printer settings and go to **Machine G-code** → **File header G-code**. Replace the contents of the field with these two lines.
+    <a id="orca-file-header-gcode"></a>When printing a 3MF sliced in OrcaSlicer 2.6.0 or later, the full first-layer bounds for KAMP are already in the metadata ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Adding `ZMOD_BOUNDS` for KAMP is not needed in this case. Keep the setup below for plain G-code and compatibility with older versions.
+
+    To speed up KAMP, open your OrcaSlicer printer settings and go to **Machine G-code** → **File header G-code**. Replace the contents of the field with these two lines.
 
     ```gcode
     ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s

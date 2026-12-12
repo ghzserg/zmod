@@ -71,6 +71,11 @@
 	* Klipper-Startfehler durch einen verbliebenen Konfigurationsverweis nach unterbrochener Plugin-Entfernung behoben.
 	* AD5M / AD5M Pro / AD5X: Während des Drucks in Z-Mod geänderter Z-Offset wird bei [LOAD_ZOFFSET=1](Global.md#load_zoffset), aktiviertem LAN-Modus und einer temporären automatischen Offset-Korrektur von null auf dem nativen Bildschirm gespeichert.
 	* Auswahl des Aufnahmeformats für USB-Kameras mit uStreamer korrigiert.
+	* C5 / C5 Pro: `M141` und `M191` steuern die Bauraumheizung bei deaktiviertem Originalbildschirm.
+	* Prüfung der Druckbettkarte und Verarbeitung der `START_PRINT`-Parameter korrigiert.
+	* Verzögertes Parken und Rückfahrgeschwindigkeit beim Fortsetzen des Drucks korrigiert.
+	* Wiederherstellung der Bewegungslimits und von Pressure Advance korrigiert.
+	* C5 / C5 Pro: Beim Abbruch des Dialogs zur Extruderkalibrierung bleiben die Filamentbewegungssensoren aktiv.
 
 	#### Klipper
 
@@ -84,6 +89,7 @@
 	* Änderungen an der Bildschirm-Abschaltzeit gelten sofort. `None` deaktiviert den Timer.
 	* AD5X / C5 Pro: [Spoolman](Spoolman.md)-Rollen können in Fluidd und GuppyScreen leeren Slots zugeordnet werden, auch per ID.
 	* Größere Schaltflächen und Einträge zur Slotauswahl im Spoolman-Fenster.
+	* Eine negative Restzeit auf dem Druckbildschirm und in der Minianzeige zeigt, um wie viel der Druck die geschätzte Dauer überschreitet.
 
 	#### Orca FF
 
@@ -92,6 +98,13 @@
 	#### Fluidd
 
 	* Das AFC-Panel zeigt die Farben mehrfarbiger Filamente aus Spoolman an.
+	* Wiederherstellung der Oberfläche nach einem Klipper-Neustart korrigiert.
+	* Die CPU-Auslastung wird anhand des tatsächlichen Abstands zwischen den Klipper-Messwerten berechnet.
+
+	#### Mainsail
+
+	* Die automatische AFC-Zuordnung vor dem Druck berücksichtigt Material, Filamentrest und Farbähnlichkeit für die gesamte Zuordnung.
+	* Das AFC-Panel zeigt die Farben mehrfarbiger Filamente auf den Rollen.
 
 	#### OrcaSlicer
 
@@ -99,6 +112,13 @@
 	* `Configure Z-Mod G-code` richtet den G-Code im Druckerprofil ein und aktiviert nach Bestätigung das Senden von 3MF-Dateien.
 	* Druckstart und Steuerbefehle blockieren die OrcaSlicer-Oberfläche beim Warten auf den Drucker nicht mehr.
 	* AD5X / C5 / C5 Pro: Material und Farbe physischer Slots lassen sich in OrcaSlicer ändern, wenn keine Spoolman-Rolle zugeordnet ist.
+
+	* In der offiziellen OrcaSlicer-Version 2.6.0: vollständige Grenzen der ersten Schicht einschließlich Stützen, Skirt, Brim und Reinigungsturm in 3MF-Metadaten für KAMP und Düsenreinigung ohne Plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+	* Dialog zur Filamentzuordnung für Agenten mit einem logischen Extruder korrigiert ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
+	* Upload in verschachtelte Verzeichnisse über den Auftragsnamen (z. B. `Models/PETG/Cube`) ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
+	* Der integrierte Moonraker-Agent startet Drucke über `/printer/print/start`, einschließlich der 3MF-Vorbereitung auf dem Drucker ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
+	* Aktuelle Bauraumtemperatur bei C5 / C5 Pro und Ausblenden der externen Spule bei C5 / C5 Pro und AD5X mit IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
+	* Materialauswahl für Spulen von Drittanbieter-Agenten korrigiert, auch bei 0,25-mm-Düsen ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
 
 ??? note "Version 1.7.7"
 	### Version 1.7.7

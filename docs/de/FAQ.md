@@ -212,6 +212,8 @@ Für eine korrekte Schichtzählung in Fluidd fügen Sie im „G-Code vor dem Sch
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+Bei 3MF-Dateien, die mit OrcaSlicer 2.6.0 oder neuer geslicet wurden, sind die vollständigen Grenzen der ersten Schicht für KAMP bereits in den Metadaten enthalten ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Dafür ist `ZMOD_BOUNDS` nicht nötig. Für normalen G-Code und die Kompatibilität mit älteren Versionen bleibt die folgende Einstellung bestehen.
+
 Für eine schnellere KAMP-Berechnung öffnen Sie in OrcaSlicer die Druckereinstellungen und wählen Sie **Maschinen G-Code** → **Datei Header G-Code**. Ersetzen Sie den Inhalt des Feldes durch diese beiden Zeilen.
 
 ```gcode

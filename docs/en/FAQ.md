@@ -208,6 +208,8 @@ For correct layer counting in Fluidd, add to the before layer change code:
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
 
+When printing a 3MF sliced in OrcaSlicer 2.6.0 or later, the full first-layer bounds for KAMP are already in the metadata ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Adding `ZMOD_BOUNDS` for KAMP is not needed in this case. Keep the setup below for plain G-code and compatibility with older versions.
+
 To speed up KAMP, open your OrcaSlicer printer settings and go to **Machine G-code** → **File header G-code**. Replace the contents of the field with these two lines.
 
 ```gcode

@@ -70,6 +70,11 @@
 * Fixed a Klipper startup error caused by a stale configuration reference after interrupted plugin removal.
 * AD5M / AD5M Pro / AD5X: Z-offset adjusted from Z-Mod during printing is saved to the native screen when [LOAD_ZOFFSET=1](Global.md#load_zoffset), LAN mode is enabled, and the temporary automatic offset correction is zero.
 * Fixed USB camera capture format selection when using uStreamer.
+* C5 / C5 Pro: `M141` and `M191` control chamber heating with the stock screen disabled.
+* Fixed bed mesh checks and `START_PRINT` parameter handling.
+* Fixed delayed parking and return speed when resuming a print.
+* Fixed restoration of motion limits and Pressure Advance.
+* C5 / C5 Pro: Canceling the extruder calibration dialog no longer disables the filament motion sensors.
 
 #### Klipper
 
@@ -83,6 +88,7 @@
 * Screen sleep timeout changes take effect immediately. `None` disables the timer.
 * AD5X / C5 Pro: Assign [Spoolman](Spoolman.md) spools to empty slots in Fluidd and GuppyScreen, including by ID.
 * Larger buttons and slot picker entries in the Spoolman window.
+* Negative time remaining on the print screen and mini panel shows how far a print has run past its estimate.
 
 #### Orca FF
 
@@ -91,6 +97,13 @@
 #### Fluidd
 
 * The AFC panel displays the colors of multicolor filament from Spoolman.
+* Fixed interface recovery after a Klipper restart.
+* CPU load is calculated using the actual interval between Klipper samples.
+
+#### Mainsail
+
+* AFC auto-mapping before printing considers material, remaining filament and color distance across the full slot assignment.
+* The AFC panel shows the colors of multicolor filament on spools.
 
 #### OrcaSlicer
 
@@ -98,6 +111,13 @@
 * `Configure Z-Mod G-code` applies the printer profile’s G-code settings and enables 3MF sending after confirmation.
 * Starting a print and sending printer controls no longer block the OrcaSlicer interface while waiting for the printer.
 * AD5X / C5 / C5 Pro: Change the material and color of physical slots from OrcaSlicer for spools without a Spoolman assignment.
+
+* In official OrcaSlicer 2.6.0: full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower, for KAMP and nozzle cleaning without the plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+* Fixed filament mapping dialog for agents with a single logical extruder ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
+* Upload to nested directories via the job name (e.g. `Models/PETG/Cube`) ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
+* The built-in Moonraker agent starts prints via `/printer/print/start`, including printer-side 3MF preparation ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
+* Current chamber temperature on C5 / C5 Pro and hiding the external spool on C5 / C5 Pro and AD5X with IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
+* Fixed spool material selection for third-party agents, including 0.25 mm nozzles ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
 
 ### Version 1.7.7
 01.12.2026
