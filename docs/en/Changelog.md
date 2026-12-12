@@ -75,6 +75,8 @@
 * Fixed delayed parking and return speed when resuming a print.
 * Fixed restoration of motion limits and Pressure Advance.
 * C5 / C5 Pro: Canceling the extruder calibration dialog no longer disables the filament motion sensors.
+* After initial preparation, long print startup steps run in the background. A pending start can be canceled.
+* An already extracted 3MF job can start if the local Moonraker service refuses the connection.
 
 #### Klipper
 
@@ -89,6 +91,10 @@
 * AD5X / C5 Pro: Assign [Spoolman](Spoolman.md) spools to empty slots in Fluidd and GuppyScreen, including by ID.
 * Larger buttons and slot picker entries in the Spoolman window.
 * Negative time remaining on the print screen and mini panel shows how far a print has run past its estimate.
+
+#### Moonraker
+
+* Fixed a Klipper status subscription error when connecting during Klipper startup.
 
 #### Orca FF
 
@@ -114,7 +120,6 @@
 
 * In official OrcaSlicer 2.6.0: full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower, for KAMP and nozzle cleaning without the plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
 * Fixed filament mapping dialog for agents with a single logical extruder ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
-* Upload to nested directories via the job name (e.g. `Models/PETG/Cube`) ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
 * The built-in Moonraker agent starts prints via `/printer/print/start`, including printer-side 3MF preparation ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 * Current chamber temperature on C5 / C5 Pro and hiding the external spool on C5 / C5 Pro and AD5X with IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
 * Fixed spool material selection for third-party agents, including 0.25 mm nozzles ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
