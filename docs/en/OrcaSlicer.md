@@ -2,6 +2,8 @@
 
 [Z-Mod Printer Agent](https://github.com/ghzserg/zmod_orca) is a plugin for original OrcaSlicer 2.5.3 and later with Python agent support. It connects to Z-Mod via Moonraker on the local network.
 
+**OrcaSlicer 2.6.0 or later is recommended (once released).** Until then, use a current [nightly build](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds). OrcaSlicer 2.5.3 is supported with limitations.
+
 - AD5M / AD5M Pro: file upload, camera and printer control.
 - AD5X: also filament mapping when sending a print (IFS, including IFS Jacker with up to 16 slots).
 - Creator 5 / Creator 5 Pro: tool and spool selection, Auto PA.
@@ -70,7 +72,7 @@ Screenshots show an earlier plugin version and C5 Pro; the interface may differ.
 
 ## Related OrcaSlicer changes
 
-These features require an OrcaSlicer build containing the corresponding changes. Updating the plugin alone is not sufficient.
+These changes are in OrcaSlicer's main branch, except upload directories (#18225), which are still under review. They are expected in 2.6.0; the stable 2.5.3 release does not include them. Updating the plugin alone is not sufficient.
 
 | PR | Feature |
 |---|---|
