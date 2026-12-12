@@ -2,6 +2,8 @@
 
 [Z-Mod Printer Agent](https://github.com/ghzserg/zmod_orca) je plugin pro původní OrcaSlicer 2.5.3 a novější s podporou Python agentů. Připojuje se k Z-Modu přes Moonraker v místní síti.
 
+**Doporučuje se OrcaSlicer 2.6.0 nebo novější (po vydání).** Do té doby používejte aktuální [Nightly sestavení](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds). OrcaSlicer 2.5.3 je podporován s omezeními.
+
 - AD5M / AD5M Pro: odesílání souborů, kamera a ovládání tiskárny.
 - AD5X: navíc přiřazení filamentů při odesílání tisku (IFS, včetně IFS Jacker až se 16 sloty).
 - Creator 5 / Creator 5 Pro: výběr nástrojů a cívek, Auto PA.
@@ -70,7 +72,7 @@ Snímky zobrazují starší verzi pluginu a C5 Pro; rozhraní se může lišit.
 
 ## Související změny OrcaSliceru
 
-Tyto funkce vyžadují sestavení OrcaSliceru obsahující příslušné změny. Samotná aktualizace pluginu nestačí.
+Následující vylepšení se očekávají v OrcaSliceru 2.6.0 a stabilní verze 2.5.3 je neobsahuje. Samotná aktualizace pluginu nestačí.
 
 | PR | Funkce |
 |---|---|
@@ -79,6 +81,10 @@ Tyto funkce vyžadují sestavení OrcaSliceru obsahující příslušné změny.
 | [#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247) | Spuštění tisku přes API Moonrakeru místo `SDCARD_PRINT_FILE` ve vestavěném agentu Moonraker (pro Z-Mod Printer Agent není potřeba) |
 | [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Aktuální teplota komory u Creator 5 / Pro; skrytí Ext u Creator 5 / Pro a AD5X s IFS |
 | [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Oprava výběru materiálu cívek, včetně trysek 0,25 mm |
+
+## Hranice první vrstvy v 3MF
+
+OrcaSlicer 2.6.0 exportuje úplné hranice první vrstvy včetně podpor, skirtu, brimu a čisticí věže do metadat 3MF ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod je využívá pro rychlý KAMP a čištění trysky.
 
 ## Řešení problémů
 

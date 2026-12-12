@@ -2,6 +2,8 @@
 
 [Z-Mod Printer Agent](https://github.com/ghzserg/zmod_orca) ist ein Plugin für den originalen OrcaSlicer ab 2.5.3 mit Python-Agenten-Unterstützung. Die Verbindung zu Z-Mod erfolgt über Moonraker im lokalen Netzwerk.
 
+**Empfohlen wird OrcaSlicer 2.6.0 oder neuer (nach Veröffentlichung).** Verwenden Sie bis dahin einen aktuellen [Nightly-Build](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds). OrcaSlicer 2.5.3 wird mit Einschränkungen unterstützt.
+
 - AD5M / AD5M Pro: Dateiübertragung, Kamera und Druckersteuerung.
 - AD5X: zusätzlich Filamentzuordnung beim Senden eines Druckauftrags (IFS, einschließlich IFS Jacker mit bis zu 16 Slots).
 - Creator 5 / Creator 5 Pro: Werkzeug- und Spulenauswahl, Auto PA.
@@ -70,7 +72,7 @@ Die Bilder zeigen eine frühere Plugin-Version und den C5 Pro; die Oberfläche k
 
 ## Zugehörige OrcaSlicer-Änderungen
 
-Diese Funktionen benötigen eine OrcaSlicer-Version, die die jeweiligen Änderungen enthält. Ein Plugin-Update allein reicht nicht aus.
+Die folgenden Verbesserungen werden in OrcaSlicer 2.6.0 erwartet und sind in der stabilen Version 2.5.3 nicht enthalten. Ein Plugin-Update allein reicht nicht aus.
 
 | PR | Funktion |
 |---|---|
@@ -79,6 +81,10 @@ Diese Funktionen benötigen eine OrcaSlicer-Version, die die jeweiligen Änderun
 | [#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247) | Druckstart über die Moonraker-API statt `SDCARD_PRINT_FILE` im integrierten Moonraker-Agenten (für Z-Mod Printer Agent nicht erforderlich) |
 | [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Aktuelle Bauraumtemperatur beim Creator 5 / Pro; Ext beim Creator 5 / Pro und AD5X mit IFS ausblenden |
 | [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Korrektur der Materialauswahl für Spulen, auch bei 0,25-mm-Düsen |
+
+## Grenzen der ersten Schicht in 3MF
+
+OrcaSlicer 2.6.0 exportiert die vollständigen Grenzen der ersten Schicht einschließlich Stützen, Skirt, Brim und Reinigungsturm in die 3MF-Metadaten ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod nutzt sie für schnelles KAMP und die Düsenreinigung.
 
 ## Fehlerbehebung
 

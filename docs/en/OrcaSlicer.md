@@ -2,6 +2,8 @@
 
 [Z-Mod Printer Agent](https://github.com/ghzserg/zmod_orca) is a plugin for original OrcaSlicer 2.5.3 and later with Python agent support. It connects to Z-Mod via Moonraker on the local network.
 
+**OrcaSlicer 2.6.0 or later is recommended (once released).** Until then, use a current [nightly build](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds). OrcaSlicer 2.5.3 is supported with limitations.
+
 - AD5M / AD5M Pro: file upload, camera and printer control.
 - AD5X: also filament mapping when sending a print (IFS, including IFS Jacker with up to 16 slots).
 - Creator 5 / Creator 5 Pro: tool and spool selection, Auto PA.
@@ -70,7 +72,7 @@ Screenshots show an earlier plugin version and C5 Pro; the interface may differ.
 
 ## Related OrcaSlicer changes
 
-These features require an OrcaSlicer build containing the corresponding changes. Updating the plugin alone is not sufficient.
+The following improvements are expected in OrcaSlicer 2.6.0 and are not included in the stable 2.5.3 release. Updating the plugin alone is not sufficient.
 
 | PR | Feature |
 |---|---|
@@ -79,6 +81,10 @@ These features require an OrcaSlicer build containing the corresponding changes.
 | [#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247) | Start prints via the Moonraker API instead of `SDCARD_PRINT_FILE` in the built-in Moonraker agent (not required by Z-Mod Printer Agent) |
 | [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Current chamber temperature on Creator 5 / Pro; hide Ext on Creator 5 / Pro and AD5X with IFS |
 | [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Fix spool material selection, including 0.25 mm nozzles |
+
+## First-layer bounds in 3MF
+
+OrcaSlicer 2.6.0 exports full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod uses them for fast KAMP and nozzle cleaning.
 
 ## Troubleshooting
 

@@ -113,6 +113,13 @@
 	* Druckstart und Steuerbefehle blockieren die OrcaSlicer-Oberfläche beim Warten auf den Drucker nicht mehr.
 	* AD5X / C5 / C5 Pro: Material und Farbe physischer Slots lassen sich in OrcaSlicer ändern, wenn keine Spoolman-Rolle zugeordnet ist.
 
+	* In der offiziellen OrcaSlicer-Version 2.6.0: vollständige Grenzen der ersten Schicht einschließlich Stützen, Skirt, Brim und Reinigungsturm in 3MF-Metadaten für KAMP und Düsenreinigung ohne Plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+	* Dialog zur Filamentzuordnung für Agenten mit einem logischen Extruder korrigiert ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
+	* Upload in verschachtelte Verzeichnisse über den Auftragsnamen (z. B. `Models/PETG/Cube`) ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
+	* Der integrierte Moonraker-Agent startet Drucke über `/printer/print/start`, einschließlich der 3MF-Vorbereitung auf dem Drucker ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
+	* Aktuelle Bauraumtemperatur bei C5 / C5 Pro und Ausblenden der externen Spule bei C5 / C5 Pro und AD5X mit IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
+	* Materialauswahl für Spulen von Drittanbieter-Agenten korrigiert, auch bei 0,25-mm-Düsen ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
+
 ??? note "Version 1.7.7"
 	### Version 1.7.7
 	01.12.2026

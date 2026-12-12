@@ -112,6 +112,13 @@
 * Spuštění tisku a ovládací příkazy už při čekání na odpověď tiskárny neblokují rozhraní OrcaSliceru.
 * AD5X / C5 / C5 Pro: Materiál a barvu fyzických slotů lze měnit z OrcaSliceru, pokud slot nemá přiřazenou cívku ze Spoolmanu.
 
+* V oficiálním OrcaSliceru 2.6.0: úplné hranice první vrstvy v metadatech 3MF včetně podpor, skirtu, brimu a čisticí věže pro KAMP a čištění trysky bez pluginu ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+* Opraven dialog přiřazení filamentu pro agenty s jedním logickým extruderem ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
+* Odesílání do vnořených adresářů přes název úlohy (např. `Models/PETG/Cube`) ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
+* Vestavěný agent Moonraker spouští tisk přes `/printer/print/start`, včetně přípravy 3MF na tiskárně ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
+* Aktuální teplota komory u C5 / C5 Pro a skrytí externí cívky u C5 / C5 Pro a AD5X s IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
+* Opraven výběr materiálu cívek pro agenty třetích stran, včetně trysek 0,25 mm ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
+
 ### Verze 1.7.7
 01.12.2026
 

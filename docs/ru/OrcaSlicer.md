@@ -2,6 +2,8 @@
 
 [Z-Mod Printer Agent](https://github.com/ghzserg/zmod_orca) — плагин для оригинальной OrcaSlicer 2.5.3 и новее с поддержкой Python-агентов. Работает с Z-Mod по локальной сети через Moonraker.
 
+**Рекомендуется OrcaSlicer 2.6.0 и новее (после выхода релиза).** До этого используйте актуальную [Nightly-сборку](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds). OrcaSlicer 2.5.3 поддерживается с ограничениями.
+
 - AD5M / AD5M Pro: отправка файлов, камера, управление принтером.
 - AD5X: дополнительно выбор катушек при отправке на печать (IFS, включая IFS Jacker до 16 слотов).
 - Creator 5 / Creator 5 Pro: выбор инструментов и катушек, Auto PA.
@@ -70,7 +72,7 @@
 
 ## Связанные изменения OrcaSlicer
 
-Для перечисленных возможностей нужна сборка OrcaSlicer, содержащая соответствующие изменения. Одного обновления плагина недостаточно.
+Следующие улучшения ожидаются в OrcaSlicer 2.6.0 и отсутствуют в стабильной версии 2.5.3. Одного обновления плагина недостаточно.
 
 | PR | Возможность |
 |---|---|
@@ -79,6 +81,10 @@
 | [#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247) | Запуск печати через API Moonraker вместо `SDCARD_PRINT_FILE` в штатном агенте Moonraker (для Z-Mod Printer Agent не требуется) |
 | [#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248) | Отображение текущей температуры камеры на Creator 5 / Pro; скрытие Ext на Creator 5 / Pro и AD5X с IFS |
 | [#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259) | Исправление выбора материалов в настройках катушек, включая сопло 0,25 мм |
+
+## Границы первого слоя в 3MF
+
+OrcaSlicer 2.6.0 экспортирует полные границы первого слоя в метаданные 3MF, включая поддержки, skirt, brim и башню очистки ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)). Z-Mod использует их для быстрого KAMP и очистки сопла.
 
 ## Если не работает
 
