@@ -72,7 +72,7 @@ Screenshots show an earlier plugin version and C5 Pro; the interface may differ.
 
 ## Related OrcaSlicer changes
 
-These changes are in OrcaSlicer's main branch, except upload directories (#18225), which are still under review. They are expected in 2.6.0; the stable 2.5.3 release does not include them. Updating the plugin alone is not sufficient.
+The following improvements are expected in OrcaSlicer 2.6.0 and are not included in the stable 2.5.3 release. Updating the plugin alone is not sufficient.
 
 | PR | Feature |
 |---|---|

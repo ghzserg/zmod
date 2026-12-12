@@ -72,7 +72,7 @@ Snímky zobrazují starší verzi pluginu a C5 Pro; rozhraní se může lišit.
 
 ## Související změny OrcaSliceru
 
-Tyto změny jsou začleněny do hlavní vývojové větve OrcaSliceru s výjimkou odesílání do adresářů (#18225), které stále prochází kontrolou. Očekávají se ve verzi 2.6.0; stabilní verze 2.5.3 je neobsahuje. Samotná aktualizace pluginu nestačí.
+Následující vylepšení se očekávají v OrcaSliceru 2.6.0 a stabilní verze 2.5.3 je neobsahuje. Samotná aktualizace pluginu nestačí.
 
 | PR | Funkce |
 |---|---|

@@ -72,7 +72,7 @@ Die Bilder zeigen eine frühere Plugin-Version und den C5 Pro; die Oberfläche k
 
 ## Zugehörige OrcaSlicer-Änderungen
 
-Diese Änderungen sind in den Hauptentwicklungszweig von OrcaSlicer übernommen worden, mit Ausnahme des Uploads in Verzeichnisse (#18225), der noch geprüft wird. Sie werden in Version 2.6.0 erwartet und sind in der stabilen Version 2.5.3 nicht enthalten. Ein Plugin-Update allein reicht nicht aus.
+Die folgenden Verbesserungen werden in OrcaSlicer 2.6.0 erwartet und sind in der stabilen Version 2.5.3 nicht enthalten. Ein Plugin-Update allein reicht nicht aus.
 
 | PR | Funktion |
 |---|---|
