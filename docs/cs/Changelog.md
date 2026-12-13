@@ -75,6 +75,8 @@
 * Opraveno odložené parkování a rychlost návratu při obnovení tisku.
 * Opraveno obnovení limitů pohybu a hodnoty Pressure Advance.
 * C5 / C5 Pro: Zrušení dialogu kalibrace extruderů už nevypíná snímače pohybu filamentu.
+* Po úvodní přípravě probíhají delší kroky spuštění tisku na pozadí. Čekající spuštění lze zrušit.
+* Již rozbalenou úlohu 3MF lze spustit i pokud místní služba Moonraker odmítne spojení.
 
 #### Klipper
 
@@ -89,6 +91,10 @@
 * AD5X / C5 Pro: Přiřazení cívek ze [Spoolmanu](Spoolman.md) prázdným slotům ve Fluidd a GuppyScreen, včetně zadání ID.
 * Větší tlačítka a položky výběru slotu v okně Spoolmanu.
 * Záporný zbývající čas na obrazovce tisku a v minipanelu ukazuje, o kolik tisk překročil odhadovanou dobu.
+
+#### Moonraker
+
+* Opravena chyba odběru stavových údajů Klipperu při připojení během jeho spouštění.
 
 #### Orca FF
 
@@ -114,7 +120,6 @@
 
 * V oficiálním OrcaSliceru 2.6.0: úplné hranice první vrstvy v metadatech 3MF včetně podpor, skirtu, brimu a čisticí věže pro KAMP a čištění trysky bez pluginu ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
 * Opraven dialog přiřazení filamentu pro agenty s jedním logickým extruderem ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
-* Odesílání do vnořených adresářů přes název úlohy (např. `Models/PETG/Cube`) ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
 * Vestavěný agent Moonraker spouští tisk přes `/printer/print/start`, včetně přípravy 3MF na tiskárně ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 * Aktuální teplota komory u C5 / C5 Pro a skrytí externí cívky u C5 / C5 Pro a AD5X s IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
 * Opraven výběr materiálu cívek pro agenty třetích stran, včetně trysek 0,25 mm ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
