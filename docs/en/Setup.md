@@ -145,7 +145,7 @@
 
     In OrcaSlicer, [Z-Mod Printer Agent](OrcaSlicer.md) can [configure G-code automatically](OrcaSlicer.md#automatic-g-code-setup) instead of manual editing.
 
-    The entire start code should be replaced with this:
+    **Universal start G-code for all supported printers (with or without the native screen).** Replace your entire current start G-code with the following:
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
     {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}

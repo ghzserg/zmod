@@ -35,19 +35,10 @@ Parametry:
 - Jakákoli kalibrace (např. `FORCE_KAMP`/`FORCE_LEVELING`) spustí [CLEAR_NOZZLE](/cs/Main/#clear_nozzle).
 - [`ZSSH_RELOAD`](/cs/Zmod/#zssh_reload) se volá během `START_PRINT` pro obnovení SSH, pokud je potřeba.
 
-V OrcaSliceru lze použít [Z-Mod Printer Agent](OrcaSlicer.md) pro [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code). Níže jsou příklady ručního nastavení.
+V OrcaSliceru lze použít [Z-Mod Printer Agent](OrcaSlicer.md) pro [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code). Níže je příklad ručního nastavení.
 
-**Příklad pro Orca Slicer s nativní obrazovkou:**
-Nahraďte spouštěcí G-code tímto:
-```gcode
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
-M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
-SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
-```
-
-**Příklad pro Orca Slicer bez nativní obrazovky:**
+**Startovací G-code pro OrcaSlicer (s nativní obrazovkou i bez ní):**
+Nahraďte celý stávající startovací G-code tímto:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}

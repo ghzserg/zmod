@@ -141,7 +141,7 @@
 
     V OrcaSliceru lze místo ruční úpravy použít [Z-Mod Printer Agent](OrcaSlicer.md) pro [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code).
 
-    Celý startovací kód nahraďte tímto:
+    **Univerzální startovací G-code pro všechny podporované tiskárny (s nativní obrazovkou i bez ní).** Nahraďte celý stávající startovací G-code tímto:
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
     {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
