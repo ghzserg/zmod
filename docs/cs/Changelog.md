@@ -77,6 +77,7 @@
 * C5 / C5 Pro: Zrušení dialogu kalibrace extruderů už nevypíná snímače pohybu filamentu.
 * Po úvodní přípravě probíhají delší kroky spuštění tisku na pozadí. Čekající spuštění lze zrušit.
 * Již rozbalenou úlohu 3MF lze spustit i pokud místní služba Moonraker odmítne spojení.
+* Pluginy mohou při zrušení tisku spustit akce před zaparkováním pomocí háčku `_BEFORE_CANCEL_PRINT`.
 
 #### Klipper
 
@@ -91,10 +92,13 @@
 * AD5X / C5 Pro: Přiřazení cívek ze [Spoolmanu](Spoolman.md) prázdným slotům ve Fluidd a GuppyScreen, včetně zadání ID.
 * Větší tlačítka a položky výběru slotu v okně Spoolmanu.
 * Záporný zbývající čas na obrazovce tisku a v minipanelu ukazuje, o kolik tisk překročil odhadovanou dobu.
+* U tiskáren s jedním světlem ikona na hlavní obrazovce ukazuje jeho stav a umožňuje jej klepnutím zapnout nebo vypnout s uloženým jasem.
+* Mapu vyloučení objektů lze otevřít klepnutím na rámeček náhledu i u úlohy bez náhledu.
 
 #### Moonraker
 
 * Opravena chyba odběru stavových údajů Klipperu při připojení během jeho spouštění.
+* Opraveno mizení náhledů při aktualizaci metadat během opakovaného tisku souborů 3MF.
 
 #### Orca FF
 
@@ -114,6 +118,7 @@
 #### OrcaSlicer
 
 * Přidána dokumentace experimentálního [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: odesílání tisku, přiřazení filamentů a ovládání tiskárny.
+* Opraveno upozornění „Plugin Not Identified“ při ukládání projektu se Z-Mod Printer Agent v OrcaSliceru 2.6.
 * `Configure Z-Mod G-code` nastaví G-code profilu tiskárny a po potvrzení povolí odesílání souborů 3MF.
 * Spuštění tisku a ovládací příkazy už při čekání na odpověď tiskárny neblokují rozhraní OrcaSliceru.
 * AD5X / C5 / C5 Pro: Materiál a barvu fyzických slotů lze měnit z OrcaSliceru, pokud slot nemá přiřazenou cívku ze Spoolmanu.

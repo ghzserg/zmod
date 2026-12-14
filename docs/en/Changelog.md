@@ -77,6 +77,7 @@
 * C5 / C5 Pro: Canceling the extruder calibration dialog no longer disables the filament motion sensors.
 * After initial preparation, long print startup steps run in the background. A pending start can be canceled.
 * An already extracted 3MF job can start if the local Moonraker service refuses the connection.
+* Plugins can run actions before parking on print cancellation through the `_BEFORE_CANCEL_PRINT` hook.
 
 #### Klipper
 
@@ -91,10 +92,13 @@
 * AD5X / C5 Pro: Assign [Spoolman](Spoolman.md) spools to empty slots in Fluidd and GuppyScreen, including by ID.
 * Larger buttons and slot picker entries in the Spoolman window.
 * Negative time remaining on the print screen and mini panel shows how far a print has run past its estimate.
+* On printers with a single light, the Home icon shows its state and can toggle it with one tap using the saved brightness.
+* Tap the thumbnail frame to open the object exclusion map even when the job has no thumbnail.
 
 #### Moonraker
 
 * Fixed a Klipper status subscription error when connecting during Klipper startup.
+* Fixed thumbnails disappearing during metadata refresh when reprinting 3MF jobs.
 
 #### Orca FF
 
@@ -114,6 +118,7 @@
 #### OrcaSlicer
 
 * Documented the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: print submission, filament mapping and printer control.
+* Fixed the “Plugin Not Identified” warning when saving a project with Z-Mod Printer Agent in OrcaSlicer 2.6.
 * `Configure Z-Mod G-code` applies the printer profile’s G-code settings and enables 3MF sending after confirmation.
 * Starting a print and sending printer controls no longer block the OrcaSlicer interface while waiting for the printer.
 * AD5X / C5 / C5 Pro: Change the material and color of physical slots from OrcaSlicer for spools without a Spoolman assignment.
