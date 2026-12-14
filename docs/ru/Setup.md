@@ -122,7 +122,7 @@
 
     В OrcaSlicer с плагином [Z-Mod Printer Agent](OrcaSlicer.md) можно выполнить [автоматическую настройку G-code](OrcaSlicer.md#автоматическая-настройка-g-code) вместо ручного редактирования.
     
-    Весь стартовый код нужно заменить на этот:
+    **Универсальный стартовый G-code для всех поддерживаемых принтеров (с родным экраном и без него).** Полностью замените им текущий стартовый G-code:
 
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]

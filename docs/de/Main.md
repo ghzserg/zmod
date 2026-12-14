@@ -33,17 +33,10 @@ Ersetzt den standardmäßigen Start-G-Code.
 
     *[`ZSSH_RELOAD`](/de/Zmod/#zssh_reload) wird während `START_PRINT` aufgerufen, um SSH bei Bedarf wiederherzustellen.*
 
-In OrcaSlicer kann der [Z-Mod Printer Agent](OrcaSlicer.md) den [G-Code automatisch konfigurieren](OrcaSlicer.md#automatische-g-code-konfiguration). Es folgen Beispiele für die manuelle Einrichtung.
+In OrcaSlicer kann der [Z-Mod Printer Agent](OrcaSlicer.md) den [G-Code automatisch konfigurieren](OrcaSlicer.md#automatische-g-code-konfiguration). Es folgt ein Beispiel für die manuelle Einrichtung.
 
-**Beispiel für Orca mit nativem Bildschirm.** Löschen Sie den Startcode und fügen Sie Folgendes ein:
-```
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
-M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
-SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
-```
-**Beispiel für Orca im Modus ohne nativen Bildschirm:**
+**Start-G-Code für OrcaSlicer (mit und ohne nativen Bildschirm):**
+Ersetzen Sie den gesamten bisherigen Start-G-Code durch folgenden Code:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
