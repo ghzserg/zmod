@@ -78,6 +78,7 @@
 	* C5 / C5 Pro: Beim Abbruch des Dialogs zur Extruderkalibrierung bleiben die Filamentbewegungssensoren aktiv.
 	* Nach der ersten Vorbereitung laufen längere Schritte des Druckstarts im Hintergrund. Ein ausstehender Start lässt sich abbrechen.
 	* Ein bereits entpackter 3MF-Druckauftrag kann auch bei einer vom lokalen Moonraker abgelehnten Verbindung gestartet werden.
+	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
 
 	#### Klipper
 
@@ -92,10 +93,13 @@
 	* AD5X / C5 Pro: [Spoolman](Spoolman.md)-Rollen können in Fluidd und GuppyScreen leeren Slots zugeordnet werden, auch per ID.
 	* Größere Schaltflächen und Einträge zur Slotauswahl im Spoolman-Fenster.
 	* Eine negative Restzeit auf dem Druckbildschirm und in der Minianzeige zeigt, um wie viel der Druck die geschätzte Dauer überschreitet.
+	* Bei Druckern mit einer einzelnen Leuchte zeigt das Symbol auf dem Startbildschirm ihren Zustand an und kann sie mit einem Tippen bei gespeicherter Helligkeit ein- oder ausschalten.
+	* Die Karte zum Ausschließen von Objekten lässt sich durch Tippen auf den Vorschaurahmen auch ohne Vorschaubild öffnen.
 
 	#### Moonraker
 
 	* Fehler beim Abonnieren von Klipper-Statusdaten während des Klipper-Starts behoben.
+	* Verschwinden von Vorschaubildern beim Aktualisieren der Metadaten für erneut gestartete 3MF-Drucke behoben.
 
 	#### Orca FF
 
@@ -115,6 +119,7 @@
 	#### OrcaSlicer
 
 	* Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer dokumentiert: Druckaufträge, Filamentzuordnung und Druckersteuerung.
+	* Die Warnung „Plugin Not Identified“ beim Speichern eines Projekts mit Z-Mod Printer Agent in OrcaSlicer 2.6 wurde behoben.
 	* `Configure Z-Mod G-code` richtet den G-Code im Druckerprofil ein und aktiviert nach Bestätigung das Senden von 3MF-Dateien.
 	* Druckstart und Steuerbefehle blockieren die OrcaSlicer-Oberfläche beim Warten auf den Drucker nicht mehr.
 	* AD5X / C5 / C5 Pro: Material und Farbe physischer Slots lassen sich in OrcaSlicer ändern, wenn keine Spoolman-Rolle zugeordnet ist.
