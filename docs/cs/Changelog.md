@@ -78,6 +78,7 @@
 * Po úvodní přípravě probíhají delší kroky spuštění tisku na pozadí. Čekající spuštění lze zrušit.
 * Již rozbalenou úlohu 3MF lze spustit i pokud místní služba Moonraker odmítne spojení.
 * Pluginy mohou při zrušení tisku spustit akce před zaparkováním pomocí háčku `_BEFORE_CANCEL_PRINT`.
+* AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
 
 #### Klipper
 

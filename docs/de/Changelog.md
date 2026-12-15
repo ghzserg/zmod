@@ -79,6 +79,7 @@
 	* Nach der ersten Vorbereitung laufen längere Schritte des Druckstarts im Hintergrund. Ein ausstehender Start lässt sich abbrechen.
 	* Ein bereits entpackter 3MF-Druckauftrag kann auch bei einer vom lokalen Moonraker abgelehnten Verbindung gestartet werden.
 	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
+	* AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).
 
 	#### Klipper
 

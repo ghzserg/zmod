@@ -372,6 +372,24 @@ When using Bambu Studio, only poop mode is supported.
 
 **If you do a print from these profiles in Slicer-Controlled Poop Mode, make sure to change your USE_TRASH_ON_PRINT setting back to 0 or 1 before printing any multicolor gcode that was not sliced with these profiles.**
 
+### Calibrate purge volume for a color change { #ifs_purge_test }
+
+The `IFS_PURGE_TEST` macro helps you find the purge volume for one color transition. It changes the filament and extrudes a row of dots with equal volumes. Run it from the console without a sliced file.
+
+On the AD5X, disable the stock screen (`DISPLAY_OFF`). Run the test while no print is running or paused. It works with any `USE_TRASH_ON_PRINT` setting (0, 1, or 2) and preserves that setting. Clear the bed, heat it to the temperature for the material, home all axes, and load a mesh covering the entire print area. X and Y offsets must be zero.
+
+```gcode
+IFS_PURGE_TEST FROM=1 TO=2 STEP=10 COUNT=12
+```
+
+- `FROM` and `TO` are two different physical IFS slots. This example tests the change from slot 1 to slot 2.
+- `STEP` is the volume per dot, from 1 to 30 mm³. The default is 10 mm³.
+- `COUNT` is the number of dots, from 1 to 12. The default is 12.
+
+Count the dots from left to right, starting at 1. Multiply the number of the first dot with no trace of the old color by `STEP`. For example, dot 6 at `STEP=10` gives 60 mm³. If all dots still show the old color, repeat the test with a larger `STEP`.
+
+In OrcaSlicer, enter the result in the cell for that transition in the **Flush Volumes** matrix and slice the model again. Measure the reverse transition separately. The matrix applies when the slicer sets the purge volume. With `USE_TRASH_ON_PRINT=1`, Z-Mod uses the filament settings in `filament.json`.
+
 ## **7. Add or remove filament types**
 
 For these settings to work, you need to **disable the printer's native display** using the `DISPLAY_OFF` macro.
