@@ -24,6 +24,18 @@
 - [Z-Mod Printer Agent — automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code)
 - [Důrazně doporučujeme zapnout preprocesor](/cs/Global/#force_md5)
 
+### Předehřev komory (M191) { #chamber_preheat }
+
+Při vypnuté nativní obrazovce příkaz `M191 S60 R40` ohřívá komoru na 60 °C, ale pokračuje ve vykonávání G-code již při 40 °C.
+
+`S` je cílová teplota, `R` minimální teplota pro čekání (0 až S). Bez `R` se čeká do S−3 °C (nejméně 0). `R0` vypne čekání.
+
+V OrcaSliceru vložte před `START_PRINT`:
+
+```gcode
+M191 S{chamber_temperature[initial_extruder]} R{chamber_minimal_temperature[initial_extruder]}
+```
+
 ---
 ## COLOR
 ## Jak používat menu pro výběr barvy a typu filamentu
