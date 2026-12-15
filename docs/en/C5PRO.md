@@ -1,5 +1,6 @@
-# Creator5
-# Creator5 Pro
+# Creator 5 / Creator 5 Pro { #creator5 }
+
+<a id="creator5-pro"></a>
 
 !!! note
     This document is relevant for Creator 5 and Creator 5 Pro
