@@ -10,7 +10,7 @@ If an excluded object contains many fan speed changes, older Klipper versions ma
 
 **Solution:**
 
-- AD5M / AD5M Pro / AD5X — switch to [Klipper 14](System.md#update_mcu). It passes this test.
-- Creator 5 / Creator 5 Pro — use Z-Mod Klipper C5 once the update containing the [fix](https://github.com/ghzserg/zmod_klipper_c5/pull/31) is released; see [KLIPPER_C5](Global.md#klipper_c5). The fix does not require changing C5 MCU firmware.
+- AD5M / AD5M Pro / AD5X — [how to enable Klipper 14](System.md#update_mcu): `UPDATE_MCU FORCE=new`. Read the full instructions, including how to restore stock Klipper, before switching. Klipper 14 passes this test.
+- Creator 5 / Creator 5 Pro — [how to enable Z-Mod Klipper C5](Global.md#klipper_c5): `SAVE_ZMOD_DATA KLIPPER_C5=1`, then reboot the printer. Use an up-to-date Klipper C5 version containing the [fix](https://github.com/ghzserg/zmod_klipper_c5/pull/31). No MCU firmware change is required.
 
 Other causes of [E0011](Global.md#fix_e0011) and [E0017](Global.md#fix_e0017) are covered separately.

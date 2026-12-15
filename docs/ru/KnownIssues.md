@@ -10,7 +10,7 @@
 
 **Решение:**
 
-- AD5M / AD5M Pro / AD5X — перейти на [Klipper 14](System.md#update_mcu). В нём эта проверка проходит.
-- Creator 5 / Creator 5 Pro — использовать Klipper Z-Mod C5 после выхода обновления с [исправлением](https://github.com/ghzserg/zmod_klipper_c5/pull/31); см. [KLIPPER_C5](Global.md#klipper_c5). Исправление не требует изменения прошивки MCU C5.
+- AD5M / AD5M Pro / AD5X — [как включить Klipper 14](System.md#update_mcu): `UPDATE_MCU FORCE=new`. Перед переключением прочитайте инструкцию полностью, включая восстановление родного Klipper. В Klipper 14 эта проверка проходит.
+- Creator 5 / Creator 5 Pro — [как включить Klipper Z-Mod C5](Global.md#klipper_c5): `SAVE_ZMOD_DATA KLIPPER_C5=1`, затем перезагрузите принтер. Используйте актуальную версию Klipper C5 с [исправлением](https://github.com/ghzserg/zmod_klipper_c5/pull/31). Прошивку MCU менять не нужно.
 
 Диагностика других причин [E0011](Global.md#fix_e0011) и [E0017](Global.md#fix_e0017) описана отдельно.

@@ -260,16 +260,15 @@ Při vypnuté originální obrazovce určuje [`RESTORE_T_ACCEL`](Global.md#resto
 
 ---
 
-Shapery z Klipperu 13 zapíná parametr:
+### Z-Mod Klipper C5
 
-**KLIPPER_C5**:
+Verzi Klipperu na hostiteli přepnete pomocí [KLIPPER_C5](Global.md#klipper_c5). Hodnota `1` vybere Z-Mod Klipper C5 (výchozí), hodnota `0` původní Klipper. Firmware MCU není nutné měnit.
 
-- `0` — nepoužívat (výchozí).
-- `1` — používat shapery z Klipperu 13.
-
-```
+```gcode
 SAVE_ZMOD_DATA KLIPPER_C5=1
 ```
+
+Restartujte tiskárnu.
 
 ---
 

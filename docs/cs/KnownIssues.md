@@ -10,7 +10,7 @@ Pokud vyloučený objekt obsahuje mnoho změn rychlosti ventilátoru, starší K
 
 **Řešení:**
 
-- AD5M / AD5M Pro / AD5X — přejít na [Klipper 14](System.md#update_mcu), který tímto testem prochází.
-- Creator 5 / Creator 5 Pro — použít Z-Mod Klipper C5 po vydání aktualizace s [opravou](https://github.com/ghzserg/zmod_klipper_c5/pull/31); viz [KLIPPER_C5](Global.md#klipper_c5). Oprava nevyžaduje změnu firmwaru MCU C5.
+- AD5M / AD5M Pro / AD5X — [jak zapnout Klipper 14](System.md#update_mcu): `UPDATE_MCU FORCE=new`. Před přepnutím si přečtěte celý návod včetně obnovení původního Klipperu. Klipper 14 tímto testem prochází.
+- Creator 5 / Creator 5 Pro — [jak zapnout Z-Mod Klipper C5](Global.md#klipper_c5): `SAVE_ZMOD_DATA KLIPPER_C5=1`, poté restartujte tiskárnu. Použijte aktuální verzi Klipperu C5 obsahující [opravu](https://github.com/ghzserg/zmod_klipper_c5/pull/31). Firmware MCU není nutné měnit.
 
 Ostatní příčiny [E0011](Global.md#fix_e0011) a [E0017](Global.md#fix_e0017) jsou popsány samostatně.

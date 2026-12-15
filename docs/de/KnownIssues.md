@@ -10,7 +10,7 @@ Enthält ein ausgeschlossenes Objekt viele Änderungen der Lüftergeschwindigkei
 
 **Lösung:**
 
-- AD5M / AD5M Pro / AD5X — auf [Klipper 14](System.md#update_mcu) wechseln. Diese Version besteht den Test.
-- Creator 5 / Creator 5 Pro — Z-Mod Klipper C5 verwenden, sobald das Update mit der [Korrektur](https://github.com/ghzserg/zmod_klipper_c5/pull/31) veröffentlicht ist; siehe [KLIPPER_C5](Global.md#klipper_c5). Die Korrektur erfordert keine Änderung der C5-MCU-Firmware.
+- AD5M / AD5M Pro / AD5X — [Klipper 14 aktivieren](System.md#update_mcu): `UPDATE_MCU FORCE=new`. Vor dem Wechsel die vollständige Anleitung einschließlich der Wiederherstellung des originalen Klippers lesen. Klipper 14 besteht diesen Test.
+- Creator 5 / Creator 5 Pro — [Z-Mod Klipper C5 aktivieren](Global.md#klipper_c5): `SAVE_ZMOD_DATA KLIPPER_C5=1`, anschließend den Drucker neu starten. Eine aktuelle Klipper-C5-Version mit der [Korrektur](https://github.com/ghzserg/zmod_klipper_c5/pull/31) verwenden. Die MCU-Firmware muss nicht geändert werden.
 
 Andere Ursachen von [E0011](Global.md#fix_e0011) und [E0017](Global.md#fix_e0017) werden separat beschrieben.
