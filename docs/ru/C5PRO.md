@@ -24,6 +24,18 @@
 - [Z-Mod Printer Agent — автоматическая настройка G-code](OrcaSlicer.md#автоматическая-настройка-g-code)
 - [Настоятельно рекомендуется включить препроцессор](/ru/Global/#force_md5)
 
+### Прогрев камеры (M191) { #chamber_preheat }
+
+В режиме без родного экрана команда `M191 S60 R40` нагревает камеру до 60 °C, но продолжает выполнение G-code уже при 40 °C.
+
+`S` — целевая температура, `R` — минимальная температура ожидания (от 0 до S). Без `R` ожидание до S−3 °C (не ниже 0). При `R0` — без ожидания.
+
+В OrcaSlicer добавьте перед `START_PRINT`:
+
+```gcode
+M191 S{chamber_temperature[initial_extruder]} R{chamber_minimal_temperature[initial_extruder]}
+```
+
 ---
 
 ## PRINT

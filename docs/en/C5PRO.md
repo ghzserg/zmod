@@ -24,6 +24,18 @@
 - [Z-Mod Printer Agent — automatic G-code setup](OrcaSlicer.md#automatic-g-code-setup)
 - [It is strongly recommended to enable the preprocessor](/Global/#force_md5)
 
+### Chamber preheating (M191) { #chamber_preheat }
+
+With the native screen disabled, `M191 S60 R40` heats the chamber to 60 °C but resumes G-code execution at 40 °C.
+
+`S` is the target temperature, `R` is the minimum waiting temperature (0 to S). Without `R`, the waiting threshold is S−3 °C (not below 0). `R0` disables waiting.
+
+In OrcaSlicer, add before `START_PRINT`:
+
+```gcode
+M191 S{chamber_temperature[initial_extruder]} R{chamber_minimal_temperature[initial_extruder]}
+```
+
 ---
 ## COLOR
 ## How to use the color and filament type selection menu
