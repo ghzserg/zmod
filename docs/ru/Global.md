@@ -918,14 +918,16 @@ renice $NICE $(ps |grep klippy.py| grep -v grep| awk '{print $1}')
 
 ##### KLIPPER_C5
 
-Только Creator 5 / Creator 5 Pro
+Только Creator 5 / Creator 5 Pro.
 
-Использовать шейперы из Klipper 14.
+Выбор версии Klipper на хосте. Прошивка MCU не меняется.
 
-- 0 - Не использовать (по умолчанию)
-- 1 - Использовать
+- 0 — родной Klipper.
+- 1 — Klipper Z-Mod C5 (по умолчанию), включая шейперы из Klipper 14 и исправления ошибок.
 
-Пример: `SAVE_ZMOD_DATA KLIPPER_C5=1`
+Для включения выполните в консоли `SAVE_ZMOD_DATA KLIPPER_C5=1` и перезагрузите принтер. Для возврата к родному Klipper установите `KLIPPER_C5=0` и перезагрузите принтер.
+
+См. [известные ошибки родного Klipper](KnownIssues.md).
 
 ---
 

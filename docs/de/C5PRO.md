@@ -260,16 +260,15 @@ Bei deaktiviertem Originalbildschirm legt [`RESTORE_T_ACCEL`](Global.md#restore_
 
 ---
 
-Shaper aus Klipper 14 werden mit dem Parameter aktiviert:
+### Z-Mod Klipper C5
 
-**KLIPPER_C5**:
+Mit [KLIPPER_C5](Global.md#klipper_c5) wird die Klipper-Version auf dem Host gewechselt. `1` wählt Z-Mod Klipper C5 (Standard), `0` das originale Klipper. Die MCU-Firmware muss nicht geändert werden.
 
-- `0` — nicht verwenden (Standard).
-- `1` — Shaper aus Klipper 14 verwenden.
-
-```
+```gcode
 SAVE_ZMOD_DATA KLIPPER_C5=1
 ```
+
+Den Drucker neu starten.
 
 ---
 

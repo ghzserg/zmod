@@ -261,16 +261,15 @@ You can set the following values (in minutes):
 
 ---
 
-Shapers from Klipper 14 are enabled by the parameter:
+### Z-Mod Klipper C5
 
-**KLIPPER_C5**:
+Use [KLIPPER_C5](Global.md#klipper_c5) to switch the host Klipper version. `1` selects Z-Mod Klipper C5 (default); `0` selects stock Klipper. No MCU firmware change is required.
 
-- `0` — do not use (default).
-- `1` — use shapers from Klipper 14.
-
-```
+```gcode
 SAVE_ZMOD_DATA KLIPPER_C5=1
 ```
+
+Reboot the printer.
 
 ---
 

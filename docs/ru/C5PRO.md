@@ -256,16 +256,15 @@ SAVE_ZMOD_DATA AUTO_ASSIGN_COLORS=30
 
 ---
 
-Шейперы из Klipper 14 включает параметр:
+### Klipper Z-Mod C5
 
-**KLIPPER_C5**:
+Для переключения хостового Klipper используйте [KLIPPER_C5](Global.md#klipper_c5). При `1` используется Klipper Z-Mod C5 (по умолчанию), при `0` — родной Klipper. Прошивку MCU менять не нужно.
 
-- `0` — не использовать (по умолчанию).
-- `1` — использовать шейперы из Klipper 14.
-
-```
+```gcode
 SAVE_ZMOD_DATA KLIPPER_C5=1
 ```
+
+Перезагрузите принтер.
 
 ---
 

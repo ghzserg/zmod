@@ -90,6 +90,7 @@ plugins:
             Telegram: Телеграм
 
             Help: Помощь
+            Known issues: Известные ошибки
             FAQ: FAQ
 
             Macros: Макросы
@@ -131,6 +132,7 @@ plugins:
             Telegram: Telegram
 
             Help: Hilfe
+            Known issues: Bekannte Fehler
             FAQ: FAQ
 
             Macros: Makros
@@ -171,6 +173,7 @@ plugins:
             Telegram: Telegram
 
             Help: Nápověda
+            Known issues: Známé chyby
             FAQ: FAQ
 
             Macros: Makra
@@ -211,6 +214,7 @@ nav:
   - Help:
       - FAQ: FAQ.md
       - Help: Help.md
+      - Known issues: KnownIssues.md
 
   - Macros:
       - List: Macros.md

@@ -878,14 +878,16 @@ Example: `SAVE_ZMOD_DATA AFC_RESET=1`
 
 ##### KLIPPER_C5
 
-Creator 5 / Creator 5 Pro only
+Creator 5 / Creator 5 Pro only.
 
-Use shapers from Klipper 14.
+Selects the host Klipper version. MCU firmware is not changed.
 
-- 0 - Do not use (default)
-- 1 - Use
+- 0 — stock Klipper.
+- 1 — Z-Mod Klipper C5 (default), including Klipper 14 shapers and bug fixes.
 
-Example: `SAVE_ZMOD_DATA KLIPPER_C5=1`
+To enable it, run `SAVE_ZMOD_DATA KLIPPER_C5=1` in the console and reboot the printer. To return to stock Klipper, set `KLIPPER_C5=0` and reboot.
+
+See [known issues in stock Klipper](KnownIssues.md).
 
 ---
 
