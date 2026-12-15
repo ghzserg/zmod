@@ -78,6 +78,7 @@
 * After initial preparation, long print startup steps run in the background. A pending start can be canceled.
 * An already extracted 3MF job can start if the local Moonraker service refuses the connection.
 * Plugins can run actions before parking on print cancellation through the `_BEFORE_CANCEL_PRINT` hook.
+* AD5X: Added a [purge volume test for color changes](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
 
 #### Klipper
 

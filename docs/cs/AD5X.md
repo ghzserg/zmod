@@ -365,6 +365,24 @@ Při použití Bambu Studio je podporován pouze režim odpadu (poop mode).
 
 **Pokud tisknete z těchto profilů v režimu odpadu řízeném slicerem, nezapomeňte před tiskem jakéhokoli vícebarevného gcodu, který nebyl připraven pomocí těchto profilů, změnit nastavení USE_TRASH_ON_PRINT zpět na 0 nebo 1.**
 
+### Kalibrace objemu proplachu při změně barvy { #ifs_purge_test }
+
+Makro `IFS_PURGE_TEST` pomáhá určit objem proplachu pro jeden přechod mezi barvami. Samo vymění filament a vytvoří řadu bodů se stejným objemem. Spouští se přímo z konzole bez souboru ze sliceru.
+
+Na AD5X vypněte původní obrazovku (`DISPLAY_OFF`). Test spouštějte mimo probíhající i pozastavený tisk. Funguje při všech hodnotách `USE_TRASH_ON_PRINT` (0, 1 nebo 2) a nastavení zachová. Uvolněte podložku, vyhřejte ji na teplotu pro daný materiál, najeďte všemi osami do výchozí polohy a načtěte mapu celé tiskové plochy. Posuny os X a Y musí být nulové.
+
+```gcode
+IFS_PURGE_TEST FROM=1 TO=2 STEP=10 COUNT=12
+```
+
+- `FROM` a `TO` jsou dva různé fyzické sloty IFS. Příklad testuje přechod ze slotu 1 na slot 2.
+- `STEP` je objem filamentu na jeden bod, 1 až 30 mm³. Výchozí hodnota je 10 mm³.
+- `COUNT` je počet bodů, 1 až 12. Výchozí hodnota je 12.
+
+Počítejte body zleva doprava od jedničky. Číslo prvního bodu beze stop původní barvy vynásobte hodnotou `STEP`. Například bod 6 při `STEP=10` odpovídá 60 mm³. Pokud jsou stopy původní barvy stále na všech bodech, zopakujte test s větším `STEP`.
+
+V OrcaSliceru zadejte výsledek do odpovídající buňky matice **Flush Volumes** a model znovu naslicujte. Opačný přechod změřte zvlášť. Matice se použije, když objem proplachu určuje slicer. Při `USE_TRASH_ON_PRINT=1` použije Z-Mod nastavení filamentu ze souboru `filament.json`.
+
 ## **7. Přidat nebo odebrat typy filamentů**
 
 Aby tato nastavení fungovala, musíte **vypnout nativní obrazovku tiskárny** pomocí makra `DISPLAY_OFF`.
