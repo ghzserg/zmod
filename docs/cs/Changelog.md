@@ -79,6 +79,7 @@
 * Již rozbalenou úlohu 3MF lze spustit i pokud místní služba Moonraker odmítne spojení.
 * Pluginy mohou při zrušení tisku spustit akce před zaparkováním pomocí háčku `_BEFORE_CANCEL_PRINT`.
 * AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
+* Na tiskárnách AD5M, AD5M Pro a AD5X můžete po tisku nezávisle zapnout chlazení [podložky](Global.md#cool_bed) a [trysky](Global.md#cool_nozzle).
 
 #### Klipper
 

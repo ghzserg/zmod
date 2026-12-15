@@ -79,6 +79,7 @@
 * An already extracted 3MF job can start if the local Moonraker service refuses the connection.
 * Plugins can run actions before parking on print cancellation through the `_BEFORE_CANCEL_PRINT` hook.
 * AD5X: Added a [purge volume test for color changes](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
+* On the AD5M, AD5M Pro and AD5X, you can now enable [bed](Global.md#cool_bed) and [nozzle](Global.md#cool_nozzle) cooling independently after printing.
 
 #### Klipper
 

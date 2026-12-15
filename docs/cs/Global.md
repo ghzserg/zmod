@@ -470,6 +470,30 @@ Automaticky vypnout motory 25 sekund po konci/zrušení tisku: 0 (ne), 1 (ano) (
 Příklad: `SAVE_ZMOD_DATA STOP_MOTOR=1`
 
 ---
+##### COOL_BED
+
+Na tiskárnách AD5M, AD5M Pro a AD5X s nativní obrazovkou i bez ní můžete v nabídce `GLOBAL` zapnout chlazení podložky a trysky nezávisle na sobě. Chlazení se spustí po úspěšném dokončení tisku z virtuální SD karty, pokud je ohřev podložky i trysky vypnutý. Při pozastavení ani zrušení tisku se nespustí.
+
+Vyberte ventilátor, který poběží, dokud podložka nevychladne na 40 °C.
+
+- `0` — Vypnuto (výchozí).
+- `1` — Ventilátor chlazení výtisku. Tisková hlava zůstává zaparkovaná, takže na podložku může proudit jen málo vzduchu.
+- `2` — Přídavný ventilátor (`chamber_fan`). Tuto možnost vyberte pouze v případě, že je ventilátor nainstalovaný.
+
+##### COOL_NOZZLE
+
+- `0` — Vypnuto (výchozí).
+- `1` — Ventilátor chlazení výtisku poběží, dokud tryska nevychladne na 50 °C.
+
+Ventilátory běží na 100 %. Pokud podložku i trysku chladí stejný ventilátor, poběží až do dosažení obou teplot. Chlazení skončí při opětovném zapnutí ohřevu, zahájení dalšího tisku nebo po 30 minutách. Ruční ovládání ventilátorů má přednost.
+
+Při zapnuté funkci kontroluje Z-Mod stav tisku každých 5 sekund. Dlouhé příkazy mohou kontrolu zpozdit. Pokud vlastní makro `START_PRINT` vynechává běžnou přípravu, vypněte vybrané ventilátory před čekáním na zahřátí.
+
+Příkazem `SAVE_ZMOD_DATA COOL_BED=1 COOL_NOZZLE=1` zapnete společné chlazení ventilátorem výtisku.
+
+Příkazem `SAVE_ZMOD_DATA COOL_BED=0 COOL_NOZZLE=0` obě funkce vypnete.
+
+---
 ##### AUTO_REBOOT
 
 Automaticky restartovat tiskárnu po dokončení tisku (0):

@@ -469,6 +469,30 @@ Automatically disable motors 25 seconds after print end/cancel: 0 (no), 1 (yes) 
 Example: `SAVE_ZMOD_DATA STOP_MOTOR=1`
 
 ---
+##### COOL_BED
+
+On the AD5M, AD5M Pro and AD5X, use `GLOBAL` to enable bed and nozzle cooling independently, with or without the native screen. Cooling starts after a successful print from the virtual SD card when both heaters are off. Pausing or canceling a print does not start cooling.
+
+Choose which fan runs until the bed reaches 40 °C.
+
+- `0` — Off (default).
+- `1` — Part cooling fan. The toolhead stays parked, so airflow over the bed may be limited.
+- `2` — Auxiliary fan (`chamber_fan`). Select this only if the fan is installed.
+
+##### COOL_NOZZLE
+
+- `0` — Off (default).
+- `1` — Run the part cooling fan until the nozzle reaches 50 °C.
+
+Fans run at 100%. If the bed and nozzle share a fan, it runs until both reach their thresholds. Cooling stops when heating resumes, a new print starts or 30 minutes elapse. Manual fan commands take priority.
+
+When enabled, Z-Mod checks the print state every 5 seconds. Long commands can delay the check. If a custom `START_PRINT` skips the standard preparation, switch off the selected fans before waiting for the heaters.
+
+To use the part cooling fan for both, run `SAVE_ZMOD_DATA COOL_BED=1 COOL_NOZZLE=1`.
+
+To disable both, run `SAVE_ZMOD_DATA COOL_BED=0 COOL_NOZZLE=0`.
+
+---
 ##### AUTO_REBOOT
 
 Automatically reboot the printer after printing completes (0):

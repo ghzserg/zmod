@@ -80,6 +80,7 @@
 	* Ein bereits entpackter 3MF-Druckauftrag kann auch bei einer vom lokalen Moonraker abgelehnten Verbindung gestartet werden.
 	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
 	* AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).
+	* Auf dem AD5M, AD5M Pro und AD5X lässt sich die Kühlung von [Druckbett](Global.md#cool_bed) und [Düse](Global.md#cool_nozzle) nach dem Druck getrennt aktivieren.
 
 	#### Klipper
 

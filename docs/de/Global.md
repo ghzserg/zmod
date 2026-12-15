@@ -569,6 +569,31 @@ Beispiel: `SAVE_ZMOD_DATA STOP_MOTOR=1`.
 
 ---
 
+##### COOL_BED
+
+Auf dem AD5M, AD5M Pro und AD5X können Sie in `GLOBAL` die Kühlung von Druckbett und Düse getrennt aktivieren, mit und ohne nativen Bildschirm. Die Kühlung startet nach einem erfolgreichen Druck von der virtuellen SD-Karte, wenn beide Heizungen aus sind. Eine Pause oder ein Druckabbruch löst keine Kühlung aus.
+
+Wählen Sie, welcher Lüfter läuft, bis das Druckbett 40 °C erreicht.
+
+- `0` — Aus (Standard).
+- `1` — Bauteillüfter. Der Druckkopf bleibt in Parkposition, daher erreicht der Luftstrom das Druckbett unter Umständen nur teilweise.
+- `2` — Zusatzlüfter (`chamber_fan`). Wählen Sie diese Option nur, wenn der Lüfter eingebaut ist.
+
+##### COOL_NOZZLE
+
+- `0` — Aus (Standard).
+- `1` — Der Bauteillüfter läuft, bis die Düse 50 °C erreicht.
+
+Die Lüfter laufen mit 100 %. Wenn Druckbett und Düse denselben Lüfter nutzen, läuft er, bis beide Temperaturgrenzen erreicht sind. Die Kühlung endet beim erneuten Aufheizen, beim nächsten Druckstart oder nach 30 Minuten. Manuelle Lüfterbefehle haben Vorrang.
+
+Bei aktivierter Funktion prüft Z-Mod den Druckstatus alle 5 Sekunden. Längere Befehle können die Prüfung verzögern. Wenn Ihr eigenes `START_PRINT` die normale Vorbereitung überspringt, schalten Sie die gewählten Lüfter vor dem Warten auf die Heizungen aus.
+
+Mit `SAVE_ZMOD_DATA COOL_BED=1 COOL_NOZZLE=1` nutzen Sie den Bauteillüfter für beides.
+
+Mit `SAVE_ZMOD_DATA COOL_BED=0 COOL_NOZZLE=0` deaktivieren Sie beide Funktionen.
+
+---
+
 ##### AUTO_REBOOT
 
 Automatischer Neustart des Druckers nach Beendigung des Druckvorgangs (0):
