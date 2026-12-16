@@ -352,11 +352,14 @@ Um eine Farbe hinzuzufügen oder umzubenennen, öffnen Sie `mod_data/color/de.js
 
 Damit der Farbname auf den Schaltflächen angezeigt wird, muss er mit einem Unterstrich `_` beginnen.
 
+**Wichtig:** Die ersten 24 Farben (Indizes 0–23) müssen ihre ursprünglichen HEX-Codes und ihre Reihenfolge wie im folgenden Beispiel behalten. Die Namen dürfen geändert werden, neue Farben dürfen jedoch nur am Ende der Liste hinzugefügt werden. Beim C5/C5 Pro wird die Filamentfarbe anhand ihres Palettenindex gespeichert. Falls Sie die Farbreihenfolge bereits geändert haben, stellen Sie sie wieder her und wählen Sie die Filamentfarben aller Extruder erneut aus.
+
+Die Original-Firmware unterstützt nur die ersten 24 Farben. Beim Start mit aktiviertem nativen Bildschirm werden zugewiesene zusätzliche Farben durch das Standardschwarz (`161616`, Index 23) ersetzt.
+
 **Beispiel:**
 ```json
 {
    "ffffff": "weiß",
-   "fffff1": "_transparent",
    "fef043": "hellgelb",
    "dcf478": "hellgrün",
    "0acc38": "grün",
@@ -379,7 +382,8 @@ Damit der Farbname auf den Schaltflächen angezeigt wird, muss er mit einem Unte
    "af7836": "terrakotta",
    "898989": "grau",
    "bcbcbc": "hellgrau",
-   "161616": "schwarz"
+   "161616": "schwarz",
+   "fffff1": "_transparent"
 }
 ```
 
