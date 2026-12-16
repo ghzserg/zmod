@@ -353,11 +353,14 @@ To add or rename a color, open `mod_data/color/en.json` (use your language inste
 
 For the color name to be displayed, the color name must start with an underscore `_`.
 
+**Important:** the first 24 colors (indices 0–23) must retain their original HEX codes and order, as shown below. You may rename them, but append new colors only to the end of the list. On C5/C5 Pro, filament colors are stored by palette index. If you previously changed the color order, restore it and select the filament colors again for all extruders.
+
+The native firmware supports only the first 24 colors. When starting with the native screen enabled, assigned custom colors are replaced with the stock black (`161616`, index 23).
+
 **Example:**
 ```json
 {
    "ffffff": "white",
-   "fffff1": "_transparent",
    "fef043": "bright yellow",
    "dcf478": "light green",
    "0acc38": "green",
@@ -380,7 +383,8 @@ For the color name to be displayed, the color name must start with an underscore
    "af7836": "terracotta",
    "898989": "gray",
    "bcbcbc": "light gray",
-   "161616": "black"
+   "161616": "black",
+   "fffff1": "_transparent"
 }
 ```
 

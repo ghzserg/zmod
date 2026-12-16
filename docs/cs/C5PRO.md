@@ -352,11 +352,14 @@ Pro přidání nebo přejmenování barvy otevřete `mod_data/color/cs.json` (m�
 
 Aby se název barvy zobrazoval na tlačítkách, musí začínat podtržítkem `_`.
 
+**Důležité:** Prvních 24 barev (indexy 0–23) musí zachovat původní HEX kódy a pořadí podle příkladu níže. Jejich názvy můžete měnit, nové barvy však přidávejte pouze na konec seznamu. U C5/C5 Pro se barva filamentu ukládá podle indexu v paletě. Pokud jste již pořadí barev změnili, obnovte je a znovu vyberte barvy filamentu pro všechny extrudery.
+
+Původní firmware podporuje pouze prvních 24 barev. Při spuštění se zapnutou nativní obrazovkou budou přiřazené dodatečné barvy nahrazeny výchozí černou (`161616`, index 23).
+
 **Příklad:**
 ```json
 {
    "ffffff": "bílá",
-   "fffff1": "_průhledná",
    "fef043": "jasně žlutá",
    "dcf478": "světle zelená",
    "0acc38": "zelená",
@@ -379,7 +382,8 @@ Aby se název barvy zobrazoval na tlačítkách, musí začínat podtržítkem `
    "af7836": "terakotová",
    "898989": "šedá",
    "bcbcbc": "světle šedá",
-   "161616": "černá"
+   "161616": "černá",
+   "fffff1": "_průhledná"
 }
 ```
 
