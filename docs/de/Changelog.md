@@ -71,7 +71,7 @@
 	* Klipper-Startfehler durch einen verbliebenen Konfigurationsverweis nach unterbrochener Plugin-Entfernung behoben.
 	* AD5M / AD5M Pro / AD5X: Während des Drucks in Z-Mod geänderter Z-Offset wird bei [LOAD_ZOFFSET=1](Global.md#load_zoffset), aktiviertem LAN-Modus und einer temporären automatischen Offset-Korrektur von null auf dem nativen Bildschirm gespeichert.
 	* Auswahl des Aufnahmeformats für USB-Kameras mit uStreamer korrigiert.
-	* C5 / C5 Pro: `M141` und `M191` steuern die Bauraumheizung bei deaktiviertem Originalbildschirm.
+	* C5 / C5 Pro: `M141` und `M191` steuern die Bauraumheizung bei deaktiviertem Originalbildschirm. Der Parameter `R` von `M191` legt die Mindesttemperatur der Kammer fest, ab der der Druck fortgesetzt wird.
 	* Prüfung der Druckbettkarte und Verarbeitung der `START_PRINT`-Parameter korrigiert.
 	* Verzögertes Parken und Rückfahrgeschwindigkeit beim Fortsetzen des Drucks korrigiert.
 	* Wiederherstellung der Bewegungslimits und von Pressure Advance korrigiert.
@@ -80,6 +80,9 @@
 	* Ein bereits entpackter 3MF-Druckauftrag kann auch bei einer vom lokalen Moonraker abgelehnten Verbindung gestartet werden.
 	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
 	* AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).
+	* C5 / C5 Pro: Zusätzliche Palettenfarben sind bei deaktiviertem Originalbildschirm verfügbar und verhindern dessen Start nicht mehr.
+	* Bei erneuter MD5-Prüfung einer unveränderten G-Code-Datei wird das letzte erfolgreiche Ergebnis wiederverwendet.
+	* C5 / C5 Pro: Beim Fortsetzen nach einer fehlgeschlagenen Werkzeugaufnahme wird das aktive Objekt wiederhergestellt.
 
 	#### Klipper
 
@@ -87,6 +90,7 @@
 	* AD5M / AD5M Pro / AD5X: Bereits aktivierte Endschalter werden bei einem Fehler in der Homing-Vorbereitung freigegeben.
 	* C5 Pro: Lange Intervalle zwischen Schritten und die Verlängerung der Endschalter-Synchronisierung (TRSYNC) korrigiert.
 	* C5 Pro: Weniger doppelte Verarbeitung, wenn mehrere Clients dieselben Klipper-Statusdaten abonnieren.
+	* C5 / C5 Pro: Beim Überspringen eines ausgeschlossenen Objekts werden wiederholte Lüfterbefehle zusammengefasst, um die MCU-Warteschlange zu entlasten.
 
 	#### GuppyScreen
 
@@ -101,6 +105,7 @@
 
 	* Fehler beim Abonnieren von Klipper-Statusdaten während des Klipper-Starts behoben.
 	* Verschwinden von Vorschaubildern beim Aktualisieren der Metadaten für erneut gestartete 3MF-Drucke behoben.
+	* AD5M / AD5M Pro: Moonraker ruft die Metadaten der aktuellen G-Code-Datei auch bei deaktivierter Dateiüberwachung während des Drucks oder einer Pause ab.
 
 	#### Orca FF
 
@@ -130,6 +135,10 @@
 	* Der integrierte Moonraker-Agent startet Drucke über `/printer/print/start`, einschließlich der 3MF-Vorbereitung auf dem Drucker ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 	* Aktuelle Bauraumtemperatur bei C5 / C5 Pro und Ausblenden der externen Spule bei C5 / C5 Pro und AD5X mit IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
 	* Materialauswahl für Spulen von Drittanbieter-Agenten korrigiert, auch bei 0,25-mm-Düsen ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
+
+	#### Dokumentation
+
+	* Codeblöcke haben jetzt eine Schaltfläche zum Kopieren.
 
 ??? note "Version 1.7.7"
 	### Version 1.7.7

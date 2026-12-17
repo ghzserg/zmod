@@ -70,7 +70,7 @@
 * Opravena chyba při spuštění Klipperu způsobená zbylým odkazem na konfiguraci po přerušeném odebrání pluginu.
 * AD5M / AD5M Pro / AD5X: Z-offset upravený ze Z-Mod během tisku se uloží na nativní obrazovku při [LOAD_ZOFFSET=1](Global.md#load_zoffset), zapnutém režimu LAN a nulové dočasné automatické korekci offsetu.
 * Opraven výběr formátu obrazu USB kamery při použití uStreameru.
-* C5 / C5 Pro: Příkazy `M141` a `M191` ovládají ohřev komory při vypnuté původní obrazovce.
+* C5 / C5 Pro: Příkazy `M141` a `M191` ovládají ohřev komory při vypnuté původní obrazovce. Parametr `R` příkazu `M191` nastavuje minimální teplotu komory pro pokračování tisku.
 * Opravena kontrola mapy podložky a zpracování parametrů `START_PRINT`.
 * Opraveno odložené parkování a rychlost návratu při obnovení tisku.
 * Opraveno obnovení limitů pohybu a hodnoty Pressure Advance.
@@ -79,6 +79,9 @@
 * Již rozbalenou úlohu 3MF lze spustit i pokud místní služba Moonraker odmítne spojení.
 * Pluginy mohou při zrušení tisku spustit akce před zaparkováním pomocí háčku `_BEFORE_CANCEL_PRINT`.
 * AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
+* C5 / C5 Pro: Vlastní barvy palety jsou dostupné při vypnuté původní obrazovce a již nebrání jejímu spuštění.
+* Při opakované kontrole MD5 nezměněného souboru G-code se použije předchozí úspěšný výsledek.
+* C5 / C5 Pro: Po neúspěšném nasazení nástroje se při obnovení tisku obnoví aktivní objekt.
 
 #### Klipper
 
@@ -86,6 +89,7 @@
 * AD5M / AD5M Pro / AD5X: Při chybě během přípravy návratu do výchozí polohy se uvolní již aktivované koncové spínače.
 * C5 Pro: Opraveno zpracování dlouhých intervalů mezi kroky a prodlužování synchronizace koncových spínačů (TRSYNC).
 * C5 Pro: Omezeno opakované zpracování při odběru stejných stavových údajů Klipperu více klienty.
+* C5 / C5 Pro: Při přeskakování vyloučeného objektu se opakované příkazy ventilátorů slučují, aby se nepřetížila fronta MCU.
 
 #### GuppyScreen
 
@@ -100,6 +104,7 @@
 
 * Opravena chyba odběru stavových údajů Klipperu při připojení během jeho spouštění.
 * Opraveno mizení náhledů při aktualizaci metadat během opakovaného tisku souborů 3MF.
+* AD5M / AD5M Pro: Moonraker načte metadata aktuálního souboru G-code během tisku nebo pozastavení i při vypnutém sledování souborů.
 
 #### Orca FF
 
@@ -129,6 +134,10 @@
 * Vestavěný agent Moonraker spouští tisk přes `/printer/print/start`, včetně přípravy 3MF na tiskárně ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 * Aktuální teplota komory u C5 / C5 Pro a skrytí externí cívky u C5 / C5 Pro a AD5X s IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
 * Opraven výběr materiálu cívek pro agenty třetích stran, včetně trysek 0,25 mm ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
+
+#### Dokumentace
+
+* Bloky kódu mají tlačítko pro kopírování.
 
 ### Verze 1.7.7
 01.12.2026

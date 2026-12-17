@@ -70,7 +70,7 @@
 * Fixed a Klipper startup error caused by a stale configuration reference after interrupted plugin removal.
 * AD5M / AD5M Pro / AD5X: Z-offset adjusted from Z-Mod during printing is saved to the native screen when [LOAD_ZOFFSET=1](Global.md#load_zoffset), LAN mode is enabled, and the temporary automatic offset correction is zero.
 * Fixed USB camera capture format selection when using uStreamer.
-* C5 / C5 Pro: `M141` and `M191` control chamber heating with the stock screen disabled.
+* C5 / C5 Pro: `M141` and `M191` control chamber heating with the stock screen disabled. The `R` parameter of `M191` sets the minimum chamber temperature before printing continues.
 * Fixed bed mesh checks and `START_PRINT` parameter handling.
 * Fixed delayed parking and return speed when resuming a print.
 * Fixed restoration of motion limits and Pressure Advance.
@@ -79,6 +79,9 @@
 * An already extracted 3MF job can start if the local Moonraker service refuses the connection.
 * Plugins can run actions before parking on print cancellation through the `_BEFORE_CANCEL_PRINT` hook.
 * AD5X: Added a [purge volume test for color changes](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
+* C5 / C5 Pro: Custom palette colors are available with the stock screen disabled and no longer prevent the stock screen from starting.
+* Repeated MD5 checks of an unchanged G-code file reuse the previous successful result.
+* C5 / C5 Pro: The active object is restored when resuming after a failed tool pickup.
 
 #### Klipper
 
@@ -86,6 +89,7 @@
 * AD5M / AD5M Pro / AD5X: Endstops that have already started are released if homing setup fails.
 * C5 Pro: Fixed handling of long intervals between steps and renewal of endstop synchronization (TRSYNC).
 * C5 Pro: Reduced duplicate work when multiple clients subscribe to the same Klipper status data.
+* C5 / C5 Pro: Repeated fan speed commands are combined while skipping an excluded object to reduce load on the MCU queue.
 
 #### GuppyScreen
 
@@ -100,6 +104,7 @@
 
 * Fixed a Klipper status subscription error when connecting during Klipper startup.
 * Fixed thumbnails disappearing during metadata refresh when reprinting 3MF jobs.
+* AD5M / AD5M Pro: Moonraker retrieves metadata for the current G-code while printing or paused, even when file watching is disabled.
 
 #### Orca FF
 
@@ -129,6 +134,10 @@
 * The built-in Moonraker agent starts prints via `/printer/print/start`, including printer-side 3MF preparation ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 * Current chamber temperature on C5 / C5 Pro and hiding the external spool on C5 / C5 Pro and AD5X with IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
 * Fixed spool material selection for third-party agents, including 0.25 mm nozzles ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
+
+#### Documentation
+
+* Code blocks now have a copy button.
 
 ### Version 1.7.7
 01.12.2026
