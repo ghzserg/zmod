@@ -80,7 +80,7 @@
 * Pluginy mohou při zrušení tisku spustit akce před zaparkováním pomocí háčku `_BEFORE_CANCEL_PRINT`.
 * AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
 * C5 / C5 Pro: Vlastní barvy palety jsou dostupné při vypnuté původní obrazovce a již nebrání jejímu spuštění.
-* Při opakované kontrole MD5 nezměněného souboru G-code se použije předchozí úspěšný výsledek.
+* Kontrola MD5 soubor pokaždé znovu načte. Je-li zapnutá, ověří G-code i při opakovaném tisku rozbalené úlohy 3MF.
 * C5 / C5 Pro: Po neúspěšném nasazení nástroje se při obnovení tisku obnoví aktivní objekt.
 
 #### Klipper
@@ -126,6 +126,8 @@
 * Přidána dokumentace experimentálního [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: odesílání tisku, přiřazení filamentů a ovládání tiskárny.
 * Opraveno upozornění „Plugin Not Identified“ při ukládání projektu se Z-Mod Printer Agent v OrcaSliceru 2.6.
 * `Configure Z-Mod G-code` nastaví G-code profilu tiskárny a po potvrzení povolí odesílání souborů 3MF.
+* Při odesílání G-code nebo 3MF doplní Z-Mod Printer Agent chybějící údaje o barvách a kontrolní součty MD5.
+* Z-Mod Printer Agent respektuje nastavení odesílání 3MF v profilu tiskárny.
 * Spuštění tisku a ovládací příkazy už při čekání na odpověď tiskárny neblokují rozhraní OrcaSliceru.
 * AD5X / C5 / C5 Pro: Materiál a barvu fyzických slotů lze měnit z OrcaSliceru, pokud slot nemá přiřazenou cívku ze Spoolmanu.
 
