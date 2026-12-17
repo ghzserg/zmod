@@ -81,7 +81,7 @@
 	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
 	* AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).
 	* C5 / C5 Pro: Zusätzliche Palettenfarben sind bei deaktiviertem Originalbildschirm verfügbar und verhindern dessen Start nicht mehr.
-	* Bei erneuter MD5-Prüfung einer unveränderten G-Code-Datei wird das letzte erfolgreiche Ergebnis wiederverwendet.
+	* Die MD5-Prüfung liest die Datei jedes Mal neu. Ist sie aktiviert, prüft sie auch den G-Code beim erneuten Druck eines entpackten 3MF-Auftrags.
 	* C5 / C5 Pro: Beim Fortsetzen nach einer fehlgeschlagenen Werkzeugaufnahme wird das aktive Objekt wiederhergestellt.
 
 	#### Klipper
@@ -127,6 +127,8 @@
 	* Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer dokumentiert: Druckaufträge, Filamentzuordnung und Druckersteuerung.
 	* Die Warnung „Plugin Not Identified“ beim Speichern eines Projekts mit Z-Mod Printer Agent in OrcaSlicer 2.6 wurde behoben.
 	* `Configure Z-Mod G-code` richtet den G-Code im Druckerprofil ein und aktiviert nach Bestätigung das Senden von 3MF-Dateien.
+	* Beim Senden von G-Code oder 3MF ergänzt Z-Mod Printer Agent fehlende Farbdaten und MD5-Prüfsummen.
+	* Z-Mod Printer Agent berücksichtigt die Einstellung zum Senden von 3MF-Dateien im Druckerprofil.
 	* Druckstart und Steuerbefehle blockieren die OrcaSlicer-Oberfläche beim Warten auf den Drucker nicht mehr.
 	* AD5X / C5 / C5 Pro: Material und Farbe physischer Slots lassen sich in OrcaSlicer ändern, wenn keine Spoolman-Rolle zugeordnet ist.
 
