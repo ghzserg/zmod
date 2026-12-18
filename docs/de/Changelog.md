@@ -61,19 +61,18 @@
 	#### Highlights
 
 	* **[Spaghetti](Plugin.md#spaghetti) hinzugefügt – lokale Druckfehlererkennung mit automatischer Pause und Standard/Light-Auswahl (mindestens 200 MiB RAM).**
-	* **Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer dokumentiert: Druckaufträge, Filamentzuordnung und Druckersteuerung.**
-	* **[CANCEL](Main.md#cancel) auf dem neuen Klipper erweitert: sofortiges Abschalten der Heizungen, Abbruch von Temperaturwartezeiten, Druckvorbereitung, Druck und Druckbettvermessung. Die Abbruchschaltflächen in Fluidd, Mainsail und GuppyScreen nutzen den neuen Mechanismus.**
+	* **Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer erstellt: [automatische G-Code-Konfiguration](OrcaSlicer.md#automatische-g-code-konfiguration), [Druckaufträge und Filamentzuordnung](OrcaSlicer.md#drucken), [Druckersteuerung](OrcaSlicer.md#druckersteuerung).**
+	* **[CANCEL](Main.md#cancel) auf dem neuen Klipper hinzugefügt: sofortiges Abschalten der Heizungen, Abbruch von Temperaturwartezeiten, Druckvorbereitung, Druck und Druckbettvermessung. Die Abbruchschaltflächen in Fluidd, Mainsail und GuppyScreen nutzen den neuen Mechanismus.**
 	* **Druckwiederherstellung nach Stromausfall (`ZRESTORE`) einschließlich Werkzeug und Höhe überarbeitet.**
 	* **Schnellere MD5-Prüfung für G-Code und 3MF, bei aktivierter Prüfung auch beim erneuten Druck entpackter 3MF-Aufträge.**
 	* **Schnelles KAMP liest die Grenzen der ersten Schicht aus den 3MF-Metadaten oder aus `ZMOD_BOUNDS` im G-Code-Header, ohne die gesamte Datei zu durchsuchen.**
 	* **C5 / C5 Pro: Experimentelle [eMMC-Erweiterung](System.md#expand_emmc) ab 10 GB (`EXPAND_EMMC`).**
 	* **C5 / C5 Pro: Kalibrierung der Extruder-Parkpositionen hinzugefügt (`CALIBRATE_DOCK`), auch im Tab „Tune“ in GuppyScreen verfügbar.**
+	* **AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).**
 
 	#### Z-Mod
 
 	* Unterstützung für die Original-Firmware 2.0.2 (C5 / C5 Pro).
-	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
-	* Spaghetti startet nach einem Update über Fluidd automatisch neu, wenn kein Druck läuft oder pausiert ist.
 	* MIDI-Wiedergabe startet wieder auf Druckern mit einer defekten Bibliotheksverknüpfung.
 	* AD5X / C5 / C5 Pro: Falsche Tonhöhen bei der MIDI-Wiedergabe korrigiert.
 	* Klipper-Startfehler durch einen verbliebenen Konfigurationsverweis nach unterbrochener Plugin-Entfernung behoben.
@@ -87,9 +86,9 @@
 	* Nach der ersten Vorbereitung laufen längere Schritte des Druckstarts im Hintergrund. Ein ausstehender Start lässt sich abbrechen.
 	* Ein bereits entpackter 3MF-Druckauftrag kann auch bei einer vom lokalen Moonraker abgelehnten Verbindung gestartet werden.
 	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
-	* AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).
 	* C5 / C5 Pro: Zusätzliche Palettenfarben sind bei deaktiviertem Originalbildschirm verfügbar und verhindern dessen Start nicht mehr.
 	* C5 / C5 Pro: Beim Fortsetzen nach einer fehlgeschlagenen Werkzeugaufnahme wird das aktive Objekt wiederhergestellt.
+	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
 
 	#### Klipper
 
