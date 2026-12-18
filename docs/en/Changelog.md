@@ -60,19 +60,18 @@
 #### Highlights
 
 * **Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause and Standard/Light selection (at least 200 MiB RAM).**
-* **Documented the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: print submission, filament mapping and printer control.**
-* **Extended [CANCEL](Main.md#cancel) on the new Klipper: immediate heater shutdown, cancellation of temperature waits, print preparation, printing and bed mesh calibration. The cancel buttons in Fluidd, Mainsail and GuppyScreen use the new mechanism.**
+* **Created the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: [automatic G-code setup](OrcaSlicer.md#automatic-g-code-setup), [print submission and filament mapping](OrcaSlicer.md#printing), [printer control](OrcaSlicer.md#printer-control).**
+* **Added [CANCEL](Main.md#cancel) on the new Klipper: immediate heater shutdown, cancellation of temperature waits, print preparation, printing and bed mesh calibration. The cancel buttons in Fluidd, Mainsail and GuppyScreen use the new mechanism.**
 * **Reworked power-loss print recovery (`ZRESTORE`), including tool and height restoration.**
 * **Faster MD5 verification for G-code and 3MF, including reprints of extracted 3MF jobs when verification is enabled.**
 * **Fast KAMP reads first-layer bounds from 3MF metadata or the `ZMOD_BOUNDS` G-code header without scanning the entire file.**
 * **C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).**
 * **C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`), also available from the Tune tab in GuppyScreen.**
+* **AD5X: Added a [purge volume test for color changes](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).**
 
 #### Z-Mod
 
 * Support for stock firmware 2.0.2 (C5 / C5 Pro).
-* Removed `SKIP_LEVELING` from `START_PRINT`.
-* Spaghetti restarts automatically after an update through Fluidd when no print is running or paused.
 * Fixed MIDI playback failing to start on printers with a broken library link.
 * AD5X / C5 / C5 Pro: Fixed incorrect note pitches during MIDI playback.
 * Fixed a Klipper startup error caused by a stale configuration reference after interrupted plugin removal.
@@ -86,9 +85,9 @@
 * After initial preparation, long print startup steps run in the background. A pending start can be canceled.
 * An already extracted 3MF job can start if the local Moonraker service refuses the connection.
 * Plugins can run actions before parking on print cancellation through the `_BEFORE_CANCEL_PRINT` hook.
-* AD5X: Added a [purge volume test for color changes](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
 * C5 / C5 Pro: Custom palette colors are available with the stock screen disabled and no longer prevent the stock screen from starting.
 * C5 / C5 Pro: The active object is restored when resuming after a failed tool pickup.
+* Removed `SKIP_LEVELING` from `START_PRINT`.
 
 #### Klipper
 
