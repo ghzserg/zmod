@@ -24,6 +24,7 @@ theme:
     - search.suggest
     - search.highlight
     - content.action.edit
+    - content.code.copy
   palette:
 
     # Palette toggle for automatic mode
@@ -89,6 +90,7 @@ plugins:
             Telegram: Телеграм
 
             Help: Помощь
+            Known issues: Известные ошибки
             FAQ: FAQ
 
             Macros: Макросы
@@ -130,6 +132,7 @@ plugins:
             Telegram: Telegram
 
             Help: Hilfe
+            Known issues: Bekannte Fehler
             FAQ: FAQ
 
             Macros: Makros
@@ -170,6 +173,7 @@ plugins:
             Telegram: Telegram
 
             Help: Nápověda
+            Known issues: Známé chyby
             FAQ: FAQ
 
             Macros: Makra
@@ -202,12 +206,15 @@ nav:
       - Setup Calibrations: SetupCalibrations.md
       - AD5X: AD5X.md
       - C5Pro: C5PRO.md
+      - Spoolman: Spoolman.md
+      - Z-Mod Printer Agent: OrcaSlicer.md
       - Plugins: Plugin.md
       - Telegram: Telegram.md
 
   - Help:
       - FAQ: FAQ.md
       - Help: Help.md
+      - Known issues: KnownIssues.md
 
   - Macros:
       - List: Macros.md

@@ -30,7 +30,7 @@ Použijte tlačítko s výběrem parametru v seznamu „Makra“ nebo příkaz v
 **GuppyScreen** (alternativní implementace obrazovky):
 
 - Podporuje všechny funkce nativní obrazovky kromě nastavení Wi-Fi.
-- Používá 9 MB RAM (oproti 23 MB u nativní obrazovky).
+- Používá 4,8 MiB RAM na AD5M / AD5M Pro (nativní obrazovka: 26,4 MiB), 8,8 MiB na AD5X (nativní obrazovka: 44,8 MiB) a 8,8 MiB na C5 / C5 Pro.
 - Nezamrzá při restartu Klipperu.
 - Obsahuje další funkce, např. seznam všech maker včetně vašich vlastních.
 - Doporučeno pro pracovní postupy bez nativní obrazovky.
@@ -75,6 +75,25 @@ Parametry:
 ```
 
 ---
+### EXPAND_EMMC
+
+Experimentální rozšíření oddílu `userdata` u Creator 5 / Creator 5 Pro s kapacitou eMMC nejméně 10 GB (10 000 000 000 bajtů). Umožňuje využít prostor mimo tovární rozdělení disku. U jedné tiskárny s eMMC o kapacitě 58,24 GiB se souborový systém zvětšil z 5,69 na 57,03 GiB.
+
+!!! warning "Varování"
+    Před rozšířením zálohujte data a nastavení tiskárny na jiné zařízení. Chyba zápisu nebo výpadek napájení mohou způsobit ztrátu dat a znemožnit spuštění tiskárny. Kompatibilita s aktualizacemi původního firmwaru nebyla ověřena: aktualizace může obnovit původní rozdělení disku a způsobit ztrátu dat. Po rozšíření souborového systému neobnovujte původní GPT.
+
+Příkazy spouštějte postupně v konzoli Fluidd/Mainsail, pouze pokud tiskárna netiskne ani není pozastavena. Makro je dostupné také ve skupině „2. System“ ve Fluiddu.
+
+1. `EXPAND_EMMC` — kontrola bez změny eMMC. Pokračujte až po úspěšné kontrole. Pokud před druhým krokem tiskárnu restartujete, kontrolu zopakujte.
+2. `EXPAND_EMMC EXPAND_GPT=1` — opětovná kontrola vyhrazených oblastí, uložení zálohy GPT do `mod_data` a rozšíření oddílu. Zkopírujte zálohu na jiné zařízení.
+3. Po úspěšném dokončení druhého kroku **restartujte tiskárnu**. Ověřte, že se normálně spustila.
+4. `EXPAND_EMMC EXPAND_EXT4=1` — rozšíření souborového systému. Počkejte na zprávu o úspěšném dokončení.
+5. `EXPAND_EMMC` — ověření výsledku.
+
+Během zápisu GPT ani rozšiřování souborového systému tiskárnu nevypínejte. Pokud předchozí krok nebyl dokončen, makro oznámí, co je třeba udělat. V případě chyby nepokračujte k dalšímu kroku.
+
+---
+
 ### CLEAR_EMMC
 
 Vymaže úložiště EMMC.

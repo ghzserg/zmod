@@ -189,6 +189,8 @@ Ohne diese Zeilen weiß der Druckerbildschirm nicht, auf welche Temperatur die D
 
 Wenn Sie mit dem nativen Bildschirm arbeiten, brauchen Sie nichts zu ändern.
 
+In OrcaSlicer lassen sich Start- und End-G-Code mit dem [Z-Mod Printer Agent](OrcaSlicer.md#automatische-g-code-konfiguration) automatisch konfigurieren.
+
 Wenn Sie ohne nativen Bildschirm bzw. mit GuppyScreen/HelixScreen/Rivet arbeiten (empfohlen auch bei Arbeit mit dem nativen Bildschirm), ersetzen Sie den gesamten Startcode:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
@@ -209,6 +211,15 @@ Für eine korrekte Schichtzählung in Fluidd fügen Sie im „G-Code vor dem Sch
 ```
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
+
+Für eine schnellere KAMP-Berechnung öffnen Sie in OrcaSlicer die Druckereinstellungen und wählen Sie **Maschinen G-Code** → **Datei Header G-Code**. Ersetzen Sie den Inhalt des Feldes durch diese beiden Zeilen.
+
+```gcode
+; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+```
+
+Speichern Sie das Druckerprofil und slicen Sie das Modell erneut. OrcaSlicer setzt die Koordinaten der ersten Schicht ein.
 
 Um die automatische Nivellierung für jeden Druck zu aktivieren, geben Sie dies einmalig in der Fluidd/Mainsail-Konsole ein:
 ```
@@ -234,16 +245,11 @@ SET_RETRACTION RETRACT_LENGTH=[filament_retraction_length]
 
 Lesen Sie den Artikel „[Wie Z-Offset auf unserem Drucker funktioniert](/de/SetupCalibrations/#wie-funktioniert-z-offset-auf-ihrem-drucker)“.
 
-Bei Verwendung des nativen Bildschirms beeinflusst der Mod den Z-Offset nicht; es wird der auf dem Bildschirm gespeicherte Z-Offset verwendet.
+Bei AD5M / AD5M Pro / AD5X mit nativem Bildschirm wird dessen Z-Offset verwendet. Seit 1.7.8 können Änderungen über die Z-Mod-Oberflächen während des Drucks auf dem nativen Bildschirm gespeichert werden, wenn [LOAD_ZOFFSET](/de/Global/#load_zoffset) aktiviert ist (Standard: 1), „Nur lokales Netzwerk“ aktiviert ist und die temporäre automatische Offset-Korrektur null beträgt. Andernfalls gelten Änderungen aus Z-Mod nur für den aktuellen Druck und werden nicht auf dem nativen Bildschirm gespeichert.
 
-Der Z-Offset mit nativem Bildschirm und im Modus ohne nativen Bildschirm ist unterschiedlich: Jeder lebt sein eigenes Leben und wird separat eingestellt.
+Die Werte mit und ohne nativen Bildschirm werden getrennt gespeichert. Verwenden Sie `LOAD_ZOFFSET_NATIVE`, um den Z-Offset vom nativen Bildschirm in den Modus ohne nativen Bildschirm zu kopieren. _Für Creator 5 / Creator 5 Pro nicht erforderlich._
 
-Verwenden Sie ```LOAD_ZOFFSET_NATIVE```, um den Z-Offset vom nativen Bildschirm in den Modus ohne nativen Bildschirm zu kopieren. _Für Creator 5 / Creator 5 Pro nicht erforderlich._
-
-Z-Offset-Anpassungen über Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet sind **nur bis zum Neustart** wirksam. Ändern Sie ihn nicht, ohne zu verstehen, wohin sich die Düse bewegt.
-
-Jeder Aufruf von `SET_GCODE_OFFSET` (wird automatisch aufgerufen, wenn man den Z-Offset in Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet ändert) speichert den aktuellen Z-Offset in den globalen Parametern des Mods. 
-Dieser gespeicherte Wert wird aber nur verwendet, wenn der globale Parameter [LOAD_ZOFFSET](/de/Global/#load_zoffset) gesetzt ist (standardmäßig deaktiviert; aktivieren mit `SAVE_ZMOD_DATA LOAD_ZOFFSET=1`), der native Bildschirm nicht verwendet wird und das Makro [START_PRINT](/de/Main/#start_print) verwendet wird.
+Ohne nativen Bildschirm werden Änderungen des Z-Offsets ohne die temporäre automatische Offset-Korrektur in den globalen Parametern des Mods gespeichert. Mit `LOAD_ZOFFSET=1` wird der gespeicherte Wert bei `START_PRINT` geladen.
 
 Sie können auch die Parameter [START_PRINT](/de/Main/#start_print) verwenden, um den Z-Offset zu setzen:
 
@@ -597,6 +603,8 @@ Welche Ports verwendet Z-Mod?
 Um auf den Drucker zuzugreifen, geben Sie einfach die IP-Adresse des Druckers ein, **ohne Portnummer**. *Hase*
 
 [So richten Sie Orca ein](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper)
+
+Alternativ können Sie mit dem [Z-Mod Printer Agent](OrcaSlicer.md) Druckaufträge senden und den Drucker direkt in OrcaSlicer steuern.
 
 #### Ich habe die Weboberfläche umgestellt, und jetzt funktioniert nichts mehr
 

@@ -28,7 +28,7 @@ Zde je, co získáte instalací Z-Mod:
 **Z-Mod**: Kompletní ovládání přes prohlížeč z vašeho PC nebo telefonu:
 
 - **Fluidd / Mainsail**: Intuitivní webová rozhraní zobrazující živé statistiky tisku, teploty, ovládání rychlosti ventilátoru, pohyb os a plný přístup ke konzoli.
-- **Odesílání souborů přes „Octo/Klipper“**: Bezproblémová integrace s Orca Slicer a dalšími slicery pro přímý přenos G-code souborů. V OrcaSliceru vyberte agenta `Moonraker`.
+- **Odesílání souborů přes „Octo/Klipper“**: Bezproblémová integrace s Orca Slicer a dalšími slicery pro přímý přenos G-code souborů. V OrcaSliceru vyberte agenta `Moonraker`. K odesílání tisku a ovládání tiskárny přímo z OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
 - **Přístup k webovému rozhraní tiskárny přes internet** pomocí cloudové služby [zmod.link](https://zmod.link)
 - **Oznámení v Telegramu a více než 100 dalších službách** [plugin notify](https://github.com/ghzserg/notify/) nebo pouze Telegram s menší spotřebou paměti: [plugin Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme.md)
 
@@ -126,8 +126,8 @@ Kompatibilní s čistými verzemi firmwaru:
 
 - FF5M/FF5MPro: v2.7.5 nebo vyšší (2.7.5, 2.7.6, 2.7.7, 2.7.8, 2.7.9, 3.1.3, 3.1.4, 3.1.5, 3.1.9, **3.2.3**, 3.2.4, 3.2.5, 3.2.6, 3.2.7, 5.0.3, 5.1.7, 5.1.8, 5.1.9, 5.2.0)
 - [AD5X](AD5X.md): pouze (1.0.2, 1.0.7, 1.0.8, 1.0.9, 1.1.1, 1.1.6, **1.1.7**, 1.1.9, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 3.0.3, 3.0.9, 3.1.0, 3.1.5, 3.1.6, 3.1.7, 3.1.8) _verze IFS libovolná_
-- [Creator 5](C5PRO.md) **pouze** (1.9.9, 2.0.0, 2.0.1).
-- [Creator 5 Pro](C5PRO.md) **pouze** (1.9.9, 2.0.0).
+- [Creator 5](C5PRO.md) **pouze** (1.9.9, 2.0.0, 2.0.1, 2.0.2).
+- [Creator 5 Pro](C5PRO.md) **pouze** (1.9.9, 2.0.0, 2.0.2).
 
 Soubory nativního firmwaru se nacházejí [zde](/cs/Native_FW/).
 

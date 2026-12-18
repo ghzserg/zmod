@@ -121,6 +121,8 @@ Toto okno se otevře **samo**, když spustíte tisk.
 
 Alternativa: s parametrem [ORCA_FF](/cs/Global/#orca_ff) se cívky pro barvy vybírají přímo v OrcaSliceru nebo Flash Studiu při odeslání k tisku.
 
+Pro výběr cívek v původním OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
+
 <img width="845" height="1046" alt="image" src="../../images/541ca73c-2492-4f72-839e-30af8e2ffeb8.png" />
 
 **Co se zde zobrazuje:**
@@ -346,6 +348,8 @@ Při použití OrcaSliceru nelze v tomto režimu použít volby jako „Čiště
 
 ##### Profily tiskáren
 
+Pro běžný tisk lze použít [automatické nastavení G-code v Z-Mod Printer Agent](OrcaSlicer.md#automatické-nastavení-g-code). Pro čištění řízené slicerem použijte speciální profily uvedené níže.
+
 Profily tiskáren nastavené pro čištění řízené slicerem jsou k dispozici pro - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer) a [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio). Tyto profily se blíží výchozím profilům AD5X s výjimkou:
 - Přidány všechny vlastní gcode Z-Mod, včetně příslušného gcode pro výměnu filamentu pro USE_TRASH_ON_PRINT=2
 - Povoleno „Čištění v čisticí věži“ (pouze OrcaSlicer)
@@ -360,6 +364,24 @@ Při použití OrcaSliceru můžete přepínat mezi těmito dvěma režimy změn
 Při použití Bambu Studio je podporován pouze režim odpadu (poop mode).
 
 **Pokud tisknete z těchto profilů v režimu odpadu řízeném slicerem, nezapomeňte před tiskem jakéhokoli vícebarevného gcodu, který nebyl připraven pomocí těchto profilů, změnit nastavení USE_TRASH_ON_PRINT zpět na 0 nebo 1.**
+
+### Kalibrace objemu proplachu při změně barvy { #ifs_purge_test }
+
+Makro `IFS_PURGE_TEST` pomáhá určit objem proplachu pro jeden přechod mezi barvami. Samo vymění filament a vytvoří řadu bodů se stejným objemem. Spouští se přímo z konzole bez souboru ze sliceru.
+
+Na AD5X vypněte původní obrazovku (`DISPLAY_OFF`). Test spouštějte mimo probíhající i pozastavený tisk. Funguje při všech hodnotách `USE_TRASH_ON_PRINT` (0, 1 nebo 2) a nastavení zachová. Uvolněte podložku, vyhřejte ji na teplotu pro daný materiál, najeďte všemi osami do výchozí polohy a načtěte mapu celé tiskové plochy. Posuny os X a Y musí být nulové.
+
+```gcode
+IFS_PURGE_TEST FROM=1 TO=2 STEP=10 COUNT=12
+```
+
+- `FROM` a `TO` jsou dva různé fyzické sloty IFS. Příklad testuje přechod ze slotu 1 na slot 2.
+- `STEP` je objem filamentu na jeden bod, 1 až 30 mm³. Výchozí hodnota je 10 mm³.
+- `COUNT` je počet bodů, 1 až 12. Výchozí hodnota je 12.
+
+Počítejte body zleva doprava od jedničky. Číslo prvního bodu beze stop původní barvy vynásobte hodnotou `STEP`. Například bod 6 při `STEP=10` odpovídá 60 mm³. Pokud jsou stopy původní barvy stále na všech bodech, zopakujte test s větším `STEP`.
+
+V OrcaSliceru zadejte výsledek do odpovídající buňky matice **Flush Volumes** a model znovu naslicujte. Opačný přechod změřte zvlášť. Matice se použije, když objem proplachu určuje slicer. Při `USE_TRASH_ON_PRINT=1` použije Z-Mod nastavení filamentu ze souboru `filament.json`.
 
 ## **7. Přidat nebo odebrat typy filamentů**
 
@@ -470,6 +492,8 @@ Sloty IFS (AD5X) a tiskové hlavy (Creator 5 Pro) se ve Fluidd a Mainsail zobraz
 - Tisk přes protokol FlashForge (OrcaSlicer, Flash Studio) používá přiřazení ze sliceru a startuje hned, s obvyklou přípravou (KAMP, kontrola MD5).
 - Tisk bez přiřazení (OrcaSlicer přes Moonraker, GuppyScreen, KlipperScreen, makra) zobrazí okno výběru barvy nebo provede automatické přiřazení, podle nastavení, stejně jako bez AFC.
 - Tlačítko nekonečné cívky hlásí, že náhrada se vybírá podle typu a barvy filamentu.
+
+Přiřazení cívek a evidence spotřeby: [Spoolman](/cs/Spoolman/#spoolman-a-afc).
 
 ### Plugin zmod_afclite
 

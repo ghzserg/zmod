@@ -116,9 +116,13 @@
 
 19. [Настройте Orca](/ru/Recommendations/#отправляйте-файлы-на-печать-через-octoklipper)
 
+    Также можно использовать [Z-Mod Printer Agent](OrcaSlicer.md) для отправки на печать и управления принтером из OrcaSlicer.
+
 	[Готовые профили](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
+
+    В OrcaSlicer с плагином [Z-Mod Printer Agent](OrcaSlicer.md) можно выполнить [автоматическую настройку G-code](OrcaSlicer.md#автоматическая-настройка-g-code) вместо ручного редактирования.
     
-    Весь стартовый код нужно заменить на этот:
+    **Универсальный стартовый G-code для всех поддерживаемых принтеров (с родным экраном и без него).** Полностью замените им текущий стартовый G-code:
 
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
@@ -141,6 +145,15 @@
     ```SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}```
 
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
+
+    <a id="orca-file-header-gcode"></a>Для быстрого расчёта области KAMP откройте в OrcaSlicer настройки принтера → **Вставка G-кода** → **G-код заголовка файла**. Замените содержимое поля на эти две строки.
+
+    ```gcode
+    ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Сохраните профиль принтера и заново нарежьте модель. OrcaSlicer подставит координаты границ первого слоя.
 
     Включить исключение объектов:
     

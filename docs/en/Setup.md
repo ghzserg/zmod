@@ -119,6 +119,8 @@
 
 18. [Send Files via "Octo/Klipper" for Printing](/Recommendations/#send-files-via-octoklipper-for-printing)
 
+    You can also use [Z-Mod Printer Agent](OrcaSlicer.md) to send prints and control the printer from OrcaSlicer.
+
     You **need to switch to the Octo/Klipper protocol**:
     
     - **Host Type**: `Octo/Klipper`
@@ -141,7 +143,9 @@
 
 19. [Ready-made profiles](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
 
-    The entire start code should be replaced with this:
+    In OrcaSlicer, [Z-Mod Printer Agent](OrcaSlicer.md) can [configure G-code automatically](OrcaSlicer.md#automatic-g-code-setup) instead of manual editing.
+
+    **Universal start G-code for all supported printers (with or without the native screen).** Replace your entire current start G-code with the following:
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
     {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
@@ -163,6 +167,15 @@
     ```SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}``` 
     
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
+
+    <a id="orca-file-header-gcode"></a>To speed up KAMP, open your OrcaSlicer printer settings and go to **Machine G-code** → **File header G-code**. Replace the contents of the field with these two lines.
+
+    ```gcode
+    ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Save the printer preset and slice the model again. OrcaSlicer will insert the first-layer bounds.
 
 20. [Enable MD5 verification](/Recommendations/#enable-md5-checksum-control)
 

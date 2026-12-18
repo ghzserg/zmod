@@ -35,17 +35,10 @@ Parameters:
 - Any calibration (e.g., `FORCE_KAMP`/`FORCE_LEVELING`) triggers [CLEAR_NOZZLE](/Main/#clear_nozzle).
 - [`ZSSH_RELOAD`](/Zmod/#zssh_reload) is called during `START_PRINT` to restore SSH if needed.
 
-**Example for Orca with native screen:**
-Replace the start G-code with:
-```gcode
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
-M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
-SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
-```
+In OrcaSlicer, [Z-Mod Printer Agent](OrcaSlicer.md) can [configure G-code automatically](OrcaSlicer.md#automatic-g-code-setup). A manual example follows.
 
-**Example for Orca without native screen:**
+**Start G-code for OrcaSlicer (with or without the native screen):**
+Replace the entire current start G-code with:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
@@ -63,6 +56,8 @@ Add to layer change G-code:
 ```gcode
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
+
+To speed up KAMP, [set the file header G-code in OrcaSlicer](/Setup/#orca-file-header-gcode).
 
 [Bed leveling options](/FAQ/#what-options-are-available-for-bed-leveling)
 
@@ -203,7 +198,22 @@ gcode:
 ---
 ### CANCEL
 
-Cancel the current print.
+Cancel the current operation. Enter the command without parameters in the Fluidd or Mainsail console.
+
+- Immediately turns off all heaters without waiting for the current command to finish.
+- Interrupts temperature waits, print preparation and printing (including paused prints).
+- Interrupts bed mesh calibration after the nozzle is safely lifted. An incomplete mesh is not saved.
+
+Ordinary macros, PID calibration and input shaper calibration are not forcibly interrupted. CANCEL is not an emergency stop.
+
+Works on the new Klipper with and without the native screen. The print cancellation buttons in Fluidd, Mainsail and GuppyScreen also use CANCEL.
+
+To switch from stock Klipper:
+
+- AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
+- C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` and reboot the printer.
+
+On stock Klipper, the command displays upgrade instructions.
 
 ---
 ### CLEAR_NOZZLE

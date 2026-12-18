@@ -32,7 +32,7 @@ Das erhalten Sie, wenn Sie Z-Mod installieren:
 * **Z-Mod:** Sie haben die volle Kontrolle auf all Ihren Geräten – **egal ob im Browser, auf dem Computer oder dem Smartphone** – und können auch andere Slicer wie OrcaSlicer nutzen.
 
     - **Fluidd / Mainsail:** Benutzerfreundliche Weboberflächen, mit allen Druckinformationen, Temperaturen, Lüftersteuerung, Achsbewegung und vollem Zugriff auf die Befehlskonsole.
-    - **Dateiversand über "Octo/Klipper":** Integration mit Orca Slicer und anderen Slicern für den direkten G-Code-Versand. Wählen Sie in OrcaSlicer den Printer Agent `Moonraker`.
+    - **Dateiversand über "Octo/Klipper":** Integration mit Orca Slicer und anderen Slicern für den direkten G-Code-Versand. Wählen Sie in OrcaSlicer den Printer Agent `Moonraker`. Alternativ können Sie mit dem [Z-Mod Printer Agent](OrcaSlicer.md) Druckaufträge senden und den Drucker direkt in OrcaSlicer steuern.
     - **Zugriff auf die Weboberfläche des Druckers über das Internet:** Cloud-Dienst [zmod.link](https://zmod.link)
     - **Benachrichtigungen in Telegram und über 100 anderen Diensten:** [Plugin notify](https://github.com/ghzserg/notify/blob/main/Readme.md) oder nur Telegram mit weniger Speicherbedarf: [Plugin Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme.md)
 
@@ -135,8 +135,8 @@ Wird auf einer sauberen Firmware-Version installiert:
 
 - FF5M/FF5MPro **mindestens 2.7.5** (2.7.5, 2.7.6, 2.7.7, 2.7.8, 2.7.9, 3.1.3, 3.1.4, 3.1.5, 3.1.9, **3.2.3**, 3.2.4, 3.2.5, 3.2.6, 3.2.7, 5.0.3, 5.1.7, 5.1.8, 5.1.9, 5.2.0)
 - [AD5X](/de/AD5X/) **nur** (1.0.2, 1.0.7, 1.0.8, 1.0.9, 1.1.1, 1.1.6, **1.1.7**, 1.1.9, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 3.0.3, 3.0.9, 3.1.0, 3.1.5, 3.1.6, 3.1.7, 3.1.8) _beliebige IFS-Version_
-- [Creator 5](/de/C5PRO/) **nur** (1.9.9, 2.0.0, 2.0.1).
-- [Creator 5 Pro](/de/C5PRO/) **nur** (1.9.9, 2.0.0).
+- [Creator 5](/de/C5PRO/) **nur** (1.9.9, 2.0.0, 2.0.1, 2.0.2).
+- [Creator 5 Pro](/de/C5PRO/) **nur** (1.9.9, 2.0.0, 2.0.2).
 
 Native Firmware ist [hier](/de/Native_FW/) verfügbar.
 

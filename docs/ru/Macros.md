@@ -30,6 +30,9 @@
 ### BELTS_SHAPER_CALIBRATION
 [BELTS_SHAPER_CALIBRATION](/ru/Calibrations/#belts_shaper_calibration)
 
+### CALIBRATE_DOCK
+[CALIBRATE_DOCK](C5PRO.md#калибровка-парковки-экструдеров)
+
 ### CALIBRATE_EXTRUDERS
 [CALIBRATE_EXTRUDERS](/ru/C5PRO/)
 
@@ -80,6 +83,9 @@
 
 ### END_PRINT
 [END_PRINT](/ru/Main/#end_print)
+
+### EXPAND_EMMC
+[EXPAND_EMMC](System.md#expand_emmc)
 
 ### FAST_CLOSE_DIALOGS
 [FAST_CLOSE_DIALOGS](/ru/Main/#fast_close_dialogs)

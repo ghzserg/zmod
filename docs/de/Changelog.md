@@ -56,10 +56,100 @@
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8
+	18.12.2026
+
+	#### Highlights
+
+	* **[Spaghetti](Plugin.md#spaghetti) hinzugefügt – lokale Druckfehlererkennung mit automatischer Pause und Standard/Light-Auswahl (mindestens 200 MiB RAM).**
+	* **Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer erstellt: [automatische G-Code-Konfiguration](OrcaSlicer.md#automatische-g-code-konfiguration), [Druckaufträge und Filamentzuordnung](OrcaSlicer.md#drucken), [Druckersteuerung](OrcaSlicer.md#druckersteuerung).**
+	* **[CANCEL](Main.md#cancel) auf dem neuen Klipper hinzugefügt: sofortiges Abschalten der Heizungen, Abbruch von Temperaturwartezeiten, Druckvorbereitung, Druck und Druckbettvermessung. Die Abbruchschaltflächen in Fluidd, Mainsail und GuppyScreen nutzen den neuen Mechanismus.**
+	* **Druckwiederherstellung nach Stromausfall (`ZRESTORE`) einschließlich Werkzeug und Höhe überarbeitet.**
+	* **Schnellere MD5-Prüfung für G-Code und 3MF, bei aktivierter Prüfung auch beim erneuten Druck entpackter 3MF-Aufträge.**
+	* **Schnelles KAMP liest die Grenzen der ersten Schicht aus den 3MF-Metadaten oder aus `ZMOD_BOUNDS` im G-Code-Header, ohne die gesamte Datei zu durchsuchen.**
+	* **C5 / C5 Pro: Experimentelle [eMMC-Erweiterung](System.md#expand_emmc) ab 10 GB (`EXPAND_EMMC`).**
+	* **C5 / C5 Pro: Kalibrierung der Extruder-Parkpositionen hinzugefügt (`CALIBRATE_DOCK`), auch im Tab „Tune“ in GuppyScreen verfügbar.**
+	* **AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).**
 
 	#### Z-Mod
 
+	* Unterstützung für die Original-Firmware 2.0.2 (C5 / C5 Pro).
+	* MIDI-Wiedergabe startet wieder auf Druckern mit einer defekten Bibliotheksverknüpfung.
+	* AD5X / C5 / C5 Pro: Falsche Tonhöhen bei der MIDI-Wiedergabe korrigiert.
+	* Klipper-Startfehler durch einen verbliebenen Konfigurationsverweis nach unterbrochener Plugin-Entfernung behoben.
+	* AD5M / AD5M Pro / AD5X: Während des Drucks in Z-Mod geänderter Z-Offset wird bei [LOAD_ZOFFSET=1](Global.md#load_zoffset), aktiviertem LAN-Modus und einer temporären automatischen Offset-Korrektur von null auf dem nativen Bildschirm gespeichert.
+	* Auswahl des Aufnahmeformats für USB-Kameras mit uStreamer korrigiert.
+	* C5 / C5 Pro: `M141` und `M191` steuern die Bauraumheizung bei deaktiviertem Originalbildschirm. Der Parameter `R` von `M191` legt die Mindesttemperatur der Kammer fest, ab der der Druck fortgesetzt wird.
+	* Prüfung der Druckbettkarte und Verarbeitung der `START_PRINT`-Parameter korrigiert.
+	* Verzögertes Parken und Rückfahrgeschwindigkeit beim Fortsetzen des Drucks korrigiert.
+	* Wiederherstellung der Bewegungslimits und von Pressure Advance korrigiert.
+	* C5 / C5 Pro: Beim Abbruch des Dialogs zur Extruderkalibrierung bleiben die Filamentbewegungssensoren aktiv.
+	* Nach der ersten Vorbereitung laufen längere Schritte des Druckstarts im Hintergrund. Ein ausstehender Start lässt sich abbrechen.
+	* Ein bereits entpackter 3MF-Druckauftrag kann auch bei einer vom lokalen Moonraker abgelehnten Verbindung gestartet werden.
+	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
+	* C5 / C5 Pro: Zusätzliche Palettenfarben sind bei deaktiviertem Originalbildschirm verfügbar und verhindern dessen Start nicht mehr.
+	* C5 / C5 Pro: Beim Fortsetzen nach einer fehlgeschlagenen Werkzeugaufnahme wird das aktive Objekt wiederhergestellt.
 	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
+
+	#### Klipper
+
+	* AD5M / AD5M Pro / AD5X: Fehler in `delayed_gcode`-Vorlagen werden in der Konsole angezeigt.
+	* AD5M / AD5M Pro / AD5X: Bereits aktivierte Endschalter werden bei einem Fehler in der Homing-Vorbereitung freigegeben.
+	* C5 Pro: Lange Intervalle zwischen Schritten und die Verlängerung der Endschalter-Synchronisierung (TRSYNC) korrigiert.
+	* C5 Pro: Weniger doppelte Verarbeitung, wenn mehrere Clients dieselben Klipper-Statusdaten abonnieren.
+	* C5 / C5 Pro: Beim Überspringen eines ausgeschlossenen Objekts werden wiederholte Lüfterbefehle zusammengefasst, um die MCU-Warteschlange zu entlasten.
+
+	#### GuppyScreen
+
+	* Änderungen an der Bildschirm-Abschaltzeit gelten sofort. `None` deaktiviert den Timer.
+	* AD5X / C5 Pro: [Spoolman](Spoolman.md)-Rollen können in Fluidd und GuppyScreen leeren Slots zugeordnet werden, auch per ID.
+	* Größere Schaltflächen und Einträge zur Slotauswahl im Spoolman-Fenster.
+	* Eine negative Restzeit auf dem Druckbildschirm und in der Minianzeige zeigt, um wie viel der Druck die geschätzte Dauer überschreitet.
+	* Bei Druckern mit einer einzelnen Leuchte zeigt das Symbol auf dem Startbildschirm ihren Zustand an und kann sie mit einem Tippen bei gespeicherter Helligkeit ein- oder ausschalten.
+	* Die Karte zum Ausschließen von Objekten lässt sich durch Tippen auf den Vorschaurahmen auch ohne Vorschaubild öffnen.
+
+	#### Moonraker
+
+	* Fehler beim Abonnieren von Klipper-Statusdaten während des Klipper-Starts behoben.
+	* Verschwinden von Vorschaubildern beim Aktualisieren der Metadaten für erneut gestartete 3MF-Drucke behoben.
+	* AD5M / AD5M Pro: Moonraker ruft die Metadaten der aktuellen G-Code-Datei auch bei deaktivierter Dateiüberwachung während des Drucks oder einer Pause ab.
+
+	#### Orca FF
+
+	* AD5X / C5 / C5 Pro: OrcaSlicer erhält für die automatische Filamentzuordnung die exakten Spulenfarben aus Spoolman/AFC.
+
+	#### Fluidd
+
+	* Das AFC-Panel zeigt die Farben mehrfarbiger Filamente aus Spoolman an.
+	* Wiederherstellung der Oberfläche nach einem Klipper-Neustart korrigiert ([#2081](https://github.com/fluidd-core/fluidd/pull/2081)).
+	* Die CPU-Auslastung wird anhand des tatsächlichen Abstands zwischen den Klipper-Messwerten berechnet.
+	* Wiederherstellung von Komponenten bei deaktivierten Updates korrigiert ([#2089](https://github.com/fluidd-core/fluidd/pull/2089)).
+	* Abbruch der AFC-Spulenauswahl korrigiert ([#2090](https://github.com/fluidd-core/fluidd/pull/2090)).
+
+	#### Mainsail
+
+	* Die automatische AFC-Zuordnung vor dem Druck berücksichtigt Material, Filamentrest und Farbähnlichkeit für die gesamte Zuordnung.
+	* Das AFC-Panel zeigt die Farben mehrfarbiger Filamente auf den Rollen.
+
+	#### OrcaSlicer
+
+	* Die Warnung „Plugin Not Identified“ beim Speichern eines Projekts mit Z-Mod Printer Agent in OrcaSlicer 2.6 wurde behoben.
+	* `Configure Z-Mod G-code` richtet den G-Code im Druckerprofil ein und aktiviert nach Bestätigung das Senden von 3MF-Dateien.
+	* Beim Senden von G-Code oder 3MF ergänzt Z-Mod Printer Agent fehlende Farbdaten und MD5-Prüfsummen.
+	* Z-Mod Printer Agent berücksichtigt die Einstellung zum Senden von 3MF-Dateien im Druckerprofil.
+	* Druckstart und Steuerbefehle blockieren die OrcaSlicer-Oberfläche beim Warten auf den Drucker nicht mehr.
+	* AD5X / C5 / C5 Pro: Material und Farbe physischer Slots lassen sich in OrcaSlicer ändern, wenn keine Spoolman-Rolle zugeordnet ist.
+
+	* In der offiziellen OrcaSlicer-Version 2.6.0: vollständige Grenzen der ersten Schicht einschließlich Stützen, Skirt, Brim und Reinigungsturm in 3MF-Metadaten für KAMP und Düsenreinigung ohne Plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+	* Grenzen der ersten Schicht für gruppierte Objekte korrigiert ([#17885](https://github.com/OrcaSlicer/OrcaSlicer/pull/17885)).
+	* Upload-Verzeichnisse in Agenten-Dialogen unterstützt ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
+	* Dialog zur Filamentzuordnung für Agenten mit einem logischen Extruder korrigiert ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
+	* Der integrierte Moonraker-Agent startet Drucke über `/printer/print/start`, einschließlich der 3MF-Vorbereitung auf dem Drucker ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
+	* Aktuelle Bauraumtemperatur bei C5 / C5 Pro und Ausblenden der externen Spule bei C5 / C5 Pro und AD5X mit IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
+	* Materialauswahl für Spulen von Drittanbieter-Agenten korrigiert, auch bei 0,25-mm-Düsen ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
+
+	#### Dokumentation
+
+	* Codeblöcke haben jetzt eine Schaltfläche zum Kopieren.
 
 ??? note "Version 1.7.7"
 	### Version 1.7.7

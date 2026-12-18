@@ -33,15 +33,10 @@ Ersetzt den standardmäßigen Start-G-Code.
 
     *[`ZSSH_RELOAD`](/de/Zmod/#zssh_reload) wird während `START_PRINT` aufgerufen, um SSH bei Bedarf wiederherzustellen.*
 
-**Beispiel für Orca mit nativem Bildschirm.** Löschen Sie den Startcode und fügen Sie Folgendes ein:
-```
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
-M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
-SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
-```
-**Beispiel für Orca im Modus ohne nativen Bildschirm:**
+In OrcaSlicer kann der [Z-Mod Printer Agent](OrcaSlicer.md) den [G-Code automatisch konfigurieren](OrcaSlicer.md#automatische-g-code-konfiguration). Es folgt ein Beispiel für die manuelle Einrichtung.
+
+**Start-G-Code für OrcaSlicer (mit und ohne nativen Bildschirm):**
+Ersetzen Sie den gesamten bisherigen Start-G-Code durch folgenden Code:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
@@ -59,6 +54,8 @@ SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
+
+Für eine schnellere KAMP-Berechnung [richten Sie den Datei Header G-Code in OrcaSlicer ein](/de/Setup/#orca-file-header-gcode).
 
 [Optionen der Bettnivellierung](/de/FAQ/#welche-optionen-stehen-für-die-bettnivellierung-zur-verfügung)
 
@@ -224,7 +221,22 @@ gcode:
 
 ### CANCEL
 
-Druck abbrechen
+Den aktuellen Vorgang abbrechen. Den Befehl ohne Parameter in der Konsole von Fluidd oder Mainsail eingeben.
+
+- Schaltet alle Heizungen sofort aus, ohne auf das Ende des aktuellen Befehls zu warten.
+- Unterbricht das Warten auf Temperaturen, die Druckvorbereitung und den Druck (auch bei pausiertem Druck).
+- Bricht die Druckbettvermessung nach dem sicheren Anheben der Düse ab. Ein unvollständiges Mesh wird nicht gespeichert.
+
+Normale Makros, PID-Kalibrierung und Input-Shaper-Kalibrierung werden nicht zwangsweise unterbrochen. CANCEL ist kein Not-Aus.
+
+Funktioniert auf dem neuen Klipper mit und ohne nativen Bildschirm. Die Schaltflächen zum Druckabbruch in Fluidd, Mainsail und GuppyScreen verwenden ebenfalls CANCEL.
+
+Zum Wechsel vom serienmäßigen Klipper:
+
+- AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
+- C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` und Drucker neu starten.
+
+Auf dem serienmäßigen Klipper zeigt der Befehl Hinweise zum Wechsel an.
 
 ---
 

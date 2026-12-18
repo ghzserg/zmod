@@ -29,15 +29,9 @@
 
 *Во время запуска START_PRINT вызывается [ZSSH_RELOAD](/ru/Zmod/#zssh_reload), который восстанавливает SSH-подключение, если это требуется*
 
-Пример для Orca с родным экраном. Удаляете стартовый код и ставите то, что ниже
-```
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
-M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
-SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
-```
-Пример для Orca в режиме без родного экрана
+В OrcaSlicer можно использовать [Z-Mod Printer Agent](OrcaSlicer.md) для [автоматической настройки G-code](OrcaSlicer.md#автоматическая-настройка-g-code). Ниже приведён пример ручной настройки.
+
+**Стартовый G-code для OrcaSlicer (с родным экраном и без него):** Полностью замените текущий стартовый G-code следующим:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
@@ -55,6 +49,8 @@ SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
+
+Для быстрого расчёта области KAMP [настройте G-код заголовка файла в OrcaSlicer](/ru/Setup/#orca-file-header-gcode).
 
 [Какие есть варианты снятия карты стола?](/ru/FAQ/#какие-есть-варианты-снятия-карты-стола)
 
@@ -199,7 +195,22 @@ gcode:
 
 ### CANCEL
 
-Отменить печать
+Отменить текущую операцию. Команда без параметров, вводится в консоли Fluidd или Mainsail.
+
+- Немедленно отключает все нагреватели, не дожидаясь завершения текущей команды.
+- Прерывает ожидание температуры, подготовку печати и печать (в том числе на паузе).
+- Прерывает построение карты стола после безопасного подъёма сопла. Незавершённая карта не сохраняется.
+
+Обычные макросы, PID-калибровка и калибровка шейперов не прерываются принудительно. CANCEL не является аварийной остановкой.
+
+Работает на новом Klipper с родным экраном и без него. Кнопки отмены печати во Fluidd, Mainsail и GuppyScreen также используют CANCEL.
+
+Для перехода со штатного Klipper:
+
+- AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
+- C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` и перезагрузка принтера.
+
+На штатном Klipper команда выводит подсказку по переходу.
 
 ---
 

@@ -121,6 +121,8 @@ Zde jsou možnosti přidání:
 
 ### Odeslání souborů k tisku prostřednictvím „Octo/Klipper“
 
+K odesílání tisku a ovládání tiskárny přímo z OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
+
 Nativní protokol FF občas přenáší poškozené soubory a nevytváří náhledy ani metadata pro Telegram bota.
 
 **V Orca:**

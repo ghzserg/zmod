@@ -122,6 +122,8 @@ This window opens **by itself** when you start printing.
 
 Alternative: with the [ORCA_FF](/Global/#orca_ff) parameter, spools for colors are chosen right in OrcaSlicer or Flash Studio when sending a print.
 
+For spool selection in original OrcaSlicer, you can also use [Z-Mod Printer Agent](OrcaSlicer.md).
+
 <img width="845" height="1046" alt="image" src="../../images/541ca73c-2492-4f72-839e-30af8e2ffeb8.png" />
 
 **How to understand what is written here:**
@@ -352,6 +354,8 @@ Printer profiles set up for slicer-controlled purge are available for
 - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
 - [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
+For standard printing, use [automatic G-code setup in Z-Mod Printer Agent](OrcaSlicer.md#automatic-g-code-setup). For slicer-controlled purging, use the special profiles above.
+
 These profiles are close to the stock AD5X profiles except for:
   
 - All Z-Mod custom gcode added, including appropriate filament change gcode for ```USE_TRASH_ON_PRINT=2```
@@ -367,6 +371,24 @@ When using OrcaSlicer, you can switch between the two modes by altering the "Pur
 When using Bambu Studio, only poop mode is supported.
 
 **If you do a print from these profiles in Slicer-Controlled Poop Mode, make sure to change your USE_TRASH_ON_PRINT setting back to 0 or 1 before printing any multicolor gcode that was not sliced with these profiles.**
+
+### Calibrate purge volume for a color change { #ifs_purge_test }
+
+The `IFS_PURGE_TEST` macro helps you find the purge volume for one color transition. It changes the filament and extrudes a row of dots with equal volumes. Run it from the console without a sliced file.
+
+On the AD5X, disable the stock screen (`DISPLAY_OFF`). Run the test while no print is running or paused. It works with any `USE_TRASH_ON_PRINT` setting (0, 1, or 2) and preserves that setting. Clear the bed, heat it to the temperature for the material, home all axes, and load a mesh covering the entire print area. X and Y offsets must be zero.
+
+```gcode
+IFS_PURGE_TEST FROM=1 TO=2 STEP=10 COUNT=12
+```
+
+- `FROM` and `TO` are two different physical IFS slots. This example tests the change from slot 1 to slot 2.
+- `STEP` is the volume per dot, from 1 to 30 mm³. The default is 10 mm³.
+- `COUNT` is the number of dots, from 1 to 12. The default is 12.
+
+Count the dots from left to right, starting at 1. Multiply the number of the first dot with no trace of the old color by `STEP`. For example, dot 6 at `STEP=10` gives 60 mm³. If all dots still show the old color, repeat the test with a larger `STEP`.
+
+In OrcaSlicer, enter the result in the cell for that transition in the **Flush Volumes** matrix and slice the model again. Measure the reverse transition separately. The matrix applies when the slicer sets the purge volume. With `USE_TRASH_ON_PRINT=1`, Z-Mod uses the filament settings in `filament.json`.
 
 ## **7. Add or remove filament types**
 
@@ -478,6 +500,8 @@ The IFS slots (AD5X) and toolheads (Creator 5 Pro) are shown in Fluidd and Mains
 - Printing via the FlashForge protocol (OrcaSlicer, Flash Studio) uses the mapping from the slicer and starts right away, with the usual preparation (KAMP, MD5 check).
 - Printing without a mapping (OrcaSlicer via Moonraker, GuppyScreen, KlipperScreen, macros) shows the color selection window or runs automatic matching, depending on the settings, just as without AFC.
 - The infinite spool button reports that the replacement is picked by filament type and color.
+
+Spool assignments and filament usage tracking: [Spoolman](/Spoolman/#spoolman-and-afc).
 
 ### zmod_afclite plugin
 

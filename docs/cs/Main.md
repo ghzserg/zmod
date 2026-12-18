@@ -35,17 +35,10 @@ Parametry:
 - Jakákoli kalibrace (např. `FORCE_KAMP`/`FORCE_LEVELING`) spustí [CLEAR_NOZZLE](/cs/Main/#clear_nozzle).
 - [`ZSSH_RELOAD`](/cs/Zmod/#zssh_reload) se volá během `START_PRINT` pro obnovení SSH, pokud je potřeba.
 
-**Příklad pro Orca Slicer s nativní obrazovkou:**
-Nahraďte spouštěcí G-code tímto:
-```gcode
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-{single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
-M190 S[bed_temperature_initial_layer_single]
-M104 S[nozzle_temperature_initial_layer] T{single_extruder_multi_material ? 0 : initial_extruder}
-SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
-```
+V OrcaSliceru lze použít [Z-Mod Printer Agent](OrcaSlicer.md) pro [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code). Níže je příklad ručního nastavení.
 
-**Příklad pro Orca Slicer bez nativní obrazovky:**
+**Startovací G-code pro OrcaSlicer (s nativní obrazovkou i bez ní):**
+Nahraďte celý stávající startovací G-code tímto:
 ```gcode
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
@@ -63,6 +56,8 @@ Přidejte do G-code pro změnu vrstvy:
 ```gcode
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
+
+Pro rychlejší výpočet oblasti KAMP [nastavte G-code hlavičky souboru v OrcaSliceru](/cs/Setup/#orca-file-header-gcode).
 
 [Možnosti vyrovnání podložky](/cs/FAQ/#jaké-jsou-možnosti-pro-vyrovnávání-podložky)
 
@@ -203,7 +198,22 @@ gcode:
 ---
 ### CANCEL
 
-Zruší aktuální tisk.
+Zruší aktuální operaci. Příkaz bez parametrů zadejte do konzole Fluidd nebo Mainsail.
+
+- Okamžitě vypne všechny ohřevy, aniž by čekal na dokončení aktuálního příkazu.
+- Přeruší čekání na teplotu, přípravu tisku a tisk (včetně pozastaveného tisku).
+- Přeruší měření mapy podložky po bezpečném zvednutí trysky. Nedokončená mapa se neuloží.
+
+Běžná makra, kalibrace PID a kalibrace input shaperu se násilně nepřerušují. CANCEL není nouzové zastavení.
+
+Funguje na novém Klipperu s nativní obrazovkou i bez ní. Tlačítka pro zrušení tisku ve Fluidd, Mainsail a GuppyScreen také používají CANCEL.
+
+Pro přechod z původního Klipperu:
+
+- AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
+- C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` a restart tiskárny.
+
+Na původním Klipperu příkaz zobrazí pokyny k přechodu.
 
 ---
 ### CLEAR_NOZZLE

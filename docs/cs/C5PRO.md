@@ -1,5 +1,6 @@
-# Creator5
-# Creator5 Pro
+# Creator 5 / Creator 5 Pro { #creator5 }
+
+<a id="creator5-pro"></a>
 
 !!! note
     Tento dokument je relevantní pro Creator 5 a Creator 5 Pro
@@ -13,6 +14,7 @@
 - Makro `NEW_SAVE_CONFIG` nefunguje.
 - Klipper 14 není podporován; pomoc s vývojem je vítána.
 - U Creator 5 / Creator 5 Pro je Z-offset s nativní obrazovkou i v režimu bez nativní obrazovky stejný – oba jsou plně synchronizované. Pokud je nativní obrazovka vypnutá, můžete Z-offset měnit během tisku přes GuppyScreen, HelixScreen, Fluidd nebo Mainsail – uloží se.
+- Při kapacitě eMMC nejméně 10 GB lze [rozšířit oddíl userdata](System.md#expand_emmc) pomocí `EXPAND_EMMC`.
 
 ---
 
@@ -20,7 +22,20 @@
 
 - [Odesílejte soubory k tisku přes Octo/Klipper.](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper)
 - [Profily pro Orca Slicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
+- [Z-Mod Printer Agent — automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code)
 - [Důrazně doporučujeme zapnout preprocesor](/cs/Global/#force_md5)
+
+### Předehřev komory (M191) { #chamber_preheat }
+
+Při vypnuté nativní obrazovce příkaz `M191 S60 R40` ohřívá komoru na 60 °C, ale pokračuje ve vykonávání G-code již při 40 °C.
+
+`S` je cílová teplota, `R` minimální teplota pro čekání (0 až S). Bez `R` se čeká do S−3 °C (nejméně 0). `R0` vypne čekání.
+
+V OrcaSliceru vložte před `START_PRINT`:
+
+```gcode
+M191 S{chamber_temperature[initial_extruder]} R{chamber_minimal_temperature[initial_extruder]}
+```
 
 ---
 ## COLOR
@@ -69,6 +84,8 @@ Pokud se typ nezměnil: zavřete okno křížkem a spusťte makro `COLOR` znovu.
 Toto okno se otevře samo, když začnete tisknout, pokud je nastaven parametr `SAVE_ZMOD_DATA SILENT=0` (výchozí).
 
 Alternativa: s parametrem [ORCA_FF](/cs/Global/#orca_ff) se cívky pro barvy vybírají přímo v OrcaSliceru nebo Flash Studiu při odeslání k tisku.
+
+Pro výběr cívek v původním OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
 
 <img width="851" height="582" alt="{8C3C174F-A553-405C-8228-7BC8EB293094}" src="../../images/d8089f7d-fcf5-4a47-b664-a27db8b7e9d8.png" />
 
@@ -223,7 +240,7 @@ Například použití hodnoty `30` povede ke zrušení tisku v tichém režimu, 
 
 ---
 
-Chcete-li automaticky vypnout ohřev nepoužívaných extruderů při vícebarevném tisku, použijte parametr **unused_extruders_off_time**. Nastavuje dobu čekání (v minutách), po které bude nečinný nástroj vypnut, aby se zabránilo degradaci filamentu a zbytečnému ohřevu.
+Chcete-li automaticky vypnout ohřev nepoužívaných hotendů při vícebarevném tisku, použijte parametr **unused_extruders_off_time**. Nastavuje dobu čekání (v minutách), po které bude ohřev nečinného hotendu vypnut, aby se zabránilo degradaci filamentu a zbytečné spotřebě energie.
 
 ```
 SAVE_ZMOD_DATA unused_extruders_off_time=5
@@ -232,8 +249,8 @@ SAVE_ZMOD_DATA unused_extruders_off_time=5
 Podrobnosti: [UNUSED_EXTRUDERS_OFF_TIME](/cs/Global/#unused_extruders_off_time).
 
 Můžete nastavit následující hodnoty (v minutách):
-* `0` — funkce vypnuta (extrudery se během nečinnosti nevypínají)
-* `5`, `10`, `20`, `40`, `60` — doba, po které bude nepoužívaný extruder vypnut
+* `0` — funkce vypnuta (ohřev hotendů se během nečinnosti nevypíná)
+* `5`, `10`, `20`, `40`, `60` — doba, po které bude vypnut ohřev nepoužívaného hotendu
 
 **Důležité:** Pro správnou funkci této volby musí být ve sliceru zapnuta funkce **Ooze prevention** (Prevence vytékání plastu) (`Nastavení tisku` > `Multimateriál` > `Ooze prevention`). Bez ní tiskárna nedokáže správně zpracovat teplotní režimy nečinných hotendů během výměny filamentu.
 
@@ -243,22 +260,21 @@ Při vypnuté originální obrazovce určuje [`RESTORE_T_ACCEL`](Global.md#resto
 
 ---
 
-Shapery z Klipperu 13 zapíná parametr:
+### Z-Mod Klipper C5
 
-**KLIPPER_C5**:
+Verzi Klipperu na hostiteli přepnete pomocí [KLIPPER_C5](Global.md#klipper_c5). Hodnota `1` vybere Z-Mod Klipper C5 (výchozí), hodnota `0` původní Klipper. Firmware MCU není nutné měnit.
 
-- `0` — nepoužívat (výchozí).
-- `1` — používat shapery z Klipperu 13.
-
-```
+```gcode
 SAVE_ZMOD_DATA KLIPPER_C5=1
 ```
 
+Restartujte tiskárnu.
+
 ---
 
-## Nastavení `zmod_color` { #zmod_color }
+## Nastavení `zmod_color`: výměna extruderů, Auto PA a typy filamentu { #zmod_color }
 
-Tato nastavení platí pouze při vypnuté originální obrazovce (`DISPLAY_OFF`).
+Tato nastavení platí pouze při **vypnuté originální obrazovce** (`DISPLAY_OFF`).
 
 Ve Fluidd otevřete `mod_data/user.cfg` a přidejte požadované volby do jedné sekce `[zmod_color]`. Restartujte Klipper. Soubor se při aktualizaci Z-Mod zachová.
 
@@ -270,12 +286,12 @@ Ve Fluidd otevřete `mod_data/user.cfg` a přidejte požadované volby do jedné
 | `orca_lanes` | `True` | Zveřejnit barvu a typ filamentu v Moonrakeru pro OrcaSlicer. Vyžaduje vypnutou originální obrazovku. Pokud barvy spravuje HelixScreen, zveřejnění se přeskočí. Synchronizace vyžaduje agenta `Moonraker`. |
 | `filament_TYPE` | podle typu | Teplota proplachu pro typ `TYPE` ve °C. Při zavádění je o 30 °C vyšší, v pohotovostním režimu o 100 °C nižší. |
 | `hide_filament_types` | prázdné | Čárkami oddělené typy filamentu skryté v nabídce výběru. |
-| `retry` | `5` | Počet pokusů o uchopení nebo zaparkování. |
-| `t_accel` | `8000` | Zrychlení při uchopení a parkování, mm/s². |
-| `t_end_accel` | `20000` | Zrychlení po uchopení nebo zaparkování, mm/s². |
-| `t_travel_speed` | `500` | Rychlý příjezd k parkovací pozici, mm/s. |
-| `t_dock_speed` | `90` | Zasunutí do parkovací pozice, mm/s. |
-| `t_undock_speed` | `80` | Výjezd z parkovací pozice, mm/s. |
+| `retry` | `5` | Počet pokusů o uchopení extruderu nebo jeho zaparkování do doku (parkovací pozice). |
+| `t_accel` | `8000` | Zrychlení vozíku při uchopení a parkování extruderu, mm/s². |
+| `t_end_accel` | `20000` | Zrychlení vozíku po uchopení nebo zaparkování extruderu, mm/s². |
+| `t_travel_speed` | `500` | Rychlost rychlého příjezdu vozíku k doku, mm/s. |
+| `t_dock_speed` | `90` | Rychlost zasunutí vozíku do doku, mm/s. |
+| `t_undock_speed` | `80` | Rychlost výjezdu vozíku z doku, mm/s. |
 | `t_grab_exit_speed` | `25` | Pomalý výjezd po `MOTOR_GRAB2`, mm/s. |
 | `t_return_speed` | `500` | Návrat po XY po výměně nástroje s vypnutou originální obrazovkou, mm/s. |
 | `plate_z` | `0.061` | Korekce Z pro tloušťku desky, mm. |
@@ -313,6 +329,8 @@ Sloty IFS (AD5X) a tiskové hlavy (Creator 5 Pro) se ve Fluidd a Mainsail zobraz
 - Tisk bez přiřazení (OrcaSlicer přes Moonraker, GuppyScreen, KlipperScreen, makra) zobrazí okno výběru barvy nebo provede automatické přiřazení, podle nastavení, stejně jako bez AFC.
 - Tlačítko nekonečné cívky hlásí, že náhrada se vybírá podle typu a barvy filamentu.
 
+Přiřazení cívek a evidence spotřeby: [Spoolman](/cs/Spoolman/#spoolman-a-afc).
+
 ### Plugin zmod_afclite
 
 Plugin zmod_afclite byl odstraněn a nahrazen vestavěnou podporou AFC. Při aktualizaci:
@@ -334,11 +352,14 @@ Pro přidání nebo přejmenování barvy otevřete `mod_data/color/cs.json` (m�
 
 Aby se název barvy zobrazoval na tlačítkách, musí začínat podtržítkem `_`.
 
+**Důležité:** Prvních 24 barev (indexy 0–23) musí zachovat původní HEX kódy a pořadí podle příkladu níže. Jejich názvy můžete měnit, nové barvy však přidávejte pouze na konec seznamu. U C5/C5 Pro se barva filamentu ukládá podle indexu v paletě. Pokud jste již pořadí barev změnili, obnovte je a znovu vyberte barvy filamentu pro všechny extrudery.
+
+Původní firmware podporuje pouze prvních 24 barev. Při spuštění se zapnutou nativní obrazovkou budou přiřazené dodatečné barvy nahrazeny výchozí černou (`161616`, index 23).
+
 **Příklad:**
 ```json
 {
    "ffffff": "bílá",
-   "fffff1": "_průhledná",
    "fef043": "jasně žlutá",
    "dcf478": "světle zelená",
    "0acc38": "zelená",
@@ -361,11 +382,39 @@ Aby se název barvy zobrazoval na tlačítkách, musí začínat podtržítkem `
    "af7836": "terakotová",
    "898989": "šedá",
    "bcbcbc": "světle šedá",
-   "161616": "černá"
+   "161616": "černá",
+   "fffff1": "_průhledná"
 }
 ```
 
 Nápis `_průhledná` se zobrazí na tlačítkách.
+
+---
+
+## Kalibrace parkovacích poloh extruderů
+
+> Funguje pouze **bez nativní obrazovky** (režim `display_off`), v klidovém stavu.
+
+`CALIBRATE_DOCK` určuje souřadnice X a Y držáku vybraného extruderu. Makro použijte, pokud má tiskárna potíže s nasazením nebo zaparkováním extruderu, například po opravě mechanismu výměny nástrojů. Nejde o kalibraci posunů trysek (`CALIBRATE_EXTRUDERS`).
+
+**Jak spustit:**
+
+1. Spusťte podložku dolů, uvolněte prostor pro pohyb vozíku, vypněte ohřev všech trysek a nechte je vychladnout pod 50 °C. Vozík musí být prázdný a všechny čtyři extrudery zaparkované.
+2. Spusťte `CALIBRATE_DOCK` z nabídky kalibrací nebo konzole Fluidd/Mainsail. Vyberte T0, T1, T2 nebo T3.
+3. Po vypnutí motorů ručně přisuňte vozík až na doraz k vybranému extruderu, bez použití nadměrné síly.
+4. Dejte ruce pryč z tiskárny a stiskněte Start. Během automatického měření se vozíku nedotýkejte.
+5. Tiskárna nasadí extruder, změří jeho polohu v osách X a Y, vrátí jej do držáku a automaticky uloží souřadnice. V dialogu s výsledkem se zobrazí původní a nové hodnoty a jejich rozdíl v milimetrech.
+6. Stiskněte Close (Zavřít) nebo Next (Další) a vyberte jiný extruder.
+
+Před zahájením automatického měření lze postup zrušit tlačítkem Cancel (Zrušit). Pokud vozík zůstane u držáku, nespouštějte tisk, dokud se neujistíte, že jsou všechny nástroje zaparkované a vozík je prázdný.
+
+Parametrem `T` (0–3) lze vybrat extruder přímo; ruční nastavení polohy a potvrzení jsou stále nutné:
+
+```
+CALIBRATE_DOCK T=0
+```
+
+Automatická část trvá přibližně 30 sekund na extruder. Není nutné kalibrovat všechny čtyři postupně.
 
 ---
 
@@ -520,7 +569,7 @@ T_INFO
 
 **Jak to číst:**
 
-- `home` — extruder je na svém místě (v parkovací kapse).
+- `home` — extruder je na svém místě (v doku neboli parkovací kapse).
 - `HEAD` — extruder je nasazen na tiskové hlavě.
 - `?` — neurčitý stav (senzory nezareagovaly).
 - `ERROR (both)` — chyba: extruder je současně hlášen jako zaparkovaný i na hlavě (senzory nejsou synchronní).
@@ -609,22 +658,28 @@ Počínaje továrním firmwarem 1.9.9 toto nastavení výrazně zrychluje tisk, 
 
 ---
 
-## Vypnutí rychlého návratu hlavy a předehřevu
+## Nastavení virtual_sdcard
 
-Přidejte do `mod_data/user.cfg`:
+Parametry pro C5/C5 Pro s nativní obrazovkou i bez ní.
+
+| Parametr | Výchozí hodnota v Z-Mod | `False` | `True` |
+| --- | --- | --- | --- |
+| `enable_speed_return` | `False` | Hlava se po uchopení hotendu vrací k modelu rychlostí a po trajektorii nastavené ve sliceru. | Návrat rychlostí 600 mm/s po trajektorii zvolené firmwarem. Může dojít k nárazu do okrajů čisticí věže (prime tower). |
+| `enable_preheat` | `False` | Vypíná prediktivní skenování G-code a snižuje zatížení procesoru i disku. Předehřev přesněji vypočítá OrcaSlicer. | Zapíná vestavěný prediktivní předehřev trysek při použití více než dvou trysek v krátkém intervalu. Tiskárna nedokáže ohřívat více než dvě trysky současně. |
+| `ignore_fan_when_chamberHeat` | `True` | Příkazy pro řízení odtahového ventilátoru z tiskového souboru se provádějí jako obvykle. | Při příkazu `M141` nebo `M191` s teplotou vyšší než nula z tiskového souboru se odtahový ventilátor vypne a následující příkazy `M106 P3` ze souboru se ignorují až do `M141 S0` nebo `M191 S0`. |
+
+Stav blokování odtahového ventilátoru zůstává zachován při pozastavení tisku a obnoví se na výchozí stav při načtení nového souboru. Ruční ovládání odtahového ventilátoru ani ovládání ostatních ventilátorů není blokováno.
+
+Chcete-li změnit nastavení, přidejte potřebné řádky do `mod_data/user.cfg`. Například pro vypnutí všech tří funkcí:
 
 ```
 [virtual_sdcard]
 enable_speed_return: False
 enable_preheat: False
+ignore_fan_when_chamberHeat: False
 ```
 
-- **enable_speed_return**:
-    - `enable_speed_return: False` — hlava se z oblasti uchopení hotendu vrací k modelu rychlostí a po trajektorii nastavené ve sliceru.
-    - `enable_speed_return: True` — hlava se z oblasti uchopení hotendu vrací k modelu rychlostí 600 mm/s po trajektorii zvolené firmwarem tiskárny (možné jsou nárazy do okrajů prime tower).
-- **enable_preheat**:
-    - `enable_preheat: False` — vypne prediktivní skenování G-code souboru na pozadí během tisku a odlehčí procesoru i disku. Prediktivní ohřev přesněji spočítá OrcaSlicer.
-    - `enable_preheat: True` — používá prediktivní skenování G-code souboru na pozadí k předehřevu další trysky. Zrychluje ohřev při použití více než dvou trysek v krátkém intervalu, protože tiskárna nedokáže ohřívat více než dvě trysky současně.
+Pokud již v tomto souboru existuje sekce `[virtual_sdcard]`, přidejte parametry do stávající sekce. Uložte soubor a po dokončení tisku restartujte Klipper.
 
 ---
 

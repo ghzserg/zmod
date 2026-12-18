@@ -9,6 +9,7 @@ Plugins included with Z-Mod:
 3. [Nopoop](https://github.com/ghzserg/nopoop) - Maximum waste reduction by ninjamida
 4. [TimeLapse](https://github.com/ghzserg/timelapse) - Moonraker Timelapse
 5. [Notify](https://github.com/ghzserg/notify) - Receive notifications in Telegram and more than 100 other services
+6. [Spaghetti](#spaghetti) - Local camera-based print failure (spaghetti) detection
 
 External plugins not developed by the Z-Mod author.
 
@@ -63,6 +64,45 @@ In this menu you can enable, disable and completely remove additional plugins.
 If you no longer need a plugin, make both of its buttons gray (disable the plugin itself and its updates), press SAVE (MOONRAKER RESTART), and then reboot the printer. The system will automatically delete its folder from `mod_data/plugins/`.
 
 ---
+## Spaghetti
+
+[Spaghetti](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md) is an experimental print failure detector based on PrintGuard Standard and Light models. The neural network runs on the printer itself, without cloud processing or an external computer.
+
+Supported printers: AD5X, Creator 5 / Creator 5 Pro, and AD5M / AD5M Pro with upgraded RAM. At least **200 MiB of physical RAM** (excluding swap), an enabled camera and plugin version v0.1.14 or later are required. Standard AD5M / AD5M Pro with 128 MiB cannot run the detector. Both models have been tested on an AD5M with RAM upgraded to 256 MB.
+
+**Installation:**
+
+1. In Fluidd, run `PLUGINS`, enable updates for spaghetti and save the settings (SAVE).
+2. Install spaghetti using Fluidd's update manager.
+3. Reboot the printer from Fluidd's power menu. The detector starts automatically and creates its configuration file on first launch.
+
+**Configuration:** open `mod_data/spaghetti/spaghetti.conf` in Fluidd's Configuration section.
+
+```ini
+enable = 1
+light = 0
+interval = 3
+threshold = 0.75
+consecutive = 3
+gcode = _SPAGHETTI_DETECTED
+```
+
+`light = 0` selects Standard (default, including when omitted); `light = 1` selects Light (since [v0.1.21](https://github.com/ghzserg/zmod_spaghetti/releases/tag/v0.1.21)). Only the selected model is loaded into memory, and it is unloaded when not printing. Both models use the same configured threshold, consecutive frame count and interval.
+
+Images are analyzed only while printing, by default every 3 seconds on AD5X and Creator 5 / Pro and every 10 seconds on AD5M / Pro. On AD5M / Pro, an `interval` below 5 is adjusted to 10. If analysis takes longer than the interval, the next image is captured immediately after completion. A snapshot is saved whenever the risk reaches 0.75; three consecutive frames at or above this threshold trigger a print pause and notifications (if notification plugins are configured). For notifications without pausing, set `gcode = _SPAGHETTI_DETECTED PAUSE=0`; for logging and snapshots only, set `gcode =`. To disable the detector, set `enable = 0`.
+
+After changing settings, save the file and reboot the printer. Logs (five files, rotated at 1 MiB) and alarm snapshots (`alerts/`) are stored in `mod_data/log/spaghetti/`. Snapshots are not deleted automatically. Update the plugin only when not printing, and reboot after updating.
+
+**Choosing a model.** Preliminary measurements during printing on an AD5M with 256 MB RAM showed about 4.4 s per frame and 33.7 MiB PSS for Standard, and about 2.0 s and 25.3 MiB PSS for Light after the first frame. Light is approximately 2.2 times as fast and uses 25% less memory (PSS). Measurement conditions were not strictly identical; the 200 MiB RAM minimum remains unchanged for both models.
+
+In a test of 39 timelapses (17,654 frames) with the default ROIs, a threshold of 0.75 and three consecutive frames, both models raised an alarm on 5 of 6 failed prints. Standard raised no false alarms on 33 successful prints; Light raised alarms on 4 of 33. In the Creator 5 group, Light detected both failures and Standard detected one; neither raised false alarms on 9 successful prints. Standard is recommended by default. Initially test Light without automatic pausing; the sample is small and does not guarantee performance on other prints.
+
+The detector can miss failures and trigger false alarms; it does not replace print supervision.
+
+[Detailed description and options](https://github.com/ghzserg/zmod_spaghetti/blob/main/README.md).
+
+---
+
 ## Installing Classic Klipper Plugins with Python Modules
 
 For classic Klipper plugins that work with Python modules (e.g., [klipper-led_effect](https://github.com/julianschill/klipper-led_effect)), a special installation process is required that involves creating a symbolic link to the Klipper module.

@@ -30,6 +30,9 @@ It can be called from:
 ### BELTS_SHAPER_CALIBRATION
 [BELTS_SHAPER_CALIBRATION](/Calibrations/#belts_shaper_calibration)
 
+### CALIBRATE_DOCK
+[CALIBRATE_DOCK](C5PRO.md#extruder-dock-calibration)
+
 ### CALIBRATE_EXTRUDERS
 [CALIBRATE_EXTRUDERS](/C5PRO/)
 
@@ -80,6 +83,9 @@ It can be called from:
 
 ### END_PRINT
 [END_PRINT](/Main/#end_print)
+
+### EXPAND_EMMC
+[EXPAND_EMMC](System.md#expand_emmc)
 
 ### FAST_CLOSE_DIALOGS
 [FAST_CLOSE_DIALOGS](/Main/#fast_close_dialogs)

@@ -121,6 +121,8 @@ Dieses Fenster öffnet sich **automatisch**, wenn Sie den Druck starten.
 
 Alternative: Mit dem Parameter [ORCA_FF](/de/Global/#orca_ff) werden die Spulen für die Farben direkt in OrcaSlicer oder Flash Studio beim Senden zum Druck gewählt.
 
+Für die Spulenauswahl im originalen OrcaSlicer können Sie auch den [Z-Mod Printer Agent](OrcaSlicer.md) verwenden.
+
 <img width="845" height="1046" alt="image" src="../../images/541ca73c-2492-4f72-839e-30af8e2ffeb8.png" />
 
 **Was hier angezeigt wird:**
@@ -353,6 +355,8 @@ Druckerprofile, die für die Slicer-gesteuerte Reinigung eingerichtet sind, steh
 - [OrcaSlicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/orcaslicer)
 - [Bambu Studio](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/AD5X/Slicerpoop/bambustudio)
 
+Für den normalen Druck ist die [automatische G-Code-Konfiguration im Z-Mod Printer Agent](OrcaSlicer.md#automatische-g-code-konfiguration) verfügbar. Für die vom Slicer gesteuerte Reinigung verwenden Sie die speziellen Profile oben.
+
 Diese Profile entsprechen weitgehend den Standard-AD5X-Profilen, mit folgenden Ausnahmen:
 
 - Alle benutzerdefinierten Z-Mod-G-Codes hinzugefügt, einschließlich des entsprechenden Filamentwechsel-G-Codes für ```USE_TRASH_ON_PRINT=2```
@@ -368,6 +372,24 @@ In OrcaSlicer können Sie zwischen den beiden Modi wechseln, indem Sie die Einst
 Bei der Verwendung von Bambu Studio wird nur der Poop-Modus unterstützt.
 
 **Wenn Sie einen Druck mit diesen Profilen im Slicer-gesteuerten Poop-Modus durchführen, stellen Sie sicher, dass Sie Ihre USE_TRASH_ON_PRINT-Einstellung wieder auf 0 oder 1 zurücksetzen, bevor Sie mehrfarbigen G-Code drucken, der nicht mit diesen Profilen gesliced wurde.**
+
+### Spülvolumen beim Farbwechsel kalibrieren { #ifs_purge_test }
+
+Mit dem Makro `IFS_PURGE_TEST` lässt sich das Spülvolumen für einen einzelnen Farbwechsel bestimmen. Es wechselt das Filament und extrudiert eine Reihe von Punkten mit gleichem Volumen. Starten Sie den Test direkt in der Konsole ohne geslicte Datei.
+
+Deaktivieren Sie beim AD5X das Originaldisplay (`DISPLAY_OFF`). Starten Sie den Test nur, wenn kein Druck läuft oder pausiert ist. Er funktioniert bei allen Werten von `USE_TRASH_ON_PRINT` (0, 1 oder 2) und behält die Einstellung bei. Räumen Sie das Druckbett frei, heizen Sie es auf die für das Material passende Temperatur, referenzieren Sie alle Achsen und laden Sie ein Bettnetz für den gesamten Druckbereich. Der X- und Y-Versatz muss jeweils null sein.
+
+```gcode
+IFS_PURGE_TEST FROM=1 TO=2 STEP=10 COUNT=12
+```
+
+- `FROM` und `TO` sind zwei unterschiedliche physische IFS-Steckplätze. Das Beispiel prüft den Wechsel von Steckplatz 1 zu Steckplatz 2.
+- `STEP` ist das Filamentvolumen pro Punkt und liegt zwischen 1 und 30 mm³. Der Standardwert beträgt 10 mm³.
+- `COUNT` ist die Anzahl der Punkte und liegt zwischen 1 und 12. Der Standardwert beträgt 12.
+
+Zählen Sie die Punkte von links nach rechts ab 1. Multiplizieren Sie die Nummer des ersten Punkts ohne Reste der alten Farbe mit `STEP`. Punkt 6 ergibt bei `STEP=10` beispielsweise 60 mm³. Sind an allen Punkten noch Reste der alten Farbe sichtbar, wiederholen Sie den Test mit einem größeren `STEP`.
+
+Tragen Sie das Ergebnis in OrcaSlicer in die passende Zelle der Matrix **Flush Volumes** ein und slicen Sie das Modell erneut. Messen Sie den Farbwechsel in Gegenrichtung separat. Die Matrix gilt, wenn der Slicer das Spülvolumen vorgibt. Bei `USE_TRASH_ON_PRINT=1` verwendet Z-Mod die Filamenteinstellungen aus `filament.json`.
 
 ## **7. Filamenttypen hinzufügen oder entfernen**
 
@@ -477,6 +499,8 @@ Die IFS-Slots (AD5X) und die Werkzeugköpfe (Creator 5 Pro) werden in Fluidd und
 - Drucken über das FlashForge-Protokoll (OrcaSlicer, Flash Studio) verwendet die Zuordnung aus dem Slicer und startet sofort, mit der üblichen Vorbereitung (KAMP, MD5-Prüfung).
 - Drucken ohne Zuordnung (OrcaSlicer über Moonraker, GuppyScreen, KlipperScreen, Makros) zeigt das Farbauswahlfenster oder führt die automatische Zuordnung aus, je nach Einstellungen, wie ohne AFC.
 - Die Schaltfläche für die Endlosspule meldet, dass der Ersatz nach Filamenttyp und -farbe gewählt wird.
+
+Rollenzuordnung und Verbrauchserfassung: [Spoolman](/de/Spoolman/#spoolman-und-afc).
 
 ### Plugin zmod_afclite
 

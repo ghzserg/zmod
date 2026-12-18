@@ -25,7 +25,7 @@ Here’s what you gain by installing Z-Mod:
 **Z-Mod**: Complete browser-based control from your PC or phone:
 
 - **Fluidd / Mainsail**: Intuitive web interfaces showing live print stats, temperatures, fan speed control, axis movement, and full console access.
-- **Octo/Klipper-style file upload**: Seamless integration with Orca Slicer and other slicers for direct G-code file transfers. In OrcaSlicer, select the `Moonraker` printer agent.
+- **Octo/Klipper-style file upload**: Seamless integration with Orca Slicer and other slicers for direct G-code file transfers. In OrcaSlicer, select the `Moonraker` printer agent. You can also use [Z-Mod Printer Agent](OrcaSlicer.md) to send prints and control the printer from OrcaSlicer.
 - **Access to the printer's web interface via the Internet** cloud service [zmod.link](https://zmod.link)
 - **Notification in Telegram and 100+ other services** [notify plugin](https://github.com/ghzserg/notify/) or Telegram only with lower memory usage: [Telegram Notify plugin](https://github.com/mlengle/telegram_notify/blob/main/Readme.md)
 
@@ -123,8 +123,8 @@ Compatible with clean firmware versions:
 
 - FF5M/FF5MPro: v2.7.5 or higher (2.7.5, 2.7.6, 2.7.7, 2.7.8, 2.7.9, 3.1.3, 3.1.4, 3.1.5, 3.1.9, **3.2.3**, 3.2.4, 3.2.5, 3.2.6, 3.2.7, 5.0.3, 5.1.7, 5.1.8, 5.1.9, 5.2.0)
 - [AD5X](https://wiki.zmod.link/AD5X/): only (1.0.2, 1.0.7, 1.0.8, 1.0.9, 1.1.1, 1.1.6, **1.1.7**, 1.1.9, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 3.0.3, 3.0.9, 3.1.0, 3.1.5, 3.1.6, 3.1.7, 3.1.8) _any IFS version_
-- [Creator 5](https://wiki.zmod.link/C5PRO/) **only** (1.9.9, 2.0.0, 2.0.1).
-- [Creator 5 Pro](https://wiki.zmod.link/C5PRO/) **only** (1.9.9, 2.0.0).
+- [Creator 5](https://wiki.zmod.link/C5PRO/) **only** (1.9.9, 2.0.0, 2.0.1, 2.0.2).
+- [Creator 5 Pro](https://wiki.zmod.link/C5PRO/) **only** (1.9.9, 2.0.0, 2.0.2).
 
 Native firmware files are located [here](https://wiki.zmod.link/Native_FW/).
 

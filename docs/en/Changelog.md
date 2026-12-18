@@ -55,10 +55,100 @@
 ## Version History
 
 ### Version 1.7.8
+18.12.2026
+
+#### Highlights
+
+* **Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause and Standard/Light selection (at least 200 MiB RAM).**
+* **Created the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: [automatic G-code setup](OrcaSlicer.md#automatic-g-code-setup), [print submission and filament mapping](OrcaSlicer.md#printing), [printer control](OrcaSlicer.md#printer-control).**
+* **Added [CANCEL](Main.md#cancel) on the new Klipper: immediate heater shutdown, cancellation of temperature waits, print preparation, printing and bed mesh calibration. The cancel buttons in Fluidd, Mainsail and GuppyScreen use the new mechanism.**
+* **Reworked power-loss print recovery (`ZRESTORE`), including tool and height restoration.**
+* **Faster MD5 verification for G-code and 3MF, including reprints of extracted 3MF jobs when verification is enabled.**
+* **Fast KAMP reads first-layer bounds from 3MF metadata or the `ZMOD_BOUNDS` G-code header without scanning the entire file.**
+* **C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).**
+* **C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`), also available from the Tune tab in GuppyScreen.**
+* **AD5X: Added a [purge volume test for color changes](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).**
 
 #### Z-Mod
 
+* Support for stock firmware 2.0.2 (C5 / C5 Pro).
+* Fixed MIDI playback failing to start on printers with a broken library link.
+* AD5X / C5 / C5 Pro: Fixed incorrect note pitches during MIDI playback.
+* Fixed a Klipper startup error caused by a stale configuration reference after interrupted plugin removal.
+* AD5M / AD5M Pro / AD5X: Z-offset adjusted from Z-Mod during printing is saved to the native screen when [LOAD_ZOFFSET=1](Global.md#load_zoffset), LAN mode is enabled, and the temporary automatic offset correction is zero.
+* Fixed USB camera capture format selection when using uStreamer.
+* C5 / C5 Pro: `M141` and `M191` control chamber heating with the stock screen disabled. The `R` parameter of `M191` sets the minimum chamber temperature before printing continues.
+* Fixed bed mesh checks and `START_PRINT` parameter handling.
+* Fixed delayed parking and return speed when resuming a print.
+* Fixed restoration of motion limits and Pressure Advance.
+* C5 / C5 Pro: Canceling the extruder calibration dialog no longer disables the filament motion sensors.
+* After initial preparation, long print startup steps run in the background. A pending start can be canceled.
+* An already extracted 3MF job can start if the local Moonraker service refuses the connection.
+* Plugins can run actions before parking on print cancellation through the `_BEFORE_CANCEL_PRINT` hook.
+* C5 / C5 Pro: Custom palette colors are available with the stock screen disabled and no longer prevent the stock screen from starting.
+* C5 / C5 Pro: The active object is restored when resuming after a failed tool pickup.
 * Removed `SKIP_LEVELING` from `START_PRINT`.
+
+#### Klipper
+
+* AD5M / AD5M Pro / AD5X: `delayed_gcode` template errors are shown in the console.
+* AD5M / AD5M Pro / AD5X: Endstops that have already started are released if homing setup fails.
+* C5 Pro: Fixed handling of long intervals between steps and renewal of endstop synchronization (TRSYNC).
+* C5 Pro: Reduced duplicate work when multiple clients subscribe to the same Klipper status data.
+* C5 / C5 Pro: Repeated fan speed commands are combined while skipping an excluded object to reduce load on the MCU queue.
+
+#### GuppyScreen
+
+* Screen sleep timeout changes take effect immediately. `None` disables the timer.
+* AD5X / C5 Pro: Assign [Spoolman](Spoolman.md) spools to empty slots in Fluidd and GuppyScreen, including by ID.
+* Larger buttons and slot picker entries in the Spoolman window.
+* Negative time remaining on the print screen and mini panel shows how far a print has run past its estimate.
+* On printers with a single light, the Home icon shows its state and can toggle it with one tap using the saved brightness.
+* Tap the thumbnail frame to open the object exclusion map even when the job has no thumbnail.
+
+#### Moonraker
+
+* Fixed a Klipper status subscription error when connecting during Klipper startup.
+* Fixed thumbnails disappearing during metadata refresh when reprinting 3MF jobs.
+* AD5M / AD5M Pro: Moonraker retrieves metadata for the current G-code while printing or paused, even when file watching is disabled.
+
+#### Orca FF
+
+* AD5X / C5 / C5 Pro: OrcaSlicer receives exact spool colors from Spoolman/AFC for automatic filament mapping.
+
+#### Fluidd
+
+* The AFC panel displays the colors of multicolor filament from Spoolman.
+* Fixed interface recovery after a Klipper restart ([#2081](https://github.com/fluidd-core/fluidd/pull/2081)).
+* CPU load is calculated using the actual interval between Klipper samples.
+* Fixed component recovery when updates are disabled ([#2089](https://github.com/fluidd-core/fluidd/pull/2089)).
+* Fixed cancellation of AFC spool selection ([#2090](https://github.com/fluidd-core/fluidd/pull/2090)).
+
+#### Mainsail
+
+* AFC auto-mapping before printing considers material, remaining filament and color distance across the full slot assignment.
+* The AFC panel shows the colors of multicolor filament on spools.
+
+#### OrcaSlicer
+
+* Fixed the “Plugin Not Identified” warning when saving a project with Z-Mod Printer Agent in OrcaSlicer 2.6.
+* `Configure Z-Mod G-code` applies the printer profile’s G-code settings and enables 3MF sending after confirmation.
+* When sending G-code or 3MF, Z-Mod Printer Agent adds missing color data and MD5 checksums.
+* Z-Mod Printer Agent follows the printer profile’s 3MF sending setting.
+* Starting a print and sending printer controls no longer block the OrcaSlicer interface while waiting for the printer.
+* AD5X / C5 / C5 Pro: Change the material and color of physical slots from OrcaSlicer for spools without a Spoolman assignment.
+
+* In official OrcaSlicer 2.6.0: full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower, for KAMP and nozzle cleaning without the plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+* Fixed first-layer bounds for grouped objects ([#17885](https://github.com/OrcaSlicer/OrcaSlicer/pull/17885)).
+* Support for upload directories in printer agent dialogs ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
+* Fixed filament mapping dialog for agents with a single logical extruder ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
+* The built-in Moonraker agent starts prints via `/printer/print/start`, including printer-side 3MF preparation ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
+* Current chamber temperature on C5 / C5 Pro and hiding the external spool on C5 / C5 Pro and AD5X with IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
+* Fixed spool material selection for third-party agents, including 0.25 mm nozzles ([#18259](https://github.com/OrcaSlicer/OrcaSlicer/pull/18259)).
+
+#### Documentation
+
+* Code blocks now have a copy button.
 
 ### Version 1.7.7
 01.12.2026

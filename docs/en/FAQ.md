@@ -185,6 +185,8 @@ Without these lines, the printer screen doesn't know the target temperatures for
 
 If using the native screen, no changes are needed.
 
+In OrcaSlicer, start and end G-code can be configured automatically with [Z-Mod Printer Agent](OrcaSlicer.md#automatic-g-code-setup).
+
 For operation without the native screen/Guppy (Helixscreen) (also recommended with the screen), replace the entire start code with:
 ```
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
@@ -205,6 +207,15 @@ For correct layer counting in Fluidd, add to the before layer change code:
 ```
 SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
 ```
+
+To speed up KAMP, open your OrcaSlicer printer settings and go to **Machine G-code** → **File header G-code**. Replace the contents of the field with these two lines.
+
+```gcode
+; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+```
+
+Save the printer preset and slice the model again. OrcaSlicer will insert the first-layer bounds.
 
 To enable auto-leveling for every print, enter once in Fluidd/Mainsail console:
 ```
@@ -230,15 +241,11 @@ SET_RETRACTION RETRACT_LENGTH=[filament_retraction_length]
 
 Read the article: [How Z-Offset Works on Your Printer](/SetupCalibrations/#how-z-offset-works-on-your-printer)
 
-When using the screen, the mod doesn't interfere with z-offset. The z-offset saved on the screen is used.
+On AD5M / AD5M Pro / AD5X with the native screen, the native screen's Z-offset is used. Since 1.7.8, changes from Z-Mod interfaces can be saved to the native screen during printing when [LOAD_ZOFFSET](/Global/#load_zoffset) is enabled (default: 1), "Local network only" is enabled, and the temporary automatic offset correction is zero. Otherwise, changes from Z-Mod apply to the current print only and are not saved to the native screen.
 
-The Z-offset for native-screen mode and screenless mode is not the same: each lives its own life and is configured separately.
+The native-screen and screenless values are stored separately. Use `LOAD_ZOFFSET_NATIVE` to copy the Z-offset from the native screen to screenless mode. _Not required for Creator 5 / Creator 5 Pro._
 
-Use ```LOAD_ZOFFSET_NATIVE``` to copy the Z-offset from the native screen to screenless mode. _Not required for Creator 5 / Creator 5 Pro._
-
-Z-offset adjustments via Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet only apply until reboot. Changing it without understanding nozzle movement is not recommended.
-
-Any `SET_GCODE_OFFSET` call (automatically triggered when adjusting Z-offset from Fluidd/Mainsail/GuppyScreen/HelixScreen/Rivet) saves the current z-offset to the mod's global parameters. This saved value is used only if the [LOAD_ZOFFSET](/Global/#load_zoffset) global parameter is enabled (disabled by default; enable with `SAVE_ZMOD_DATA LOAD_ZOFFSET=1`), native screen isn't used, and the [START_PRINT](/Main/#start_print) macro is utilized.
+In screenless mode, Z-offset changes are saved in the mod's global parameters without the temporary automatic offset correction. With `LOAD_ZOFFSET=1`, the saved value is loaded during `START_PRINT`.
 
 Z-offset can also be set via [START_PRINT](/Main/#start_print) parameters:
 
@@ -572,6 +579,8 @@ Z-Mod uses the following ports:
 To access the printer, enter its IP address **without specifying a port**. *rabbit*
 
 [How to configure in Orca](/Recommendations/#send-files-via-octoklipper-for-printing)
+
+You can also use [Z-Mod Printer Agent](OrcaSlicer.md) to send prints and control the printer from OrcaSlicer.
 
 ---
 

@@ -1,5 +1,6 @@
-# Creator5
-# Creator5 Pro
+# Creator 5 / Creator 5 Pro { #creator5 }
+
+<a id="creator5-pro"></a>
 
 !!! note
     Dieses Dokument ist für Creator 5 und Creator 5 Pro relevant
@@ -13,6 +14,7 @@
 - Das Makro `NEW_SAVE_CONFIG` funktioniert nicht.
 - Keine Unterstützung für Klipper 14; Mitarbeit ist willkommen.
 - Beim Creator 5 / Creator 5 Pro ist der Z-Offset mit nativem Bildschirm und im Modus ohne nativen Bildschirm identisch – beide sind vollständig synchronisiert. Ist der native Bildschirm deaktiviert, können Sie den Z-Offset während des Drucks über GuppyScreen, HelixScreen, Fluidd oder Mainsail ändern – er wird gespeichert.
+- Bei einer eMMC-Kapazität von mindestens 10 GB lässt sich die [Partition userdata erweitern](System.md#expand_emmc) (`EXPAND_EMMC`).
 
 ---
 
@@ -20,7 +22,20 @@
 
 - [Dateien über Octo/Klipper zum Drucken senden.](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper)
 - [Profile für Orca Slicer](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
+- [Z-Mod Printer Agent — automatische G-Code-Konfiguration](OrcaSlicer.md#automatische-g-code-konfiguration)
 - [Es wird dringend empfohlen, den Präprozessor zu aktivieren](/de/Global/#force_md5)
+
+### Bauraum vorheizen (M191) { #chamber_preheat }
+
+Bei deaktiviertem nativem Bildschirm heizt `M191 S60 R40` den Bauraum auf 60 °C, setzt die G-Code-Ausführung aber bereits bei 40 °C fort.
+
+`S` ist die Zieltemperatur, `R` die Mindesttemperatur für das Warten (0 bis S). Ohne `R` wird bis S−3 °C (mindestens 0) gewartet. `R0` deaktiviert das Warten.
+
+In OrcaSlicer vor `START_PRINT` einfügen:
+
+```gcode
+M191 S{chamber_temperature[initial_extruder]} R{chamber_minimal_temperature[initial_extruder]}
+```
 
 ---
 ## COLOR
@@ -69,6 +84,8 @@ Wenn sich der Typ nicht geändert hat: Schließen Sie das Fenster mit dem X und 
 Dieses Fenster öffnet sich automatisch, wenn Sie mit dem Drucken beginnen, sofern der Parameter `SAVE_ZMOD_DATA SILENT=0` (Standard) gesetzt ist.
 
 Alternative: Mit dem Parameter [ORCA_FF](/de/Global/#orca_ff) werden die Spulen für die Farben direkt in OrcaSlicer oder Flash Studio beim Senden zum Druck gewählt.
+
+Für die Spulenauswahl im originalen OrcaSlicer können Sie auch den [Z-Mod Printer Agent](OrcaSlicer.md) verwenden.
 
 <img width="851" height="582" alt="{8C3C174F-A553-405C-8228-7BC8EB293094}" src="../../images/d8089f7d-fcf5-4a47-b664-a27db8b7e9d8.png" />
 
@@ -223,7 +240,7 @@ Zum Beispiel führt die Verwendung des Werts `30` zum Abbruch des Drucks im leis
 
 ---
 
-Um die Heizung ungenutzter Extruder beim Mehrfarbdruck automatisch auszuschalten, verwenden Sie den Parameter **unused_extruders_off_time**. Er legt die Wartezeit (in Minuten) fest, nach der ein ungenutztes Werkzeug ausgeschaltet wird, um eine Zersetzung des Filaments und unnötiges Heizen zu vermeiden.
+Um die Heizung ungenutzter Hotends beim Mehrfarbdruck automatisch auszuschalten, verwenden Sie den Parameter **unused_extruders_off_time**. Er legt die Wartezeit (in Minuten) fest, nach der die Heizung eines ungenutzten Hotends ausgeschaltet wird, um eine Zersetzung des Filaments und unnötigen Energieverbrauch zu vermeiden.
 
 ```
 SAVE_ZMOD_DATA unused_extruders_off_time=5
@@ -232,8 +249,8 @@ SAVE_ZMOD_DATA unused_extruders_off_time=5
 Mehr dazu: [UNUSED_EXTRUDERS_OFF_TIME](/de/Global/#unused_extruders_off_time).
 
 Sie können die folgenden Werte festlegen (in Minuten):
-* `0` — Funktion deaktiviert (Extruder werden während des Leerlaufs nicht ausgeschaltet)
-* `5`, `10`, `20`, `40`, `60` — Zeit, nach der der ungenutzte Extruder ausgeschaltet wird
+* `0` — Funktion deaktiviert (die Hotend-Heizungen werden im Leerlauf nicht ausgeschaltet)
+* `5`, `10`, `20`, `40`, `60` — Zeit, nach der die Heizung des ungenutzten Hotends ausgeschaltet wird
 
 **Wichtig:** Damit diese Option korrekt funktioniert, muss im Slicer die Funktion **Ooze prevention** (Verhinderung des Auslaufens von Kunststoff) aktiviert sein (`Druckeinstellungen` > `Multimaterial` > `Ooze prevention`). Ohne sie kann der Drucker die Temperaturen der ungenutzten Hotends während des Filamentwechsels nicht korrekt verarbeiten.
 
@@ -243,22 +260,21 @@ Bei deaktiviertem Originalbildschirm legt [`RESTORE_T_ACCEL`](Global.md#restore_
 
 ---
 
-Shaper aus Klipper 14 werden mit dem Parameter aktiviert:
+### Z-Mod Klipper C5
 
-**KLIPPER_C5**:
+Mit [KLIPPER_C5](Global.md#klipper_c5) wird die Klipper-Version auf dem Host gewechselt. `1` wählt Z-Mod Klipper C5 (Standard), `0` das originale Klipper. Die MCU-Firmware muss nicht geändert werden.
 
-- `0` — nicht verwenden (Standard).
-- `1` — Shaper aus Klipper 14 verwenden.
-
-```
+```gcode
 SAVE_ZMOD_DATA KLIPPER_C5=1
 ```
 
+Den Drucker neu starten.
+
 ---
 
-## `zmod_color`-Einstellungen { #zmod_color }
+## `zmod_color`-Einstellungen: Werkzeugwechsel, Auto PA und Filamenttypen { #zmod_color }
 
-Diese Einstellungen gelten nur bei deaktiviertem Originalbildschirm (`DISPLAY_OFF`).
+Diese Einstellungen gelten nur bei **deaktiviertem Originalbildschirm** (`DISPLAY_OFF`).
 
 Öffnen Sie in Fluidd die Datei `mod_data/user.cfg` und tragen Sie die gewünschten Optionen in einen gemeinsamen Abschnitt `[zmod_color]` ein. Starten Sie Klipper neu. Die Datei bleibt bei Z-Mod-Updates erhalten.
 
@@ -270,12 +286,12 @@ Diese Einstellungen gelten nur bei deaktiviertem Originalbildschirm (`DISPLAY_OF
 | `orca_lanes` | `True` | Filamentfarbe und -typ für OrcaSlicer in Moonraker veröffentlichen. Erfordert einen deaktivierten Originalbildschirm. Verwaltet HelixScreen die Farben, entfällt die Veröffentlichung. Die Synchronisierung erfordert den Printer Agent `Moonraker`. |
 | `filament_TYPE` | je nach Typ | Spültemperatur für den Typ `TYPE` in °C. Beim Laden wird der Wert um 30 °C erhöht, im Standby um 100 °C gesenkt. |
 | `hide_filament_types` | leer | Durch Kommas getrennte Filamenttypen, die im Auswahlmenü ausgeblendet werden. |
-| `retry` | `5` | Anzahl der Versuche beim Aufnehmen oder Andocken. |
-| `t_accel` | `8000` | Beschleunigung beim Aufnehmen und Andocken, mm/s². |
-| `t_end_accel` | `20000` | Beschleunigung nach dem Aufnehmen oder Andocken, mm/s². |
-| `t_travel_speed` | `500` | Schnelle Anfahrt der Werkzeugaufnahme, mm/s. |
-| `t_dock_speed` | `90` | Einfahren in die Werkzeugaufnahme, mm/s. |
-| `t_undock_speed` | `80` | Ausfahren aus der Werkzeugaufnahme, mm/s. |
+| `retry` | `5` | Anzahl der Versuche, einen Extruder aufzunehmen oder in seiner Parkstation (Dock) abzulegen. |
+| `t_accel` | `8000` | Beschleunigung des Schlittens beim Aufnehmen und Andocken des Extruders, mm/s². |
+| `t_end_accel` | `20000` | Beschleunigung des Schlittens nach dem Aufnehmen oder Andocken des Extruders, mm/s². |
+| `t_travel_speed` | `500` | Geschwindigkeit des Schlittens bei schneller Anfahrt des Docks, mm/s. |
+| `t_dock_speed` | `90` | Geschwindigkeit des Schlittens beim Einfahren in das Dock, mm/s. |
+| `t_undock_speed` | `80` | Geschwindigkeit des Schlittens beim Ausfahren aus dem Dock, mm/s. |
 | `t_grab_exit_speed` | `25` | Langsames Ausfahren nach `MOTOR_GRAB2`, mm/s. |
 | `t_return_speed` | `500` | XY-Rückfahrt nach dem Werkzeugwechsel bei deaktiviertem Originalbildschirm, mm/s. |
 | `plate_z` | `0.061` | Z-Korrektur für die Plattenstärke, mm. |
@@ -313,6 +329,8 @@ Die IFS-Slots (AD5X) und die Werkzeugköpfe (Creator 5 Pro) werden in Fluidd und
 - Drucken ohne Zuordnung (OrcaSlicer über Moonraker, GuppyScreen, KlipperScreen, Makros) zeigt das Farbauswahlfenster oder führt die automatische Zuordnung aus, je nach Einstellungen, wie ohne AFC.
 - Die Schaltfläche für die Endlosspule meldet, dass der Ersatz nach Filamenttyp und -farbe gewählt wird.
 
+Rollenzuordnung und Verbrauchserfassung: [Spoolman](/de/Spoolman/#spoolman-und-afc).
+
 ### Plugin zmod_afclite
 
 Das Plugin zmod_afclite wurde entfernt und durch die integrierte AFC-Unterstützung ersetzt. Beim Update:
@@ -334,11 +352,14 @@ Um eine Farbe hinzuzufügen oder umzubenennen, öffnen Sie `mod_data/color/de.js
 
 Damit der Farbname auf den Schaltflächen angezeigt wird, muss er mit einem Unterstrich `_` beginnen.
 
+**Wichtig:** Die ersten 24 Farben (Indizes 0–23) müssen ihre ursprünglichen HEX-Codes und ihre Reihenfolge wie im folgenden Beispiel behalten. Die Namen dürfen geändert werden, neue Farben dürfen jedoch nur am Ende der Liste hinzugefügt werden. Beim C5/C5 Pro wird die Filamentfarbe anhand ihres Palettenindex gespeichert. Falls Sie die Farbreihenfolge bereits geändert haben, stellen Sie sie wieder her und wählen Sie die Filamentfarben aller Extruder erneut aus.
+
+Die Original-Firmware unterstützt nur die ersten 24 Farben. Beim Start mit aktiviertem nativen Bildschirm werden zugewiesene zusätzliche Farben durch das Standardschwarz (`161616`, Index 23) ersetzt.
+
 **Beispiel:**
 ```json
 {
    "ffffff": "weiß",
-   "fffff1": "_transparent",
    "fef043": "hellgelb",
    "dcf478": "hellgrün",
    "0acc38": "grün",
@@ -361,11 +382,39 @@ Damit der Farbname auf den Schaltflächen angezeigt wird, muss er mit einem Unte
    "af7836": "terrakotta",
    "898989": "grau",
    "bcbcbc": "hellgrau",
-   "161616": "schwarz"
+   "161616": "schwarz",
+   "fffff1": "_transparent"
 }
 ```
 
 Die Beschriftung `_transparent` wird auf den Schaltflächen angezeigt.
+
+---
+
+## Kalibrierung der Extruder-Parkpositionen
+
+> Funktioniert nur **ohne nativen Bildschirm** (Modus `display_off`) im Leerlauf.
+
+`CALIBRATE_DOCK` ermittelt die X- und Y-Koordinaten der Halterung des gewählten Extruders. Verwenden Sie das Makro, wenn ein Extruder nur schwer aufgenommen oder geparkt werden kann, etwa nach einer Reparatur des Werkzeugwechselmechanismus. Es handelt sich nicht um die Kalibrierung der Düsenversätze (`CALIBRATE_EXTRUDERS`).
+
+**So starten Sie:**
+
+1. Senken Sie das Druckbett ab, räumen Sie den Bewegungsbereich des Schlittens frei, schalten Sie alle Düsenheizungen aus und lassen Sie die Düsen auf unter 50 °C abkühlen. Der Schlitten muss leer sein, alle vier Extruder müssen geparkt sein.
+2. Starten Sie `CALIBRATE_DOCK` aus dem Kalibrierungsmenü oder der Fluidd/Mainsail-Konsole. Wählen Sie T0, T1, T2 oder T3.
+3. Sobald die Motoren deaktiviert sind, schieben Sie den Schlitten von Hand bis zum Anschlag auf den gewählten Extruder, ohne übermäßige Kraft anzuwenden.
+4. Nehmen Sie die Hände aus dem Drucker und klicken Sie auf Start. Berühren Sie den Schlitten während der automatischen Messung nicht.
+5. Der Drucker nimmt den Extruder auf, misst seine X- und Y-Position, setzt ihn wieder in seine Halterung und speichert die Koordinaten automatisch. Der Ergebnisdialog zeigt die alten und neuen Werte sowie die Differenz in Millimetern an.
+6. Klicken Sie auf Close (Schließen) oder Next (Weiter), um einen weiteren Extruder auszuwählen.
+
+Vor Beginn der automatischen Messung können Sie den Vorgang mit Cancel (Abbrechen) abbrechen. Falls der Schlitten an einer Halterung verbleibt, starten Sie keinen Druck, bevor Sie sichergestellt haben, dass alle Werkzeuge geparkt sind und der Schlitten leer ist.
+
+Mit dem Parameter `T` (0–3) können Sie einen Extruder direkt auswählen; manuelles Positionieren und Bestätigen bleiben erforderlich:
+
+```
+CALIBRATE_DOCK T=0
+```
+
+Der automatische Teil dauert etwa 30 Sekunden pro Extruder. Es müssen nicht alle vier nacheinander kalibriert werden.
 
 ---
 
@@ -520,7 +569,7 @@ T_INFO
 
 **Wie man es liest:**
 
-- `home` — der Extruder ist an seinem Platz (in der Parktasche).
+- `home` — der Extruder ist an seinem Platz (in der Parkstation, auch Dock genannt).
 - `HEAD` — der Extruder ist am Druckkopf installiert.
 - `?` — unbestimmter Zustand (Sensoren haben nicht ausgelöst).
 - `ERROR (both)` — Fehler: Der Extruder wird gleichzeitig als geparkt und am Kopf erkannt (Sensoren nicht synchron).
@@ -609,22 +658,28 @@ Ab der Werksfirmware 1.9.9 beschleunigt diese Einstellung den Druck erheblich, k
 
 ---
 
-## Schnelle Rückkehr des Kopfes und Vorheizen deaktivieren
+## virtual_sdcard-Einstellungen
 
-Fügen Sie in `mod_data/user.cfg` hinzu:
+Optionen für C5/C5 Pro mit und ohne nativen Bildschirm.
+
+| Parameter | Z-Mod-Standard | `False` | `True` |
+| --- | --- | --- | --- |
+| `enable_speed_return` | `False` | Der Kopf kehrt nach der Hotend-Aufnahme mit der im Slicer festgelegten Geschwindigkeit und Bahn zum Modell zurück. | Rückkehr mit 600 mm/s auf einer von der Firmware gewählten Bahn. Kollisionen mit den Kanten des Prime Towers sind möglich. |
+| `enable_preheat` | `False` | Deaktiviert das vorausschauende Scannen des G-Codes und entlastet CPU und Datenträger. OrcaSlicer berechnet das Vorheizen genauer. | Aktiviert das integrierte vorausschauende Vorheizen, wenn mehr als zwei Düsen in kurzer Zeit verwendet werden. Der Drucker kann nicht mehr als zwei Düsen gleichzeitig heizen. |
+| `ignore_fan_when_chamberHeat` | `True` | Befehle zur Steuerung des Abluftlüfters aus der Druckdatei werden wie gewohnt ausgeführt. | Bei `M141` oder `M191` mit einer Temperatur über null aus der Druckdatei wird der Abluftlüfter ausgeschaltet. Nachfolgende `M106 P3`-Befehle aus der Datei werden bis zu `M141 S0` oder `M191 S0` ignoriert. |
+
+Die Sperre des Abluftlüfters bleibt während einer Pause erhalten und wird beim Laden einer neuen Datei zurückgesetzt. Die manuelle Steuerung des Abluftlüfters und die Steuerung anderer Lüfter werden nicht gesperrt.
+
+Um die Einstellungen zu ändern, fügen Sie die benötigten Zeilen in `mod_data/user.cfg` hinzu. Beispiel zum Deaktivieren aller drei Funktionen:
 
 ```
 [virtual_sdcard]
 enable_speed_return: False
 enable_preheat: False
+ignore_fan_when_chamberHeat: False
 ```
 
-- **enable_speed_return**:
-    - `enable_speed_return: False` — der Kopf kehrt aus dem Bereich der Hotend-Aufnahme mit der im Slicer festgelegten Geschwindigkeit und Bahn zum Modell zurück.
-    - `enable_speed_return: True` — der Kopf kehrt aus dem Bereich der Hotend-Aufnahme mit 600 mm/s auf einer von der Druckerfirmware gewählten Bahn zum Modell zurück (Kollisionen mit den Kanten des Prime Towers sind möglich).
-- **enable_preheat**:
-    - `enable_preheat: False` — deaktiviert das vorausschauende Hintergrund-Scannen der G-Code-Datei während des Drucks und entlastet CPU und Speicher. Das vorausschauende Heizen wird von OrcaSlicer genauer berechnet.
-    - `enable_preheat: True` — nutzt das vorausschauende Hintergrund-Scannen der G-Code-Datei zum Vorheizen der nächsten Düse. Beschleunigt das Heizen, wenn mehr als zwei Düsen in kurzer Zeit verwendet werden, da der Drucker nicht mehr als zwei Düsen gleichzeitig heizen kann.
+Falls der Abschnitt `[virtual_sdcard]` in dieser Datei bereits vorhanden ist, fügen Sie die Parameter im vorhandenen Abschnitt hinzu. Speichern Sie die Datei und starten Sie Klipper nach Abschluss des Drucks neu.
 
 ---
 

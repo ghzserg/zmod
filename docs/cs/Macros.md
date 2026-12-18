@@ -30,6 +30,9 @@ Lze ho vyvolat:
 ### BELTS_SHAPER_CALIBRATION
 [BELTS_SHAPER_CALIBRATION](/cs/Calibrations/#belts_shaper_calibration)
 
+### CALIBRATE_DOCK
+[CALIBRATE_DOCK](C5PRO.md#kalibrace-parkovacích-poloh-extruderů)
+
 ### CALIBRATE_EXTRUDERS
 [CALIBRATE_EXTRUDERS](C5PRO.md)
 
@@ -80,6 +83,9 @@ Lze ho vyvolat:
 
 ### END_PRINT
 [END_PRINT](/cs/Main/#end_print)
+
+### EXPAND_EMMC
+[EXPAND_EMMC](System.md#expand_emmc)
 
 ### FAST_CLOSE_DIALOGS
 [FAST_CLOSE_DIALOGS](/cs/Main/#fast_close_dialogs)

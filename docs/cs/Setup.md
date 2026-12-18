@@ -115,6 +115,8 @@
 
 18. [Odesílání souborů k tisku pomocí „Octo/Klipper“](/cs/Recommendations/#odeslání-souborů-k-tisku-prostřednictvím-octoklipper)
 
+    K odesílání tisku a ovládání tiskárny přímo z OrcaSliceru lze také použít [Z-Mod Printer Agent](OrcaSlicer.md).
+
     **Přepněte na protokol Octo/Klipper**:
     
     - **Host Type**: `Octo/Klipper`
@@ -137,7 +139,9 @@
 
 19. [Hotové profily](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
 
-    Celý startovací kód nahraďte tímto:
+    V OrcaSliceru lze místo ruční úpravy použít [Z-Mod Printer Agent](OrcaSlicer.md) pro [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code).
+
+    **Univerzální startovací G-code pro všechny podporované tiskárny (s nativní obrazovkou i bez ní).** Nahraďte celý stávající startovací G-code tímto:
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
     {single_extruder_multi_material ? "; T0" : "T" + initial_extruder}
@@ -159,6 +163,15 @@
     ```SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}``` 
     
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
+
+    <a id="orca-file-header-gcode"></a>Pro rychlejší výpočet oblasti KAMP otevřete v OrcaSliceru nastavení tiskárny a přejděte na **G-code zařízení** → **G-code hlavičky souboru**. Nahraďte obsah pole těmito dvěma řádky.
+
+    ```gcode
+    ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Uložte profil tiskárny a znovu naslicujte model. OrcaSlicer doplní souřadnice hranic první vrstvy.
 
 20. [Povolit ověření MD5](/cs/Recommendations/#povolit-kontrolu-kontrolního-součtu-md5)
 

@@ -1,5 +1,6 @@
-# Creator5
-# Creator5 Pro
+# Creator 5 / Creator 5 Pro { #creator5 }
+
+<a id="creator5-pro"></a>
 
 !!! note
     This document is relevant for Creator 5 and Creator 5 Pro
@@ -13,6 +14,7 @@
 - The `NEW_SAVE_CONFIG` macro does not work.
 - No support for Klipper 14; contributions are welcome.
 - On Creator 5 / Creator 5 Pro the Z-offset with the native screen and in screenless mode is the same — they are fully synchronized. If the native screen is disabled, you can change the Z-offset during printing via GuppyScreen, HelixScreen, Fluidd or Mainsail — it will be saved.
+- With an eMMC capacity of at least 10 GB, you can [expand the userdata partition](System.md#expand_emmc) using `EXPAND_EMMC`.
 
 ---
 
@@ -20,7 +22,20 @@
 
 - [Send files to print via Octo/Klipper.](/Recommendations/#send-files-via-octoklipper-for-printing)
 - [Orca Slicer Profiles](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
+- [Z-Mod Printer Agent — automatic G-code setup](OrcaSlicer.md#automatic-g-code-setup)
 - [It is strongly recommended to enable the preprocessor](/Global/#force_md5)
+
+### Chamber preheating (M191) { #chamber_preheat }
+
+With the native screen disabled, `M191 S60 R40` heats the chamber to 60 °C but resumes G-code execution at 40 °C.
+
+`S` is the target temperature, `R` is the minimum waiting temperature (0 to S). Without `R`, the waiting threshold is S−3 °C (not below 0). `R0` disables waiting.
+
+In OrcaSlicer, add before `START_PRINT`:
+
+```gcode
+M191 S{chamber_temperature[initial_extruder]} R{chamber_minimal_temperature[initial_extruder]}
+```
 
 ---
 ## COLOR
@@ -69,6 +84,8 @@ If the type did not change: close the window with the X and run the `COLOR` macr
 This window opens automatically when you start printing, if the `SAVE_ZMOD_DATA SILENT=0` parameter is set by default.
 
 Alternative: with the [ORCA_FF](/Global/#orca_ff) parameter, spools for colors are chosen right in OrcaSlicer or Flash Studio when sending a print.
+
+For spool selection in original OrcaSlicer, you can also use [Z-Mod Printer Agent](OrcaSlicer.md).
 
 <img width="851" height="582" alt="{8C3C174F-A553-405C-8228-7BC8EB293094}" src="../../images/d8089f7d-fcf5-4a47-b664-a27db8b7e9d8.png" />
 
@@ -224,7 +241,7 @@ For example, using the value `30` will abort printing in silent mode if any prob
 
 ---
 
-To automatically turn off heating of unused extruders during multi-color printing, use the parameter **unused_extruders_off_time**. It sets the timeout (in minutes) after which an idle tool will be turned off to avoid filament degradation and idle operation.
+To automatically turn off heating of unused hotends during multi-color printing, use the parameter **unused_extruders_off_time**. It sets the timeout (in minutes) after which heating of an idle hotend will be turned off to avoid filament degradation and unnecessary energy use.
 
 ```
 SAVE_ZMOD_DATA unused_extruders_off_time=5
@@ -233,8 +250,8 @@ SAVE_ZMOD_DATA unused_extruders_off_time=5
 Details: [UNUSED_EXTRUDERS_OFF_TIME](/Global/#unused_extruders_off_time).
 
 You can set the following values (in minutes):
-* `0` — function disabled (extruders do not turn off during idle)
-* `5`, `10`, `20`, `40`, `60` — time after which the unused extruder will be turned off
+* `0` — function disabled (hotend heating is not turned off during idle)
+* `5`, `10`, `20`, `40`, `60` — time after which heating of the unused hotend will be turned off
 
 **Important:** For this option to work correctly, **Ooze prevention** must be enabled in the slicer (`Print settings` > `Multimaterial` > `Ooze prevention`). Without it, the printer cannot correctly handle the temperature modes of idle hotends during filament change.
 
@@ -244,22 +261,21 @@ You can set the following values (in minutes):
 
 ---
 
-Shapers from Klipper 14 are enabled by the parameter:
+### Z-Mod Klipper C5
 
-**KLIPPER_C5**:
+Use [KLIPPER_C5](Global.md#klipper_c5) to switch the host Klipper version. `1` selects Z-Mod Klipper C5 (default); `0` selects stock Klipper. No MCU firmware change is required.
 
-- `0` — do not use (default).
-- `1` — use shapers from Klipper 14.
-
-```
+```gcode
 SAVE_ZMOD_DATA KLIPPER_C5=1
 ```
 
+Reboot the printer.
+
 ---
 
-## `zmod_color` settings { #zmod_color }
+## `zmod_color` settings: tool changes, Auto PA and filament types { #zmod_color }
 
-These settings are only for use with the native screen disabled (`DISPLAY_OFF`).
+These settings are only for use with the **native screen disabled** (`DISPLAY_OFF`).
 
 In Fluidd, open `mod_data/user.cfg` and add the options you want under a single `[zmod_color]` section. Restart Klipper. Z-Mod updates preserve this file.
 
@@ -271,12 +287,12 @@ In Fluidd, open `mod_data/user.cfg` and add the options you want under a single 
 | `orca_lanes` | `True` | Publish filament color and type to Moonraker for OrcaSlicer. Requires the native screen to be disabled. Publishing is skipped when HelixScreen manages colors. Sync requires the `Moonraker` printer agent. |
 | `filament_TYPE` | depends on type | Purging temperature for type `TYPE`, in °C. Loading uses +30 °C and standby uses −100 °C relative to this value. |
 | `hide_filament_types` | empty | Comma-separated types to hide from the selection menu. |
-| `retry` | `5` | Number of pickup or docking attempts. |
-| `t_accel` | `8000` | Acceleration during pickup and docking, mm/s². |
-| `t_end_accel` | `20000` | Acceleration after pickup or docking, mm/s². |
-| `t_travel_speed` | `500` | Fast approach to the dock, mm/s. |
-| `t_dock_speed` | `90` | Entry into the dock, mm/s. |
-| `t_undock_speed` | `80` | Exit from the dock, mm/s. |
+| `retry` | `5` | Number of attempts to pick up or park an extruder in its dock (parking pocket). |
+| `t_accel` | `8000` | Carriage acceleration during extruder pickup and docking, mm/s². |
+| `t_end_accel` | `20000` | Carriage acceleration after extruder pickup or docking, mm/s². |
+| `t_travel_speed` | `500` | Fast carriage approach speed to the dock, mm/s. |
+| `t_dock_speed` | `90` | Carriage speed when entering the dock, mm/s. |
+| `t_undock_speed` | `80` | Carriage speed when leaving the dock, mm/s. |
 | `t_grab_exit_speed` | `25` | Slow exit after `MOTOR_GRAB2`, mm/s. |
 | `t_return_speed` | `500` | XY return after a tool change with the native screen disabled, mm/s. |
 | `plate_z` | `0.061` | Z correction for plate thickness, mm. |
@@ -314,6 +330,8 @@ The IFS slots (AD5X) and toolheads (Creator 5 Pro) are shown in Fluidd and Mains
 - Printing without a mapping (OrcaSlicer via Moonraker, GuppyScreen, KlipperScreen, macros) shows the color selection window or runs automatic matching, depending on the settings, just as without AFC.
 - The infinite spool button reports that the replacement is picked by filament type and color.
 
+Spool assignments and filament usage tracking: [Spoolman](/Spoolman/#spoolman-and-afc).
+
 ### zmod_afclite plugin
 
 The zmod_afclite plugin has been removed and replaced by built-in AFC support. On update:
@@ -335,11 +353,14 @@ To add or rename a color, open `mod_data/color/en.json` (use your language inste
 
 For the color name to be displayed, the color name must start with an underscore `_`.
 
+**Important:** the first 24 colors (indices 0–23) must retain their original HEX codes and order, as shown below. You may rename them, but append new colors only to the end of the list. On C5/C5 Pro, filament colors are stored by palette index. If you previously changed the color order, restore it and select the filament colors again for all extruders.
+
+The native firmware supports only the first 24 colors. When starting with the native screen enabled, assigned custom colors are replaced with the stock black (`161616`, index 23).
+
 **Example:**
 ```json
 {
    "ffffff": "white",
-   "fffff1": "_transparent",
    "fef043": "bright yellow",
    "dcf478": "light green",
    "0acc38": "green",
@@ -362,11 +383,39 @@ For the color name to be displayed, the color name must start with an underscore
    "af7836": "terracotta",
    "898989": "gray",
    "bcbcbc": "light gray",
-   "161616": "black"
+   "161616": "black",
+   "fffff1": "_transparent"
 }
 ```
 
 The label `_transparent` will be displayed on the buttons.
+
+---
+
+## Extruder dock calibration
+
+> Works only **without the native screen** (`display_off` mode), while idle.
+
+`CALIBRATE_DOCK` determines the X and Y coordinates of the selected extruder's dock. Use this macro if an extruder is difficult to pick up or park, for example after repairing the tool-changing mechanism. This is not nozzle offset calibration (`CALIBRATE_EXTRUDERS`).
+
+**How to run:**
+
+1. Lower the bed, clear the carriage's travel area, turn off all nozzle heaters and let the nozzles cool below 50 °C. The carriage must be empty and all four extruders must be parked.
+2. Run `CALIBRATE_DOCK` from the calibration menu or the Fluidd/Mainsail console. Select T0, T1, T2 or T3.
+3. Once the motors are disabled, manually move the carriage fully onto the selected extruder without excessive force.
+4. Remove your hands from the printer and click Start. Do not touch the carriage during automatic measurement.
+5. The printer picks up the extruder, measures its X and Y positions, returns it to its dock and saves the coordinates automatically. The result dialog shows the old and new values and the difference in millimeters.
+6. Click Close or Next to select another extruder.
+
+Before automatic measurement begins, you can cancel the procedure with Cancel. If the carriage remains at a dock, do not start a print until you have made sure all tools are parked and the carriage is empty.
+
+You can select a tool directly with the `T` parameter (0–3); manual positioning and confirmation are still required:
+
+```
+CALIBRATE_DOCK T=0
+```
+
+The automatic part takes about 30 seconds per extruder. You do not need to calibrate all four in succession.
 
 ---
 
@@ -521,7 +570,7 @@ T_INFO
 
 **How to read:**
 
-- `home` — the extruder is in its place (in the parking pocket).
+- `home` — the extruder is in its place (in the dock, or parking pocket).
 - `HEAD` — the extruder is installed on the print head.
 - `?` — undefined state (sensors did not trigger).
 - `ERROR (both)` — error: the extruder is both home and on the head (sensor desync).
@@ -610,22 +659,28 @@ Starting with factory firmware 1.9.9, this setting significantly speeds up print
 
 ---
 
-## Disabling fast head return and preheating
+## virtual_sdcard settings
 
-Add to `mod_data/user.cfg`:
+Options for C5/C5 Pro with or without the native screen.
+
+| Option | Z-Mod default | `False` | `True` |
+| --- | --- | --- | --- |
+| `enable_speed_return` | `False` | The head returns to the model after picking up the hotend along the path and at the speed set by the slicer. | Returns at 600 mm/s along a path chosen by the firmware. Collisions with the edges of the prime tower are possible. |
+| `enable_preheat` | `False` | Disables predictive G-code scanning, reducing CPU and disk load. OrcaSlicer calculates preheating more accurately. | Enables built-in predictive nozzle preheating when more than two nozzles are used within a short time. The printer cannot heat more than two nozzles simultaneously. |
+| `ignore_fan_when_chamberHeat` | `True` | Exhaust fan commands from the print file run as usual. | When `M141` or `M191` with a temperature above zero is executed from the print file, the exhaust fan is turned off and subsequent `M106 P3` commands from the file are ignored until `M141 S0` or `M191 S0`. |
+
+The exhaust fan blocking state is preserved during a pause and reset when a new file is loaded. Manual exhaust fan control and control of other fans are not blocked.
+
+To change the options, add the required lines to `mod_data/user.cfg`. For example, to disable all three functions:
 
 ```
 [virtual_sdcard]
 enable_speed_return: False
 enable_preheat: False
+ignore_fan_when_chamberHeat: False
 ```
 
-- **enable_speed_return**:
-    - `enable_speed_return: False` — the head returns to the model from the hotend pickup area at the speed and along the trajectory set in the slicer.
-    - `enable_speed_return: True` — the head returns to the model from the hotend pickup area at 600 mm/s along a trajectory chosen by the printer firmware (collisions with the edges of the prime tower are possible).
-- **enable_preheat**:
-    - `enable_preheat: False` — disables predictive background scanning of the G-code file during printing, unloading the CPU and disk. Predictive heating is calculated more accurately on the OrcaSlicer side.
-    - `enable_preheat: True` — uses predictive background scanning of the G-code file to preheat the next nozzle. Speeds up heating when more than two nozzles are used within a short time, since the printer cannot heat more than two nozzles simultaneously.
+If the `[virtual_sdcard]` section already exists in this file, add the options to the existing section. Save the file and restart Klipper after printing has finished.
 
 ---
 

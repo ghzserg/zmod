@@ -114,9 +114,13 @@
 
 18. [OrcaSlicer einrichten](/de/Recommendations/#senden-sie-dateien-zum-drucken-über-octoklipper)
 
+    Alternativ können Sie mit dem [Z-Mod Printer Agent](OrcaSlicer.md) Druckaufträge senden und den Drucker direkt in OrcaSlicer steuern.
+
     [Fertige Profile](https://github.com/ghzserg/zmod_preprocess/tree/main/profiles/)
 
-    Der gesamte Startcode muss durch diesen ersetzt werden:
+    In OrcaSlicer kann der [Z-Mod Printer Agent](OrcaSlicer.md) den [G-Code automatisch konfigurieren](OrcaSlicer.md#automatische-g-code-konfiguration), statt ihn manuell zu bearbeiten.
+
+    **Universeller Start-G-Code für alle unterstützten Drucker (mit und ohne nativen Bildschirm).** Ersetzen Sie den gesamten bisherigen Start-G-Code durch folgenden Code:
 
     ```
     START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
@@ -139,6 +143,15 @@
     ```SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}```
 
     <img width="449" height="153" alt="image" src="../../images/705fb49e-2c6b-451b-9b99-9d8d1f0e80f8.png" />
+
+    <a id="orca-file-header-gcode"></a>Für eine schnellere KAMP-Berechnung öffnen Sie in OrcaSlicer die Druckereinstellungen und wählen Sie **Maschinen G-Code** → **Datei Header G-Code**. Ersetzen Sie den Inhalt des Feldes durch diese beiden Zeilen.
+
+    ```gcode
+    ; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s
+    ; ZMOD_BOUNDS {first_layer_print_min[0]} {first_layer_print_min[1]} {first_layer_print_max[0]} {first_layer_print_max[1]}
+    ```
+
+    Speichern Sie das Druckerprofil und slicen Sie das Modell erneut. OrcaSlicer setzt die Koordinaten der ersten Schicht ein.
 
     Wechseln Sie auf das Protokoll „Octo/Klipper“:
 

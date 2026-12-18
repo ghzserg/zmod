@@ -28,6 +28,12 @@ Parameters:
 Measures the distance between the nozzle and bed screws, provides adjustment instructions, saves temperatures to avoid reheating, and waits for user confirmation. Users must manually reset temperatures after completion.
 
 ---
+### CALIBRATE_DOCK
+
+Extruder dock calibration for Creator 5 / Creator 5 Pro (without the native screen). [CALIBRATE_DOCK](C5PRO.md#extruder-dock-calibration).
+
+---
+
 ### LOAD_CELL_TARE
 
 Reset load cell weight. Used during bed calibration.

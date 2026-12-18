@@ -28,6 +28,12 @@ Der Drucker misst den Abstand zwischen Düse und Bettschrauben, gibt Einstellhin
 
 ---
 
+### CALIBRATE_DOCK
+
+Kalibrierung der Extruder-Parkpositionen für Creator 5 / Creator 5 Pro (ohne nativen Bildschirm). [CALIBRATE_DOCK](C5PRO.md#kalibrierung-der-extruder-parkpositionen).
+
+---
+
 ### LOAD_CELL_TARE
 
 Gewicht der Wägezellen zurücksetzen. Wird während der Bettkalibrierung aufgerufen.
