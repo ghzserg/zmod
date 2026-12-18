@@ -60,19 +60,18 @@
 #### Hlavní novinky
 
 * **Přidán [Spaghetti](Plugin.md#spaghetti) – lokální detekce vad tisku s automatickou pauzou a výběrem Standard/Light (nejméně 200 MiB RAM).**
-* **Přidána dokumentace experimentálního [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: odesílání tisku, přiřazení filamentů a ovládání tiskárny.**
-* **Rozšířen příkaz [CANCEL](Main.md#cancel) na novém Klipperu: okamžité vypnutí ohřevů, zrušení čekání na teplotu, přípravy tisku, tisku a měření mapy podložky. Tlačítka pro zrušení ve Fluidd, Mainsail a GuppyScreen používají nový mechanismus.**
+* **Vytvořen experimentální [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code), [odesílání tisku a přiřazení filamentů](OrcaSlicer.md#tisk), [ovládání tiskárny](OrcaSlicer.md#ovládání-tiskárny).**
+* **Přidán příkaz [CANCEL](Main.md#cancel) na novém Klipperu: okamžité vypnutí ohřevů, zrušení čekání na teplotu, přípravy tisku, tisku a měření mapy podložky. Tlačítka pro zrušení ve Fluidd, Mainsail a GuppyScreen používají nový mechanismus.**
 * **Přepracováno obnovení tisku po výpadku napájení (`ZRESTORE`), včetně obnovení nástroje a výšky.**
 * **Rychlejší kontrola MD5 pro G-code a 3MF, při zapnuté kontrole i při opakovaném tisku rozbalených úloh 3MF.**
 * **Rychlý KAMP načítá hranice první vrstvy z metadat 3MF nebo z řádku `ZMOD_BOUNDS` v hlavičce G-code bez procházení celého souboru.**
 * **C5 / C5 Pro: Experimentální [rozšíření eMMC](System.md#expand_emmc) od 10 GB (`EXPAND_EMMC`).**
 * **C5 / C5 Pro: Přidána kalibrace parkovacích poloh extruderů (`CALIBRATE_DOCK`), dostupná také na kartě Tune v GuppyScreen.**
+* **AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).**
 
 #### Z-Mod
 
 * Podpora původního firmwaru 2.0.2 (C5 / C5 Pro).
-* Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
-* Spaghetti se po aktualizaci přes Fluidd automaticky restartuje, pokud neprobíhá tisk ani není pozastavený.
 * Opraveno spuštění přehrávání MIDI na tiskárnách s neplatným odkazem na knihovnu.
 * AD5X / C5 / C5 Pro: Opravena výška tónů při přehrávání MIDI.
 * Opravena chyba při spuštění Klipperu způsobená zbylým odkazem na konfiguraci po přerušeném odebrání pluginu.
@@ -86,9 +85,9 @@
 * Po úvodní přípravě probíhají delší kroky spuštění tisku na pozadí. Čekající spuštění lze zrušit.
 * Již rozbalenou úlohu 3MF lze spustit i pokud místní služba Moonraker odmítne spojení.
 * Pluginy mohou při zrušení tisku spustit akce před zaparkováním pomocí háčku `_BEFORE_CANCEL_PRINT`.
-* AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
 * C5 / C5 Pro: Vlastní barvy palety jsou dostupné při vypnuté původní obrazovce a již nebrání jejímu spuštění.
 * C5 / C5 Pro: Po neúspěšném nasazení nástroje se při obnovení tisku obnoví aktivní objekt.
+* Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
 
 #### Klipper
 
