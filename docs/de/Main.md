@@ -236,7 +236,7 @@ Bei Druckern mit dem serienmäßigen Klipper ist ein Wechsel zum neuen Klipper e
 - AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
 - C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` und Drucker neu starten.
 
-Auf dem serienmäßigen Klipper zeigt der Befehl Hinweise zum Wechsel an. Der Abbruch während eines IFS-Filamentwechsels beim AD5X mit nativem Bildschirm wurde nicht überprüft.
+Auf dem serienmäßigen Klipper zeigt der Befehl Hinweise zum Wechsel an.
 
 ---
 

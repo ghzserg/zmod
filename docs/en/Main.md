@@ -213,7 +213,7 @@ To use the command on printers running stock Klipper, switch to the new Klipper:
 - AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
 - C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` and reboot the printer.
 
-On stock Klipper, the command displays upgrade instructions. Cancellation during an IFS filament change on AD5X with the native screen has not been verified.
+On stock Klipper, the command displays upgrade instructions.
 
 ---
 ### CLEAR_NOZZLE

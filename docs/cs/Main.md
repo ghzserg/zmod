@@ -213,7 +213,7 @@ U tiskáren s původním Klipperem je nutné přejít na nový Klipper:
 - AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
 - C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` a restart tiskárny.
 
-Na původním Klipperu příkaz zobrazí pokyny k přechodu. Zrušení během výměny filamentu IFS na AD5X s nativní obrazovkou nebylo ověřeno.
+Na původním Klipperu příkaz zobrazí pokyny k přechodu.
 
 ---
 ### CLEAR_NOZZLE
