@@ -206,9 +206,9 @@ Zruší aktuální operaci. Příkaz bez parametrů zadejte do konzole Fluidd ne
 
 Běžná makra, kalibrace PID a kalibrace input shaperu se násilně nepřerušují. CANCEL není nouzové zastavení.
 
-Je podporován na novém Klipperu s nativní obrazovkou i bez ní. Tlačítko pro zrušení tisku ve Fluidd, Mainsail a GuppyScreen na novém Klipperu také používá CANCEL.
+Funguje na novém Klipperu s nativní obrazovkou i bez ní. Tlačítka pro zrušení tisku ve Fluidd, Mainsail a GuppyScreen také používají CANCEL.
 
-U tiskáren s původním Klipperem je nutné přejít na nový Klipper:
+Pro přechod z původního Klipperu:
 
 - AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
 - C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` a restart tiskárny.

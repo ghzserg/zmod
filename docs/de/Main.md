@@ -229,9 +229,9 @@ Den aktuellen Vorgang abbrechen. Den Befehl ohne Parameter in der Konsole von Fl
 
 Normale Makros, PID-Kalibrierung und Input-Shaper-Kalibrierung werden nicht zwangsweise unterbrochen. CANCEL ist kein Not-Aus.
 
-Wird mit und ohne nativen Bildschirm auf dem neuen Klipper unterstützt. Die Schaltfläche zum Druckabbruch in Fluidd, Mainsail und GuppyScreen verwendet auf dem neuen Klipper ebenfalls CANCEL.
+Funktioniert auf dem neuen Klipper mit und ohne nativen Bildschirm. Die Schaltflächen zum Druckabbruch in Fluidd, Mainsail und GuppyScreen verwenden ebenfalls CANCEL.
 
-Bei Druckern mit dem serienmäßigen Klipper ist ein Wechsel zum neuen Klipper erforderlich:
+Zum Wechsel vom serienmäßigen Klipper:
 
 - AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
 - C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` und Drucker neu starten.

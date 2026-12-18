@@ -206,9 +206,9 @@ Cancel the current operation. Enter the command without parameters in the Fluidd
 
 Ordinary macros, PID calibration and input shaper calibration are not forcibly interrupted. CANCEL is not an emergency stop.
 
-Supported with and without the native screen on the new Klipper. The print cancellation button in Fluidd, Mainsail and GuppyScreen also uses CANCEL on the new Klipper.
+Works on the new Klipper with and without the native screen. The print cancellation buttons in Fluidd, Mainsail and GuppyScreen also use CANCEL.
 
-To use the command on printers running stock Klipper, switch to the new Klipper:
+To switch from stock Klipper:
 
 - AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
 - C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` and reboot the printer.
