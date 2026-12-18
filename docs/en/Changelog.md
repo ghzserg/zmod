@@ -55,19 +55,26 @@
 ## Version History
 
 ### Version 1.7.8
+18.12.2026
+
+#### Highlights
+
+* **Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause and Standard/Light selection (at least 200 MiB RAM).**
+* **Documented the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: print submission, filament mapping and printer control.**
+* **Extended [CANCEL](Main.md#cancel) on the new Klipper: immediate heater shutdown, cancellation of temperature waits, print preparation, printing and bed mesh calibration. The cancel buttons in Fluidd, Mainsail and GuppyScreen use the new mechanism.**
+* **Reworked power-loss print recovery (`ZRESTORE`), including tool and height restoration.**
+* **Faster MD5 verification for G-code and 3MF, including reprints of extracted 3MF jobs when verification is enabled.**
+* **Fast KAMP reads first-layer bounds from 3MF metadata or the `ZMOD_BOUNDS` G-code header without scanning the entire file.**
+* **C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).**
+* **C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`), also available from the Tune tab in GuppyScreen.**
 
 #### Z-Mod
 
 * Support for stock firmware 2.0.2 (C5 / C5 Pro).
-* Extended [CANCEL](Main.md#cancel) on the new Klipper: immediate heater shutdown, cancellation of temperature waits, print preparation, printing and bed mesh calibration. The cancel buttons in Fluidd, Mainsail and GuppyScreen use the new mechanism.
-* C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).
-* C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`), also available from the Tune tab in GuppyScreen.
 * Removed `SKIP_LEVELING` from `START_PRINT`.
-* Added [Spaghetti](Plugin.md#spaghetti) — local print failure detection with automatic pause and Standard/Light selection (at least 200 MiB RAM).
 * Spaghetti restarts automatically after an update through Fluidd when no print is running or paused.
 * Fixed MIDI playback failing to start on printers with a broken library link.
 * AD5X / C5 / C5 Pro: Fixed incorrect note pitches during MIDI playback.
-* Fast KAMP reads first-layer bounds from 3MF metadata or the `ZMOD_BOUNDS` G-code header without scanning the entire file.
 * Fixed a Klipper startup error caused by a stale configuration reference after interrupted plugin removal.
 * AD5M / AD5M Pro / AD5X: Z-offset adjusted from Z-Mod during printing is saved to the native screen when [LOAD_ZOFFSET=1](Global.md#load_zoffset), LAN mode is enabled, and the temporary automatic offset correction is zero.
 * Fixed USB camera capture format selection when using uStreamer.
@@ -81,7 +88,6 @@
 * Plugins can run actions before parking on print cancellation through the `_BEFORE_CANCEL_PRINT` hook.
 * AD5X: Added a [purge volume test for color changes](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
 * C5 / C5 Pro: Custom palette colors are available with the stock screen disabled and no longer prevent the stock screen from starting.
-* MD5 verification reads the file again each time. When enabled, it also checks G-code when reprinting an extracted 3MF job.
 * C5 / C5 Pro: The active object is restored when resuming after a failed tool pickup.
 
 #### Klipper
@@ -114,8 +120,10 @@
 #### Fluidd
 
 * The AFC panel displays the colors of multicolor filament from Spoolman.
-* Fixed interface recovery after a Klipper restart.
+* Fixed interface recovery after a Klipper restart ([#2081](https://github.com/fluidd-core/fluidd/pull/2081)).
 * CPU load is calculated using the actual interval between Klipper samples.
+* Fixed component recovery when updates are disabled ([#2089](https://github.com/fluidd-core/fluidd/pull/2089)).
+* Fixed cancellation of AFC spool selection ([#2090](https://github.com/fluidd-core/fluidd/pull/2090)).
 
 #### Mainsail
 
@@ -124,7 +132,6 @@
 
 #### OrcaSlicer
 
-* Documented the experimental [Z-Mod Printer Agent](OrcaSlicer.md) for OrcaSlicer: print submission, filament mapping and printer control.
 * Fixed the “Plugin Not Identified” warning when saving a project with Z-Mod Printer Agent in OrcaSlicer 2.6.
 * `Configure Z-Mod G-code` applies the printer profile’s G-code settings and enables 3MF sending after confirmation.
 * When sending G-code or 3MF, Z-Mod Printer Agent adds missing color data and MD5 checksums.
@@ -133,6 +140,8 @@
 * AD5X / C5 / C5 Pro: Change the material and color of physical slots from OrcaSlicer for spools without a Spoolman assignment.
 
 * In official OrcaSlicer 2.6.0: full first-layer bounds in 3MF metadata, including supports, skirt, brim and wipe tower, for KAMP and nozzle cleaning without the plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+* Fixed first-layer bounds for grouped objects ([#17885](https://github.com/OrcaSlicer/OrcaSlicer/pull/17885)).
+* Support for upload directories in printer agent dialogs ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
 * Fixed filament mapping dialog for agents with a single logical extruder ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
 * The built-in Moonraker agent starts prints via `/printer/print/start`, including printer-side 3MF preparation ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 * Current chamber temperature on C5 / C5 Pro and hiding the external spool on C5 / C5 Pro and AD5X with IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
