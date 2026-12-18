@@ -59,6 +59,7 @@
 #### Z-Mod
 
 * Support for stock firmware 2.0.2 (C5 / C5 Pro).
+* Extended [CANCEL](Main.md#cancel) on the new Klipper: immediate heater shutdown, cancellation of temperature waits, print preparation, printing and bed mesh calibration. The cancel buttons in Fluidd, Mainsail and GuppyScreen use the new mechanism.
 * C5 / C5 Pro: Experimental [eMMC expansion](System.md#expand_emmc) from 10 GB (`EXPAND_EMMC`).
 * C5 / C5 Pro: Added extruder dock calibration (`CALIBRATE_DOCK`), also available from the Tune tab in GuppyScreen.
 * Removed `SKIP_LEVELING` from `START_PRINT`.

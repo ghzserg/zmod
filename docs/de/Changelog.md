@@ -60,6 +60,7 @@
 	#### Z-Mod
 
 	* Unterstützung für die Original-Firmware 2.0.2 (C5 / C5 Pro).
+	* [CANCEL](Main.md#cancel) auf dem neuen Klipper erweitert: sofortiges Abschalten der Heizungen, Abbruch von Temperaturwartezeiten, Druckvorbereitung, Druck und Druckbettvermessung. Die Abbruchschaltflächen in Fluidd, Mainsail und GuppyScreen nutzen den neuen Mechanismus.
 	* C5 / C5 Pro: Experimentelle [eMMC-Erweiterung](System.md#expand_emmc) ab 10 GB (`EXPAND_EMMC`).
 	* C5 / C5 Pro: Kalibrierung der Extruder-Parkpositionen hinzugefügt (`CALIBRATE_DOCK`), auch im Tab „Tune“ in GuppyScreen verfügbar.
 	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.

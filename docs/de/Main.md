@@ -221,7 +221,22 @@ gcode:
 
 ### CANCEL
 
-Druck abbrechen
+Den aktuellen Vorgang abbrechen. Den Befehl ohne Parameter in der Konsole von Fluidd oder Mainsail eingeben.
+
+- Schaltet alle Heizungen sofort aus, ohne auf das Ende des aktuellen Befehls zu warten.
+- Unterbricht das Warten auf Temperaturen, die Druckvorbereitung und den Druck (auch bei pausiertem Druck).
+- Bricht die Druckbettvermessung nach dem sicheren Anheben der Düse ab. Ein unvollständiges Mesh wird nicht gespeichert.
+
+Normale Makros, PID-Kalibrierung und Input-Shaper-Kalibrierung werden nicht zwangsweise unterbrochen. CANCEL ist kein Not-Aus.
+
+Funktioniert auf dem neuen Klipper mit und ohne nativen Bildschirm. Die Schaltflächen zum Druckabbruch in Fluidd, Mainsail und GuppyScreen verwenden ebenfalls CANCEL.
+
+Zum Wechsel vom serienmäßigen Klipper:
+
+- AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
+- C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` und Drucker neu starten.
+
+Auf dem serienmäßigen Klipper zeigt der Befehl Hinweise zum Wechsel an.
 
 ---
 

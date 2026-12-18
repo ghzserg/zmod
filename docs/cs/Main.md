@@ -198,7 +198,22 @@ gcode:
 ---
 ### CANCEL
 
-Zruší aktuální tisk.
+Zruší aktuální operaci. Příkaz bez parametrů zadejte do konzole Fluidd nebo Mainsail.
+
+- Okamžitě vypne všechny ohřevy, aniž by čekal na dokončení aktuálního příkazu.
+- Přeruší čekání na teplotu, přípravu tisku a tisk (včetně pozastaveného tisku).
+- Přeruší měření mapy podložky po bezpečném zvednutí trysky. Nedokončená mapa se neuloží.
+
+Běžná makra, kalibrace PID a kalibrace input shaperu se násilně nepřerušují. CANCEL není nouzové zastavení.
+
+Funguje na novém Klipperu s nativní obrazovkou i bez ní. Tlačítka pro zrušení tisku ve Fluidd, Mainsail a GuppyScreen také používají CANCEL.
+
+Pro přechod z původního Klipperu:
+
+- AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
+- C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` a restart tiskárny.
+
+Na původním Klipperu příkaz zobrazí pokyny k přechodu.
 
 ---
 ### CLEAR_NOZZLE
