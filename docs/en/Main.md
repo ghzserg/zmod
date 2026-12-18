@@ -198,7 +198,22 @@ gcode:
 ---
 ### CANCEL
 
-Cancel the current print.
+Cancel the current operation. Enter the command without parameters in the Fluidd or Mainsail console.
+
+- Immediately turns off all heaters without waiting for the current command to finish.
+- Interrupts temperature waits, print preparation and printing (including paused prints).
+- Interrupts bed mesh calibration after the nozzle is safely lifted. An incomplete mesh is not saved.
+
+Ordinary macros, PID calibration and input shaper calibration are not forcibly interrupted. CANCEL is not an emergency stop.
+
+Supported with and without the native screen on the new Klipper. The print cancellation button in Fluidd, Mainsail and GuppyScreen also uses CANCEL on the new Klipper.
+
+To use the command on printers running stock Klipper, switch to the new Klipper:
+
+- AD5M / AD5M Pro / AD5X: `UPDATE_MCU FORCE=new`.
+- C5 / C5 Pro: `SAVE_ZMOD_DATA KLIPPER_C5=1` and reboot the printer.
+
+On stock Klipper, the command displays upgrade instructions. Cancellation during an IFS filament change on AD5X with the native screen has not been verified.
 
 ---
 ### CLEAR_NOZZLE
