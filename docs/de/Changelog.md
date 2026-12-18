@@ -56,19 +56,25 @@
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8
+	18.12.2026
+
+	#### Highlights
+
+	* **[Spaghetti](Plugin.md#spaghetti) hinzugefügt – lokale Druckfehlererkennung mit automatischer Pause und Standard/Light-Auswahl (mindestens 200 MiB RAM).**
+	* **Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer erstellt: [automatische G-Code-Konfiguration](OrcaSlicer.md#automatische-g-code-konfiguration), [Druckaufträge und Filamentzuordnung](OrcaSlicer.md#drucken), [Druckersteuerung](OrcaSlicer.md#druckersteuerung).**
+	* **[CANCEL](Main.md#cancel) auf dem neuen Klipper hinzugefügt: sofortiges Abschalten der Heizungen, Abbruch von Temperaturwartezeiten, Druckvorbereitung, Druck und Druckbettvermessung. Die Abbruchschaltflächen in Fluidd, Mainsail und GuppyScreen nutzen den neuen Mechanismus.**
+	* **Druckwiederherstellung nach Stromausfall (`ZRESTORE`) einschließlich Werkzeug und Höhe überarbeitet.**
+	* **Schnellere MD5-Prüfung für G-Code und 3MF, bei aktivierter Prüfung auch beim erneuten Druck entpackter 3MF-Aufträge.**
+	* **Schnelles KAMP liest die Grenzen der ersten Schicht aus den 3MF-Metadaten oder aus `ZMOD_BOUNDS` im G-Code-Header, ohne die gesamte Datei zu durchsuchen.**
+	* **C5 / C5 Pro: Experimentelle [eMMC-Erweiterung](System.md#expand_emmc) ab 10 GB (`EXPAND_EMMC`).**
+	* **C5 / C5 Pro: Kalibrierung der Extruder-Parkpositionen hinzugefügt (`CALIBRATE_DOCK`), auch im Tab „Tune“ in GuppyScreen verfügbar.**
+	* **AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).**
 
 	#### Z-Mod
 
 	* Unterstützung für die Original-Firmware 2.0.2 (C5 / C5 Pro).
-	* [CANCEL](Main.md#cancel) auf dem neuen Klipper erweitert: sofortiges Abschalten der Heizungen, Abbruch von Temperaturwartezeiten, Druckvorbereitung, Druck und Druckbettvermessung. Die Abbruchschaltflächen in Fluidd, Mainsail und GuppyScreen nutzen den neuen Mechanismus.
-	* C5 / C5 Pro: Experimentelle [eMMC-Erweiterung](System.md#expand_emmc) ab 10 GB (`EXPAND_EMMC`).
-	* C5 / C5 Pro: Kalibrierung der Extruder-Parkpositionen hinzugefügt (`CALIBRATE_DOCK`), auch im Tab „Tune“ in GuppyScreen verfügbar.
-	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
-	* [Spaghetti](Plugin.md#spaghetti) hinzugefügt – lokale Druckfehlererkennung mit automatischer Pause und Standard/Light-Auswahl (mindestens 200 MiB RAM).
-	* Spaghetti startet nach einem Update über Fluidd automatisch neu, wenn kein Druck läuft oder pausiert ist.
 	* MIDI-Wiedergabe startet wieder auf Druckern mit einer defekten Bibliotheksverknüpfung.
 	* AD5X / C5 / C5 Pro: Falsche Tonhöhen bei der MIDI-Wiedergabe korrigiert.
-	* Schnelles KAMP liest die Grenzen der ersten Schicht aus den 3MF-Metadaten oder aus `ZMOD_BOUNDS` im G-Code-Header, ohne die gesamte Datei zu durchsuchen.
 	* Klipper-Startfehler durch einen verbliebenen Konfigurationsverweis nach unterbrochener Plugin-Entfernung behoben.
 	* AD5M / AD5M Pro / AD5X: Während des Drucks in Z-Mod geänderter Z-Offset wird bei [LOAD_ZOFFSET=1](Global.md#load_zoffset), aktiviertem LAN-Modus und einer temporären automatischen Offset-Korrektur von null auf dem nativen Bildschirm gespeichert.
 	* Auswahl des Aufnahmeformats für USB-Kameras mit uStreamer korrigiert.
@@ -80,10 +86,9 @@
 	* Nach der ersten Vorbereitung laufen längere Schritte des Druckstarts im Hintergrund. Ein ausstehender Start lässt sich abbrechen.
 	* Ein bereits entpackter 3MF-Druckauftrag kann auch bei einer vom lokalen Moonraker abgelehnten Verbindung gestartet werden.
 	* Plugins können beim Druckabbruch über den Hook `_BEFORE_CANCEL_PRINT` Aktionen vor dem Parken ausführen.
-	* AD5X: [Spülvolumentest für Farbwechsel](AD5X.md#ifs_purge_test) hinzugefügt (`IFS_PURGE_TEST`).
 	* C5 / C5 Pro: Zusätzliche Palettenfarben sind bei deaktiviertem Originalbildschirm verfügbar und verhindern dessen Start nicht mehr.
-	* Die MD5-Prüfung liest die Datei jedes Mal neu. Ist sie aktiviert, prüft sie auch den G-Code beim erneuten Druck eines entpackten 3MF-Auftrags.
 	* C5 / C5 Pro: Beim Fortsetzen nach einer fehlgeschlagenen Werkzeugaufnahme wird das aktive Objekt wiederhergestellt.
+	* Parameter `SKIP_LEVELING` aus `START_PRINT` entfernt.
 
 	#### Klipper
 
@@ -115,8 +120,10 @@
 	#### Fluidd
 
 	* Das AFC-Panel zeigt die Farben mehrfarbiger Filamente aus Spoolman an.
-	* Wiederherstellung der Oberfläche nach einem Klipper-Neustart korrigiert.
+	* Wiederherstellung der Oberfläche nach einem Klipper-Neustart korrigiert ([#2081](https://github.com/fluidd-core/fluidd/pull/2081)).
 	* Die CPU-Auslastung wird anhand des tatsächlichen Abstands zwischen den Klipper-Messwerten berechnet.
+	* Wiederherstellung von Komponenten bei deaktivierten Updates korrigiert ([#2089](https://github.com/fluidd-core/fluidd/pull/2089)).
+	* Abbruch der AFC-Spulenauswahl korrigiert ([#2090](https://github.com/fluidd-core/fluidd/pull/2090)).
 
 	#### Mainsail
 
@@ -125,7 +132,6 @@
 
 	#### OrcaSlicer
 
-	* Experimenteller [Z-Mod Printer Agent](OrcaSlicer.md) für OrcaSlicer dokumentiert: Druckaufträge, Filamentzuordnung und Druckersteuerung.
 	* Die Warnung „Plugin Not Identified“ beim Speichern eines Projekts mit Z-Mod Printer Agent in OrcaSlicer 2.6 wurde behoben.
 	* `Configure Z-Mod G-code` richtet den G-Code im Druckerprofil ein und aktiviert nach Bestätigung das Senden von 3MF-Dateien.
 	* Beim Senden von G-Code oder 3MF ergänzt Z-Mod Printer Agent fehlende Farbdaten und MD5-Prüfsummen.
@@ -134,6 +140,8 @@
 	* AD5X / C5 / C5 Pro: Material und Farbe physischer Slots lassen sich in OrcaSlicer ändern, wenn keine Spoolman-Rolle zugeordnet ist.
 
 	* In der offiziellen OrcaSlicer-Version 2.6.0: vollständige Grenzen der ersten Schicht einschließlich Stützen, Skirt, Brim und Reinigungsturm in 3MF-Metadaten für KAMP und Düsenreinigung ohne Plugin ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+	* Grenzen der ersten Schicht für gruppierte Objekte korrigiert ([#17885](https://github.com/OrcaSlicer/OrcaSlicer/pull/17885)).
+	* Upload-Verzeichnisse in Agenten-Dialogen unterstützt ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
 	* Dialog zur Filamentzuordnung für Agenten mit einem logischen Extruder korrigiert ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
 	* Der integrierte Moonraker-Agent startet Drucke über `/printer/print/start`, einschließlich der 3MF-Vorbereitung auf dem Drucker ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 	* Aktuelle Bauraumtemperatur bei C5 / C5 Pro und Ausblenden der externen Spule bei C5 / C5 Pro und AD5X mit IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).

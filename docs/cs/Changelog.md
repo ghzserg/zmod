@@ -55,19 +55,25 @@
 ## Historie verzí
 
 ### Verze 1.7.8
+18.12.2026
+
+#### Hlavní novinky
+
+* **Přidán [Spaghetti](Plugin.md#spaghetti) – lokální detekce vad tisku s automatickou pauzou a výběrem Standard/Light (nejméně 200 MiB RAM).**
+* **Vytvořen experimentální [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: [automatické nastavení G-code](OrcaSlicer.md#automatické-nastavení-g-code), [odesílání tisku a přiřazení filamentů](OrcaSlicer.md#tisk), [ovládání tiskárny](OrcaSlicer.md#ovládání-tiskárny).**
+* **Přidán příkaz [CANCEL](Main.md#cancel) na novém Klipperu: okamžité vypnutí ohřevů, zrušení čekání na teplotu, přípravy tisku, tisku a měření mapy podložky. Tlačítka pro zrušení ve Fluidd, Mainsail a GuppyScreen používají nový mechanismus.**
+* **Přepracováno obnovení tisku po výpadku napájení (`ZRESTORE`), včetně obnovení nástroje a výšky.**
+* **Rychlejší kontrola MD5 pro G-code a 3MF, při zapnuté kontrole i při opakovaném tisku rozbalených úloh 3MF.**
+* **Rychlý KAMP načítá hranice první vrstvy z metadat 3MF nebo z řádku `ZMOD_BOUNDS` v hlavičce G-code bez procházení celého souboru.**
+* **C5 / C5 Pro: Experimentální [rozšíření eMMC](System.md#expand_emmc) od 10 GB (`EXPAND_EMMC`).**
+* **C5 / C5 Pro: Přidána kalibrace parkovacích poloh extruderů (`CALIBRATE_DOCK`), dostupná také na kartě Tune v GuppyScreen.**
+* **AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).**
 
 #### Z-Mod
 
 * Podpora původního firmwaru 2.0.2 (C5 / C5 Pro).
-* Rozšířen příkaz [CANCEL](Main.md#cancel) na novém Klipperu: okamžité vypnutí ohřevů, zrušení čekání na teplotu, přípravy tisku, tisku a měření mapy podložky. Tlačítka pro zrušení ve Fluidd, Mainsail a GuppyScreen používají nový mechanismus.
-* C5 / C5 Pro: Experimentální [rozšíření eMMC](System.md#expand_emmc) od 10 GB (`EXPAND_EMMC`).
-* C5 / C5 Pro: Přidána kalibrace parkovacích poloh extruderů (`CALIBRATE_DOCK`), dostupná také na kartě Tune v GuppyScreen.
-* Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
-* Přidán [Spaghetti](Plugin.md#spaghetti) – lokální detekce vad tisku s automatickou pauzou a výběrem Standard/Light (nejméně 200 MiB RAM).
-* Spaghetti se po aktualizaci přes Fluidd automaticky restartuje, pokud neprobíhá tisk ani není pozastavený.
 * Opraveno spuštění přehrávání MIDI na tiskárnách s neplatným odkazem na knihovnu.
 * AD5X / C5 / C5 Pro: Opravena výška tónů při přehrávání MIDI.
-* Rychlý KAMP načítá hranice první vrstvy z metadat 3MF nebo z řádku `ZMOD_BOUNDS` v hlavičce G-code bez procházení celého souboru.
 * Opravena chyba při spuštění Klipperu způsobená zbylým odkazem na konfiguraci po přerušeném odebrání pluginu.
 * AD5M / AD5M Pro / AD5X: Z-offset upravený ze Z-Mod během tisku se uloží na nativní obrazovku při [LOAD_ZOFFSET=1](Global.md#load_zoffset), zapnutém režimu LAN a nulové dočasné automatické korekci offsetu.
 * Opraven výběr formátu obrazu USB kamery při použití uStreameru.
@@ -79,10 +85,9 @@
 * Po úvodní přípravě probíhají delší kroky spuštění tisku na pozadí. Čekající spuštění lze zrušit.
 * Již rozbalenou úlohu 3MF lze spustit i pokud místní služba Moonraker odmítne spojení.
 * Pluginy mohou při zrušení tisku spustit akce před zaparkováním pomocí háčku `_BEFORE_CANCEL_PRINT`.
-* AD5X: Přidán [test objemu proplachu při změně barvy](AD5X.md#ifs_purge_test) (`IFS_PURGE_TEST`).
 * C5 / C5 Pro: Vlastní barvy palety jsou dostupné při vypnuté původní obrazovce a již nebrání jejímu spuštění.
-* Kontrola MD5 soubor pokaždé znovu načte. Je-li zapnutá, ověří G-code i při opakovaném tisku rozbalené úlohy 3MF.
 * C5 / C5 Pro: Po neúspěšném nasazení nástroje se při obnovení tisku obnoví aktivní objekt.
+* Odstraněn parametr `SKIP_LEVELING` z `START_PRINT`.
 
 #### Klipper
 
@@ -114,8 +119,10 @@
 #### Fluidd
 
 * Panel AFC zobrazuje barvy vícebarevného filamentu ze Spoolmanu.
-* Opraveno obnovení rozhraní po restartu Klipperu.
+* Opraveno obnovení rozhraní po restartu Klipperu ([#2081](https://github.com/fluidd-core/fluidd/pull/2081)).
 * Vytížení CPU se počítá ze skutečného intervalu mezi měřeními Klipperu.
+* Opraveno obnovení komponent při vypnutých aktualizacích ([#2089](https://github.com/fluidd-core/fluidd/pull/2089)).
+* Opraveno zrušení výběru cívky AFC ([#2090](https://github.com/fluidd-core/fluidd/pull/2090)).
 
 #### Mainsail
 
@@ -124,7 +131,6 @@
 
 #### OrcaSlicer
 
-* Přidána dokumentace experimentálního [Z-Mod Printer Agent](OrcaSlicer.md) pro OrcaSlicer: odesílání tisku, přiřazení filamentů a ovládání tiskárny.
 * Opraveno upozornění „Plugin Not Identified“ při ukládání projektu se Z-Mod Printer Agent v OrcaSliceru 2.6.
 * `Configure Z-Mod G-code` nastaví G-code profilu tiskárny a po potvrzení povolí odesílání souborů 3MF.
 * Při odesílání G-code nebo 3MF doplní Z-Mod Printer Agent chybějící údaje o barvách a kontrolní součty MD5.
@@ -133,6 +139,8 @@
 * AD5X / C5 / C5 Pro: Materiál a barvu fyzických slotů lze měnit z OrcaSliceru, pokud slot nemá přiřazenou cívku ze Spoolmanu.
 
 * V oficiálním OrcaSliceru 2.6.0: úplné hranice první vrstvy v metadatech 3MF včetně podpor, skirtu, brimu a čisticí věže pro KAMP a čištění trysky bez pluginu ([#17719](https://github.com/OrcaSlicer/OrcaSlicer/pull/17719)).
+* Opraveny hranice první vrstvy seskupených objektů ([#17885](https://github.com/OrcaSlicer/OrcaSlicer/pull/17885)).
+* Podpora adresářů pro nahrávání v dialozích agentů ([#18225](https://github.com/OrcaSlicer/OrcaSlicer/pull/18225)).
 * Opraven dialog přiřazení filamentu pro agenty s jedním logickým extruderem ([#18224](https://github.com/OrcaSlicer/OrcaSlicer/pull/18224)).
 * Vestavěný agent Moonraker spouští tisk přes `/printer/print/start`, včetně přípravy 3MF na tiskárně ([#18247](https://github.com/OrcaSlicer/OrcaSlicer/pull/18247)).
 * Aktuální teplota komory u C5 / C5 Pro a skrytí externí cívky u C5 / C5 Pro a AD5X s IFS ([#18248](https://github.com/OrcaSlicer/OrcaSlicer/pull/18248)).
