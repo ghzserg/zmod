@@ -14,3 +14,9 @@ Pokud vyloučený objekt obsahuje mnoho změn rychlosti ventilátoru, starší K
 - Creator 5 / Creator 5 Pro — [jak zapnout Z-Mod Klipper C5](Global.md#klipper_c5): `SAVE_ZMOD_DATA KLIPPER_C5=1`, poté restartujte tiskárnu. Použijte aktuální verzi Klipperu C5 obsahující [opravu](https://github.com/ghzserg/zmod_klipper_c5/pull/31). Firmware MCU není nutné měnit.
 
 Ostatní příčiny [E0011](Global.md#fix_e0011) a [E0017](Global.md#fix_e0017) jsou popsány samostatně.
+
+## Příkaz CANCEL není podporován { #stock-cancel }
+
+**Modely:** AD5M / AD5M Pro, AD5X, Creator 5 / Creator 5 Pro s původním Klipperem. Nezávisle na režimu displeje.
+
+Příkaz [CANCEL](Main.md#cancel) není v původním Klipperu podporován. Pro jeho použití je nutné zapnout Z-Mod Klipper: [Klipper 14 pro AD5M / AD5M Pro / AD5X](System.md#update_mcu) nebo [Z-Mod Klipper C5 pro Creator 5 / Creator 5 Pro](Global.md#klipper_c5).
