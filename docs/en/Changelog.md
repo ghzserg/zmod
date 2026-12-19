@@ -1,6 +1,7 @@
 # Changelog
 
 - [Version History](#version-history)
+    - [Next release](#next-release)
     - [Version 1.7.8](#version-178)
     - [Version 1.7.7](#version-177)
     - [Version 1.7.6](#version-176)
@@ -53,6 +54,12 @@
 ---
 
 ## Version History
+
+### Next release { #next-release }
+
+* Printers running stock Klipper offer to switch to Z-Mod Klipper after initial setup is complete.
+* C5 / C5 Pro: The console correctly reports which Klipper version is in use.
+* Z-Mod Printer Agent correctly identifies printer models from OrcaSlicer’s built-in Flashforge profiles.
 
 ### Version 1.7.8
 18.12.2026
