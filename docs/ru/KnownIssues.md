@@ -14,3 +14,9 @@
 - Creator 5 / Creator 5 Pro — [как включить Klipper Z-Mod C5](Global.md#klipper_c5): `SAVE_ZMOD_DATA KLIPPER_C5=1`, затем перезагрузите принтер. Используйте актуальную версию Klipper C5 с [исправлением](https://github.com/ghzserg/zmod_klipper_c5/pull/31). Прошивку MCU менять не нужно.
 
 Диагностика других причин [E0011](Global.md#fix_e0011) и [E0017](Global.md#fix_e0017) описана отдельно.
+
+## Команда CANCEL не поддерживается { #stock-cancel }
+
+**Модели:** AD5M / AD5M Pro, AD5X, Creator 5 / Creator 5 Pro с родным Klipper. Не зависит от выбора экрана.
+
+Команда [CANCEL](Main.md#cancel) не поддерживается на родном Klipper. Для её работы необходимо включить Klipper Z-Mod: [Klipper 14 для AD5M / AD5M Pro / AD5X](System.md#update_mcu) или [Klipper Z-Mod C5 для Creator 5 / Creator 5 Pro](Global.md#klipper_c5).

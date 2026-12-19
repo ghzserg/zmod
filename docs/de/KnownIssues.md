@@ -14,3 +14,9 @@ Enthält ein ausgeschlossenes Objekt viele Änderungen der Lüftergeschwindigkei
 - Creator 5 / Creator 5 Pro — [Z-Mod Klipper C5 aktivieren](Global.md#klipper_c5): `SAVE_ZMOD_DATA KLIPPER_C5=1`, anschließend den Drucker neu starten. Eine aktuelle Klipper-C5-Version mit der [Korrektur](https://github.com/ghzserg/zmod_klipper_c5/pull/31) verwenden. Die MCU-Firmware muss nicht geändert werden.
 
 Andere Ursachen von [E0011](Global.md#fix_e0011) und [E0017](Global.md#fix_e0017) werden separat beschrieben.
+
+## CANCEL-Befehl wird nicht unterstützt { #stock-cancel }
+
+**Modelle:** AD5M / AD5M Pro, AD5X, Creator 5 / Creator 5 Pro mit originalem Klipper. Unabhängig vom Bildschirmmodus.
+
+Der Befehl [CANCEL](Main.md#cancel) wird vom originalen Klipper nicht unterstützt. Dafür muss Z-Mod Klipper aktiviert werden: [Klipper 14 für AD5M / AD5M Pro / AD5X](System.md#update_mcu) oder [Z-Mod Klipper C5 für Creator 5 / Creator 5 Pro](Global.md#klipper_c5).
