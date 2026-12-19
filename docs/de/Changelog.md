@@ -3,6 +3,7 @@
 ??? note "Änderungsprotokolle"
 
 	- [Versionsgeschichte](#änderungsprotokolle-ausführlich)
+		- [Version 1.7.9](#version-179)
 		- [Version 1.7.8](#version-178)
 		- [Version 1.7.7](#version-177)
 		- [Version 1.7.6](#version-176)
@@ -53,6 +54,13 @@
 		- [Version 0.0.9](#version-009)
 
 ## Änderungsprotokolle ausführlich
+
+??? note "Version 1.7.9"
+	### Version 1.7.9 { #version-179 }
+
+	* Nach der Ersteinrichtung bieten Drucker mit dem originalen Klipper den Wechsel zu Z-Mod Klipper an.
+	* C5 / C5 Pro: Die Konsole zeigt die verwendete Klipper-Version korrekt an.
+	* Z-Mod Printer Agent erkennt die Druckermodelle anhand der integrierten Flashforge-Profile in OrcaSlicer korrekt.
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8
