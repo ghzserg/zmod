@@ -91,9 +91,19 @@ gcode = _SPAGHETTI_DETECTED
 
 `light = 0` wählt Standard (Voreinstellung, auch wenn der Parameter fehlt); `light = 1` wählt Light (ab [v0.1.21](https://github.com/ghzserg/zmod_spaghetti/releases/tag/v0.1.21)). Nur das ausgewählte Modell wird in den Arbeitsspeicher geladen und außerhalb des Druckvorgangs wieder entladen. Schwellenwert, Anzahl aufeinanderfolgender Bilder und Intervall werden für beide Modelle gleich konfiguriert.
 
-Kamerabilder werden nur während des Druckens analysiert, standardmäßig alle 3 Sekunden auf AD5X und Creator 5 / Pro sowie alle 10 Sekunden auf AD5M / Pro. Auf AD5M / Pro wird ein `interval` unter 5 auf 10 gesetzt. Dauert die Analyse länger als das Intervall, wird das nächste Bild direkt danach aufgenommen. Bei jedem Erreichen des Risikoschwellenwerts 0.75 wird ein Bild gespeichert; drei aufeinanderfolgende Bilder ab diesem Schwellenwert lösen eine Druckpause und Benachrichtigungen aus (wenn Benachrichtigungs-Plugins eingerichtet sind). Für Benachrichtigungen ohne Pause setzen Sie `gcode = _SPAGHETTI_DETECTED PAUSE=0`, für reine Protokollierung und Schnappschüsse `gcode =`. Zum Deaktivieren setzen Sie `enable = 0`.
+Kamerabilder werden nur während des Druckens analysiert, standardmäßig alle 3 Sekunden auf AD5X und Creator 5 / Pro sowie alle 10 Sekunden auf AD5M / Pro. Auf AD5M / Pro wird ein `interval` unter 5 auf 10 gesetzt. Dauert die Analyse länger als das Intervall, wird das nächste Bild direkt danach aufgenommen. Bei jedem Erreichen des Risikoschwellenwerts 0.75 wird ein Bild gespeichert; drei aufeinanderfolgende Bilder ab diesem Schwellenwert lösen eine Druckpause und Benachrichtigungen aus (wenn Benachrichtigungs-Plugins eingerichtet sind). Für reine Protokollierung und Schnappschüsse setzen Sie `gcode =`. Der Parameter `PAUSE=0` wird nicht mehr unterstützt.
 
-Speichern Sie die Datei nach Änderungen und starten Sie den Drucker neu. Protokolle (fünf Dateien, Rotation bei 1 MiB) und Alarmbilder (`alerts/`) befinden sich in `mod_data/log/spaghetti/`. Alarmbilder werden nicht automatisch gelöscht. Aktualisieren Sie das Plugin nur außerhalb eines Druckvorgangs und starten Sie den Drucker danach neu.
+Mit Spaghetti v0.1.23 und Z-Mod mit `SPAGHETTI`-Makro erscheint ein Dialog: **OK** schließt ihn; **Bis zum Druckende ignorieren** deaktiviert zusätzlich die Analyse bis zum Abschluss oder Abbruch. Beide lassen den Druck pausiert; verwenden Sie RESUME/CANCEL. Das Ignorieren bleibt bei Pause, Fortsetzung, Reload und vorübergehendem Verbindungsverlust erhalten.
+
+- `SPAGHETTI DO=START` — Starten.
+- `SPAGHETTI DO=STOP` — Stoppen.
+- `SPAGHETTI DO=RESTART` — Neustart (bei Pause erlaubt, beim Drucken verboten).
+- `SPAGHETTI DO=RELOAD` — Konfiguration neu laden oder Dienst starten.
+- `SPAGHETTI DO=IGNORE` — Aktuellen Druck ignorieren.
+
+Speichern Sie die Einstellungen und führen Sie `SPAGHETTI DO=RELOAD` in der Fluidd/Mainsail-Konsole aus. Bei `enable = 0` endet der Prozess; bei `enable = 1` startet ein gestoppter Dienst. Ungültige Einstellungen ersetzen die bisherigen nicht.
+
+Protokolle (fünf Dateien, Rotation bei 1 MiB) und Alarmbilder (`alerts/`) befinden sich in `mod_data/log/spaghetti/`. Alarmbilder werden nicht automatisch gelöscht. Aktualisieren Sie das Plugin nur außerhalb eines Druckvorgangs und starten Sie den Drucker danach neu.
 
 **Modellwahl.** Vorläufige Messungen während des Druckens auf einem AD5M mit 256 MB RAM ergaben für Standard etwa 4,4 s pro Bild und 33,7 MiB PSS, für Light nach dem ersten Bild etwa 2,0 s und 25,3 MiB PSS. Light ist etwa 2,2-mal so schnell und benötigt 25 % weniger Speicher (PSS). Die Messbedingungen waren nicht exakt identisch; für beide Modelle gilt weiterhin ein Minimum von 200 MiB RAM.
 

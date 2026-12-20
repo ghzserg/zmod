@@ -89,9 +89,19 @@ gcode = _SPAGHETTI_DETECTED
 
 `light = 0` selects Standard (default, including when omitted); `light = 1` selects Light (since [v0.1.21](https://github.com/ghzserg/zmod_spaghetti/releases/tag/v0.1.21)). Only the selected model is loaded into memory, and it is unloaded when not printing. Both models use the same configured threshold, consecutive frame count and interval.
 
-Images are analyzed only while printing, by default every 3 seconds on AD5X and Creator 5 / Pro and every 10 seconds on AD5M / Pro. On AD5M / Pro, an `interval` below 5 is adjusted to 10. If analysis takes longer than the interval, the next image is captured immediately after completion. A snapshot is saved whenever the risk reaches 0.75; three consecutive frames at or above this threshold trigger a print pause and notifications (if notification plugins are configured). For notifications without pausing, set `gcode = _SPAGHETTI_DETECTED PAUSE=0`; for logging and snapshots only, set `gcode =`. To disable the detector, set `enable = 0`.
+Images are analyzed only while printing, by default every 3 seconds on AD5X and Creator 5 / Pro and every 10 seconds on AD5M / Pro. On AD5M / Pro, an `interval` below 5 is adjusted to 10. If analysis takes longer than the interval, the next image is captured immediately after completion. A snapshot is saved whenever the risk reaches 0.75; three consecutive frames at or above this threshold trigger a print pause and notifications (if notification plugins are configured). For logging and snapshots only, set `gcode =`. The `PAUSE=0` parameter is no longer supported.
 
-After changing settings, save the file and reboot the printer. Logs (five files, rotated at 1 MiB) and alarm snapshots (`alerts/`) are stored in `mod_data/log/spaghetti/`. Snapshots are not deleted automatically. Update the plugin only when not printing, and reboot after updating.
+With Spaghetti v0.1.23 and Z-Mod with the `SPAGHETTI` macro, detection opens a dialog: **OK** closes it; **Ignore until the end of printing** also disables analysis until completion or cancellation. Both leave printing paused; use RESUME/CANCEL. Ignore survives pause, resume, reload and temporary connection failures.
+
+- `SPAGHETTI DO=START` — Start.
+- `SPAGHETTI DO=STOP` — Stop.
+- `SPAGHETTI DO=RESTART` — Full restart (allowed while paused, prohibited while printing).
+- `SPAGHETTI DO=RELOAD` — Reload configuration or start service.
+- `SPAGHETTI DO=IGNORE` — Ignore current print.
+
+After saving settings, run `SPAGHETTI DO=RELOAD` in the Fluidd/Mainsail console. With `enable = 0` the process exits; with `enable = 1` a stopped service starts. Invalid configuration leaves previous settings active.
+
+Logs (five files, rotated at 1 MiB) and alarm snapshots (`alerts/`) are stored in `mod_data/log/spaghetti/`. Snapshots are not deleted automatically. Update the plugin only when not printing, and reboot after updating.
 
 **Choosing a model.** Preliminary measurements during printing on an AD5M with 256 MB RAM showed about 4.4 s per frame and 33.7 MiB PSS for Standard, and about 2.0 s and 25.3 MiB PSS for Light after the first frame. Light is approximately 2.2 times as fast and uses 25% less memory (PSS). Measurement conditions were not strictly identical; the 200 MiB RAM minimum remains unchanged for both models.
 
