@@ -89,9 +89,19 @@ gcode = _SPAGHETTI_DETECTED
 
 `light = 0` vybírá Standard (výchozí volba i při chybějícím parametru); `light = 1` vybírá Light (od [v0.1.21](https://github.com/ghzserg/zmod_spaghetti/releases/tag/v0.1.21)). Do paměti se načítá pouze vybraný model, mimo tisk se z paměti uvolní. Práh, počet po sobě jdoucích snímků a interval se nastavují stejně pro oba modely.
 
-Snímky se analyzují pouze během tisku, ve výchozím nastavení každé 3 sekundy na AD5X a Creator 5 / Pro a každých 10 sekund na AD5M / Pro. Na AD5M / Pro se hodnota `interval` menší než 5 změní na 10. Pokud analýza trvá déle než interval, další snímek se pořídí ihned po jejím dokončení. Snímek se uloží při každém dosažení prahu rizika 0.75; tři po sobě jdoucí snímky s hodnotou alespoň tohoto prahu vyvolají pozastavení tisku a oznámení (pokud jsou nastaveny oznamovací pluginy). Pro oznámení bez pauzy nastavte `gcode = _SPAGHETTI_DETECTED PAUSE=0`, pro pouhý záznam do logu a ukládání snímků `gcode =`. Detektor vypnete nastavením `enable = 0`.
+Snímky se analyzují pouze během tisku, ve výchozím nastavení každé 3 sekundy na AD5X a Creator 5 / Pro a každých 10 sekund na AD5M / Pro. Na AD5M / Pro se hodnota `interval` menší než 5 změní na 10. Pokud analýza trvá déle než interval, další snímek se pořídí ihned po jejím dokončení. Snímek se uloží při každém dosažení prahu rizika 0.75; tři po sobě jdoucí snímky s hodnotou alespoň tohoto prahu vyvolají pozastavení tisku a oznámení (pokud jsou nastaveny oznamovací pluginy). Pro pouhý záznam do logu a ukládání snímků nastavte `gcode =`. Parametr `PAUSE=0` již není podporován.
 
-Po změně nastavení uložte soubor a restartujte tiskárnu. Logy (pět souborů, rotace při 1 MiB) a snímky při poplachu (`alerts/`) jsou uloženy v `mod_data/log/spaghetti/`. Snímky se automaticky nemažou. Plugin aktualizujte pouze mimo tisk a poté restartujte tiskárnu.
+Se Spaghetti v0.1.23 a Z-Mod s makrem `SPAGHETTI` se při detekci zobrazí dialog: **OK** jej zavře; **Ignorovat do konce tisku** navíc vypne analýzu do dokončení nebo zrušení tisku. Obě tlačítka ponechají tisk pozastavený; použijte RESUME/CANCEL. Ignorování přetrvá pauzu, pokračování, reload i dočasný výpadek spojení.
+
+- `SPAGHETTI DO=START` — Spustit.
+- `SPAGHETTI DO=STOP` — Zastavit.
+- `SPAGHETTI DO=RESTART` — Restart (povolen při pauze, zakázán během tisku).
+- `SPAGHETTI DO=RELOAD` — Načíst konfiguraci nebo spustit službu.
+- `SPAGHETTI DO=IGNORE` — Ignorovat aktuální tisk.
+
+Po uložení nastavení spusťte `SPAGHETTI DO=RELOAD` v konzoli Fluidd/Mainsail. Při `enable = 0` se proces ukončí, při `enable = 1` se zastavená služba spustí. Neplatná konfigurace nenahradí stávající.
+
+Logy (pět souborů, rotace při 1 MiB) a snímky při poplachu (`alerts/`) jsou uloženy v `mod_data/log/spaghetti/`. Snímky se automaticky nemažou. Plugin aktualizujte pouze mimo tisk a poté restartujte tiskárnu.
 
 **Výběr modelu.** Předběžná měření během tisku na AD5M s 256 MB RAM ukázala u Standard přibližně 4,4 s na snímek a 33,7 MiB PSS, u Light po prvním snímku přibližně 2,0 s a 25,3 MiB PSS. Light je přibližně 2,2krát rychlejší a spotřebuje o 25 % méně paměti (PSS). Podmínky měření nebyly zcela totožné; pro oba modely nadále platí minimum 200 MiB RAM.
 
