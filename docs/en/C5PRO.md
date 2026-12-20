@@ -153,8 +153,10 @@ In this file, for each plastic type (PLA, ABS, PETG, etc.) there is a list of nu
 | `temp_manual` | 250 | Purge temperature in manual mode (when loading through the menu). |
 | `temp_wait` | 120 | Idle temperature — the nozzle cools down to it after purging. |
 | `filament_drop_length` | 50 | **Drop length.** How many millimeters of plastic the printer will extrude into the trash bin before printing; `0` disables moving to the trash bin. |
-| `filament_full_length` | 600 | **Tube length.** How many millimeters of plastic the printer will extrude after the filament runout sensor triggers |
+| `filament_full_length` | 600 | **Tube length.** Maximum length of filament consumed after the runout sensor triggers. |
 | `filament_tube_length` | 295 | Filament loading length when inserting a new spool. |
+
+In screenless mode, during automatic filament replacement, the printer tries to initiate the change on sparse infill within the last 50 mm of this length. With 600 mm, this is possible from 550 mm onward. If there is no suitable infill or the feature type is unknown, the full configured length is used. Manual mode (`Manual`) is unchanged.
 
 **Default temperatures for different materials:**
 

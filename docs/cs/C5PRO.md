@@ -153,8 +153,10 @@ V tomto souboru je pro každý typ plastu (PLA, ABS, PETG atd.) seznam čísel. 
 | `temp_manual` | 250 | Teplota proplachu v ručním režimu (při načítání přes menu). |
 | `temp_wait` | 120 | Teplota nečinnosti — na tuto teplotu tryska vychladne po proplachu. |
 | `filament_drop_length` | 50 | **Délka odpadu.** Kolik milimetrů plastu tiskárna vytlačí do odpadního koše před začátkem tisku; `0` vypne přejezd k odpadnímu koši. |
-| `filament_full_length` | 600 | **Délka trubice.** Kolik milimetrů plastu tiskárna vytlačí po sepnutí senzoru konce filamentu. |
+| `filament_full_length` | 600 | **Délka trubice.** Maximální délka filamentu spotřebovaná po sepnutí senzoru konce filamentu. |
 | `filament_tube_length` | 295 | Délka načtení filamentu při vložení nové cívky. |
+
+V režimu bez nativní obrazovky se tiskárna při automatické výměně filamentu snaží zahájit výměnu během posledních 50 mm této délky při tisku řídké výplně. Při 600 mm je to možné od 550 mm. Pokud vhodná výplň chybí nebo je její typ neznámý, použije se celá nastavená délka. Ruční režim (`Manual`) se nemění.
 
 **Výchozí teploty pro různé materiály:**
 
