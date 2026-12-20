@@ -493,9 +493,23 @@ Použít [senzor pohybu filamentu](https://aliexpress.ru/item/1005007480443587.h
 
 **Při použití senzoru pohybu filamentu ho vypněte na nativní obrazovce; jinak se tisk zastaví.**
 
-Pokud se v režimu bez nativní obrazovky používá senzor přítomnosti filamentu, při jeho sepnutí se zobrazí zpráva: „Došel filament. Pauza za 30 sekund“.
+V režimu bez nativní obrazovky používá senzor přítomnosti filamentu nastavení [RUNOUT_LEN](#runout_len).
 
 Příklad: `SAVE_ZMOD_DATA MOTION_SENSOR=1`
+
+---
+
+##### RUNOUT_LEN
+
+Pouze AD5M / AD5M Pro bez nativní obrazovky při použití senzoru přítomnosti filamentu (`MOTION_SENSOR=0`).
+
+Délka filamentu, která se ještě vytiskne po sepnutí senzoru, v milimetrech. Výchozí hodnota: 250 mm; rozsah: 0–600 mm. Podmínka se kontroluje jednou za sekundu.
+
+Během posledních 50 mm se tiskárna snaží pozastavit tisk při tisku řídké výplně. Při 250 mm je například pauza možná od 200 mm. Pokud vhodná výplň chybí nebo je typ tištěné oblasti neznámý, tisk se pozastaví při 250 mm. Při hodnotě 0 se tisk pozastaví při první kontrole. Vložení filamentu před pauzou zruší čekající pozastavení.
+
+Nenastavujte větší délku, než kolik filamentu skutečně zbývá mezi senzorem a extruderem. Chování senzoru pohybu se nemění.
+
+Příklad: `SAVE_ZMOD_DATA RUNOUT_LEN=250`
 
 ---
 

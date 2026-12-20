@@ -57,6 +57,8 @@
 
 ### Version 1.7.9 { #version-179 }
 
+* AD5M / AD5M Pro: added [RUNOUT_LEN](Global.md#runout_len) instead of the 30-second delay. Filament runout pauses on sparse infill when possible.
+* C5 / C5 Pro: automatic filament replacement on runout takes place on sparse infill when possible.
 * Printers running stock Klipper offer to switch to Z-Mod Klipper after initial setup is complete.
 * C5 / C5 Pro: The console correctly reports which Klipper version is in use.
 * Z-Mod Printer Agent correctly identifies printer models from OrcaSlicer’s built-in Flashforge profiles.

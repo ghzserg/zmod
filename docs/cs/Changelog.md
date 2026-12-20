@@ -57,6 +57,8 @@
 
 ### Verze 1.7.9 { #verze-179 }
 
+* AD5M / AD5M Pro: [RUNOUT_LEN](Global.md#runout_len) nahrazuje prodlevu 30 sekund. Při konci filamentu se tisk pokud možno pozastaví při tisku řídké výplně.
+* C5 / C5 Pro: Automatická výměna při konci filamentu probíhá pokud možno při tisku řídké výplně.
 * Tiskárny s původním Klipperem po dokončení úvodního nastavení nabídnou přechod na Klipper Z-Mod.
 * C5 / C5 Pro: Konzole správně zobrazuje používanou verzi Klipperu.
 * Z-Mod Printer Agent správně rozpoznává modely tiskáren z vestavěných profilů Flashforge v OrcaSliceru.

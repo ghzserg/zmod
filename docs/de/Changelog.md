@@ -58,6 +58,8 @@
 ??? note "Version 1.7.9"
 	### Version 1.7.9 { #version-179 }
 
+	* AD5M / AD5M Pro: [RUNOUT_LEN](Global.md#runout_len) ersetzt die Verzögerung von 30 Sekunden. Bei Filamentende wird möglichst während der lockeren Füllung pausiert.
+	* C5 / C5 Pro: Der automatische Filamentwechsel bei Filamentende erfolgt möglichst während der lockeren Füllung.
 	* Nach der Ersteinrichtung bieten Drucker mit dem originalen Klipper den Wechsel zu Z-Mod Klipper an.
 	* C5 / C5 Pro: Die Konsole zeigt die verwendete Klipper-Version korrekt an.
 	* Z-Mod Printer Agent erkennt die Druckermodelle anhand der integrierten Flashforge-Profile in OrcaSlicer korrekt.

@@ -492,9 +492,23 @@ Use a [filament motion sensor](https://aliexpress.ru/item/1005007480443587.html)
 
 **When using the filament motion sensor, disable it on the native screen; otherwise, printing will stop.**
 
-If the filament presence sensor is used in screenless mode, the following message is shown when it triggers: "Filament has run out. Pause in 30 seconds".
+In screenless mode, the filament presence sensor uses the [RUNOUT_LEN](#runout_len) setting.
 
 Example: `SAVE_ZMOD_DATA MOTION_SENSOR=1`
+
+---
+
+##### RUNOUT_LEN
+
+AD5M / AD5M Pro only, in screenless mode with the filament presence sensor (`MOTION_SENSOR=0`).
+
+Length of filament to print after the sensor triggers, in millimeters. Default: 250 mm; range: 0–600 mm. The condition is checked once per second.
+
+During the last 50 mm, the printer tries to pause while printing sparse infill. With 250 mm, for example, it can pause from 200 mm onward. If there is no suitable infill or the feature type is unknown, it pauses at 250 mm. With 0, it pauses on the first check. Inserting filament before the pause cancels the pending pause.
+
+Do not set a length greater than the actual filament remaining between the sensor and extruder. The motion sensor behavior is unchanged.
+
+Example: `SAVE_ZMOD_DATA RUNOUT_LEN=250`
 
 ---
 

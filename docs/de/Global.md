@@ -592,9 +592,23 @@ Einen [Filamentbewegungssensor](https://de.aliexpress.com/item/1005006119360974.
 
 **Wenn Sie den Filamentbewegungssensor verwenden, deaktivieren Sie ihn auf dem nativen Bildschirm, da sonst der Druckvorgang abgebrochen wird.**
 
-Wenn der Filamentsensor im Modus ohne nativen Bildschirm verwendet wird, wird beim Auslösen folgende Meldung angezeigt: „Filament ist ausgegangen. Pause in 30 Sekunden“.
+Im Modus ohne nativen Bildschirm verwendet der Filament-Anwesenheitssensor die Einstellung [RUNOUT_LEN](#runout_len).
 
 Beispiel: `SAVE_ZMOD_DATA MOTION_SENSOR=1`.
+
+---
+
+##### RUNOUT_LEN
+
+Nur AD5M / AD5M Pro ohne nativen Bildschirm bei Verwendung des Filament-Anwesenheitssensors (`MOTION_SENSOR=0`).
+
+Filamentlänge, die nach Auslösen des Sensors noch gedruckt wird, in Millimetern. Standard: 250 mm; Bereich: 0–600 mm. Die Bedingung wird einmal pro Sekunde geprüft.
+
+Während der letzten 50 mm versucht der Drucker, beim Drucken der lockeren Füllung zu pausieren. Bei 250 mm ist eine Pause beispielsweise ab 200 mm möglich. Gibt es keine geeignete Füllung oder ist der Druckbereichstyp unbekannt, wird bei 250 mm pausiert. Bei 0 wird bei der ersten Prüfung pausiert. Wird vor der Pause Filament eingelegt, entfällt die ausstehende Pause.
+
+Keine größere Länge einstellen, als tatsächlich zwischen Sensor und Extruder verbleibt. Das Verhalten des Bewegungssensors bleibt unverändert.
+
+Beispiel: `SAVE_ZMOD_DATA RUNOUT_LEN=250`
 
 ---
 

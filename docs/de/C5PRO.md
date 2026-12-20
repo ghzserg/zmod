@@ -153,8 +153,10 @@ In dieser Datei gibt es für jeden Kunststofftyp (PLA, ABS, PETG usw.) eine List
 | `temp_manual` | 250 | Spültemperatur im manuellen Modus (beim Laden über das Menü). |
 | `temp_wait` | 120 | Leerlauftemperatur — auf diese kühlt die Düse nach dem Spülen ab. |
 | `filament_drop_length` | 50 | **Abfalllänge.** Wie viele Millimeter Kunststoff der Drucker vor Druckbeginn in den Abfallbehälter extrudiert; `0` deaktiviert die Fahrt zum Abfallbehälter. |
-| `filament_full_length` | 600 | **Schlauchlänge.** Wie viele Millimeter Kunststoff der Drucker nach dem Auslösen des Filament-Endsensors extrudiert. |
+| `filament_full_length` | 600 | **Schlauchlänge.** Maximale Filamentlänge, die nach Auslösen des Filament-Endsensors verbraucht wird. |
 | `filament_tube_length` | 295 | Ladelänge des Filaments beim Einsetzen einer neuen Spule. |
+
+Im Modus ohne nativen Bildschirm versucht der Drucker beim automatischen Filamentwechsel, den Wechsel innerhalb der letzten 50 mm dieser Länge bei lockerer Füllung zu beginnen. Bei 600 mm ist dies ab 550 mm möglich. Gibt es keine geeignete Füllung oder ist der Druckbereichstyp unbekannt, wird die volle eingestellte Länge verwendet. Der manuelle Modus (`Manual`) bleibt unverändert.
 
 **Standardtemperaturen für verschiedene Materialien:**
 
