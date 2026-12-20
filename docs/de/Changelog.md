@@ -63,6 +63,8 @@
 	* Nach der Ersteinrichtung bieten Drucker mit dem originalen Klipper den Wechsel zu Z-Mod Klipper an.
 	* C5 / C5 Pro: Die Konsole zeigt die verwendete Klipper-Version korrekt an.
 	* Z-Mod Printer Agent erkennt die Druckermodelle anhand der integrierten Flashforge-Profile in OrcaSlicer korrekt.
+	* Nach Erkennung eines Druckfehlers pausiert [Spaghetti](Plugin.md#spaghetti) den Druck und bietet an, die Erkennung für den laufenden Druck zu deaktivieren. Der Druck wird manuell fortgesetzt. Erfordert Spaghetti v0.1.23.
+	* `SPAGHETTI DO=RELOAD` übernimmt die Einstellungen von Spaghetti v0.1.23 ohne Neustart der laufenden Erkennung.
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8

@@ -62,6 +62,8 @@
 * Tiskárny s původním Klipperem po dokončení úvodního nastavení nabídnou přechod na Klipper Z-Mod.
 * C5 / C5 Pro: Konzole správně zobrazuje používanou verzi Klipperu.
 * Z-Mod Printer Agent správně rozpoznává modely tiskáren z vestavěných profilů Flashforge v OrcaSliceru.
+* Po zjištění vady [Spaghetti](Plugin.md#spaghetti) pozastaví tisk a nabídne vypnutí detekce do konce aktuálního tisku. Tisk je třeba obnovit ručně. Vyžaduje Spaghetti v0.1.23.
+* Příkaz `SPAGHETTI DO=RELOAD` použije nastavení Spaghetti v0.1.23 bez restartování běžící detekce.
 
 ### Verze 1.7.8
 18.12.2026

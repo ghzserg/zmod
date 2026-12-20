@@ -62,6 +62,8 @@
 * Printers running stock Klipper offer to switch to Z-Mod Klipper after initial setup is complete.
 * C5 / C5 Pro: The console correctly reports which Klipper version is in use.
 * Z-Mod Printer Agent correctly identifies printer models from OrcaSlicer’s built-in Flashforge profiles.
+* After detecting a defect, [Spaghetti](Plugin.md#spaghetti) pauses printing and offers to disable detection for the rest of the current print. Resume printing manually. Requires Spaghetti v0.1.23.
+* `SPAGHETTI DO=RELOAD` applies Spaghetti v0.1.23 settings without restarting the running detector.
 
 ### Version 1.7.8
 18.12.2026
