@@ -63,6 +63,15 @@
 	* Nach der Ersteinrichtung bieten Drucker mit dem originalen Klipper den Wechsel zu Z-Mod Klipper an.
 	* C5 / C5 Pro: Die Konsole zeigt die verwendete Klipper-Version korrekt an.
 	* Z-Mod Printer Agent erkennt die Druckermodelle anhand der integrierten Flashforge-Profile in OrcaSlicer korrekt.
+	* Nach Erkennung eines Druckfehlers pausiert [Spaghetti](Plugin.md#spaghetti) den Druck und bietet an, die Erkennung für den laufenden Druck zu deaktivieren. Der Druck wird manuell fortgesetzt. Erfordert Spaghetti v0.1.23.
+	* `SPAGHETTI DO=RELOAD` übernimmt die Einstellungen von Spaghetti v0.1.23 ohne Neustart der laufenden Erkennung.
+	* C5 / C5 Pro ohne Originaldisplay: Nach dem Werkzeugwechsel bleibt die vom Makro wiederhergestellte Beschleunigung erhalten.
+	* Mainsail 2.20.0: Die automatische AFC-Zuordnung berücksichtigt Werkzeuge aus den Dateimetadaten auch dann, wenn ihr Filamentverbrauch auf null abgerundet ist.
+	* Mainsail 2.20.0: Die Suche in den Einstellungen markiert herausgefilterte Makros nicht mehr als gelöscht.
+	* Mainsail 2.20.0: Die HLS-Wiedergabe in Browsern mit nativer HLS-Unterstützung wurde korrigiert.
+	* Mainsail 2.20.0: WebRTC-Streams über MediaMTX und go2rtc werden korrekt beendet.
+	* Mainsail 2.20.0: Das Seitenverhältnis des Kamerabilds wird bei Änderungen der Streamauflösung aktualisiert.
+	* Mainsail 2.20.0: Der go2rtc-Kameraton lässt sich per Schaltfläche einschalten, auch wenn der Browser die automatische Wiedergabe mit Ton blockiert.
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8

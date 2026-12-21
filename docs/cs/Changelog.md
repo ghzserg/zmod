@@ -62,6 +62,15 @@
 * Tiskárny s původním Klipperem po dokončení úvodního nastavení nabídnou přechod na Klipper Z-Mod.
 * C5 / C5 Pro: Konzole správně zobrazuje používanou verzi Klipperu.
 * Z-Mod Printer Agent správně rozpoznává modely tiskáren z vestavěných profilů Flashforge v OrcaSliceru.
+* Po zjištění vady [Spaghetti](Plugin.md#spaghetti) pozastaví tisk a nabídne vypnutí detekce do konce aktuálního tisku. Tisk je třeba obnovit ručně. Vyžaduje Spaghetti v0.1.23.
+* Příkaz `SPAGHETTI DO=RELOAD` použije nastavení Spaghetti v0.1.23 bez restartování běžící detekce.
+* C5 / C5 Pro bez původního displeje: po výměně nástroje zůstane zachováno zrychlení obnovené makrem.
+* Mainsail 2.20.0: automatické přiřazení AFC zahrnuje nástroje z metadat souboru i při spotřebě filamentu zaokrouhlené na nulu.
+* Mainsail 2.20.0: vyhledávání v nastavení už neoznačuje odfiltrovaná makra jako smazaná.
+* Mainsail 2.20.0: opraveno přehrávání HLS v prohlížečích s nativní podporou HLS.
+* Mainsail 2.20.0: streamy WebRTC přes MediaMTX a go2rtc se správně ukončují.
+* Mainsail 2.20.0: při změně rozlišení streamu se aktualizuje poměr stran obrazu kamery.
+* Mainsail 2.20.0: zvuk kamery go2rtc lze zapnout tlačítkem, i když prohlížeč blokuje automatické přehrávání se zvukem.
 
 ### Verze 1.7.8
 18.12.2026
