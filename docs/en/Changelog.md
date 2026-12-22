@@ -71,6 +71,7 @@
 * Mainsail 2.20.0: WebRTC streams through MediaMTX and go2rtc close correctly.
 * Mainsail 2.20.0: the webcam aspect ratio updates when the stream resolution changes.
 * Mainsail 2.20.0: a button lets you unmute go2rtc camera audio even when the browser blocks autoplay with sound.
+* GuppyScreen 0.1.63: starting a print from the display opens the print status screen as soon as the start is confirmed. After completion or cancellation, the Print tab returns to the home screen.
 
 ### Version 1.7.8
 18.12.2026
