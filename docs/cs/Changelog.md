@@ -71,6 +71,7 @@
 * Mainsail 2.20.0: streamy WebRTC přes MediaMTX a go2rtc se správně ukončují.
 * Mainsail 2.20.0: při změně rozlišení streamu se aktualizuje poměr stran obrazu kamery.
 * Mainsail 2.20.0: zvuk kamery go2rtc lze zapnout tlačítkem, i když prohlížeč blokuje automatické přehrávání se zvukem.
+* GuppyScreen 0.1.63: po potvrzení spuštění tisku z displeje se ihned zobrazí stav tisku. Po dokončení nebo zrušení se karta Tisk vrátí na hlavní obrazovku.
 
 ### Verze 1.7.8
 18.12.2026

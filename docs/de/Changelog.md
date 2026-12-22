@@ -72,6 +72,7 @@
 	* Mainsail 2.20.0: WebRTC-Streams über MediaMTX und go2rtc werden korrekt beendet.
 	* Mainsail 2.20.0: Das Seitenverhältnis des Kamerabilds wird bei Änderungen der Streamauflösung aktualisiert.
 	* Mainsail 2.20.0: Der go2rtc-Kameraton lässt sich per Schaltfläche einschalten, auch wenn der Browser die automatische Wiedergabe mit Ton blockiert.
+	* GuppyScreen 0.1.63: Nach einem bestätigten Start am Display öffnet sich sofort die Druckstatusansicht. Nach Abschluss oder Abbruch wechselt der Reiter „Drucken“ zurück zum Startbildschirm.
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8
