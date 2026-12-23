@@ -65,12 +65,6 @@
 * Po zjištění vady [Spaghetti](Plugin.md#spaghetti) pozastaví tisk a nabídne vypnutí detekce do konce aktuálního tisku. Tisk je třeba obnovit ručně. Vyžaduje Spaghetti v0.1.23.
 * Příkaz `SPAGHETTI DO=RELOAD` použije nastavení Spaghetti v0.1.23 bez restartování běžící detekce.
 * C5 / C5 Pro bez původního displeje: po výměně nástroje zůstane zachováno zrychlení obnovené makrem.
-* Mainsail 2.20.0: automatické přiřazení AFC zahrnuje nástroje z metadat souboru i při spotřebě filamentu zaokrouhlené na nulu.
-* Mainsail 2.20.0: vyhledávání v nastavení už neoznačuje odfiltrovaná makra jako smazaná.
-* Mainsail 2.20.0: opraveno přehrávání HLS v prohlížečích s nativní podporou HLS.
-* Mainsail 2.20.0: streamy WebRTC přes MediaMTX a go2rtc se správně ukončují.
-* Mainsail 2.20.0: při změně rozlišení streamu se aktualizuje poměr stran obrazu kamery.
-* Mainsail 2.20.0: zvuk kamery go2rtc lze zapnout tlačítkem, i když prohlížeč blokuje automatické přehrávání se zvukem.
 * GuppyScreen 0.1.63: po potvrzení spuštění tisku z displeje se ihned zobrazí stav tisku. Po dokončení nebo zrušení se karta Tisk vrátí na hlavní obrazovku.
 * C5 / C5 Pro bez původního displeje: `M104` a `M109` bez parametru `T` ovládají topné těleso nasazené tiskové hlavy, i když příkaz obsahuje komentář.
 * Pokud plugin chybí, hlášení poradí, jak příkazem `PLUGINS` otevřít správce pluginů.

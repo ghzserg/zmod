@@ -66,12 +66,6 @@
 	* Nach Erkennung eines Druckfehlers pausiert [Spaghetti](Plugin.md#spaghetti) den Druck und bietet an, die Erkennung für den laufenden Druck zu deaktivieren. Der Druck wird manuell fortgesetzt. Erfordert Spaghetti v0.1.23.
 	* `SPAGHETTI DO=RELOAD` übernimmt die Einstellungen von Spaghetti v0.1.23 ohne Neustart der laufenden Erkennung.
 	* C5 / C5 Pro ohne Originaldisplay: Nach dem Werkzeugwechsel bleibt die vom Makro wiederhergestellte Beschleunigung erhalten.
-	* Mainsail 2.20.0: Die automatische AFC-Zuordnung berücksichtigt Werkzeuge aus den Dateimetadaten auch dann, wenn ihr Filamentverbrauch auf null abgerundet ist.
-	* Mainsail 2.20.0: Die Suche in den Einstellungen markiert herausgefilterte Makros nicht mehr als gelöscht.
-	* Mainsail 2.20.0: Die HLS-Wiedergabe in Browsern mit nativer HLS-Unterstützung wurde korrigiert.
-	* Mainsail 2.20.0: WebRTC-Streams über MediaMTX und go2rtc werden korrekt beendet.
-	* Mainsail 2.20.0: Das Seitenverhältnis des Kamerabilds wird bei Änderungen der Streamauflösung aktualisiert.
-	* Mainsail 2.20.0: Der go2rtc-Kameraton lässt sich per Schaltfläche einschalten, auch wenn der Browser die automatische Wiedergabe mit Ton blockiert.
 	* GuppyScreen 0.1.63: Nach einem bestätigten Start am Display öffnet sich sofort die Druckstatusansicht. Nach Abschluss oder Abbruch wechselt der Reiter „Drucken“ zurück zum Startbildschirm.
 	* C5 / C5 Pro ohne Originaldisplay: `M104` und `M109` ohne Parameter `T` steuern die Heizung des eingesetzten Druckkopfs auch dann, wenn der Befehl einen Kommentar enthält.
 	* Fehlt ein Plugin, verweist die Meldung auf den Befehl `PLUGINS` zum Öffnen der Plugin-Verwaltung.
