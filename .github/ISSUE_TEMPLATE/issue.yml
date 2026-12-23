@@ -61,7 +61,7 @@ body:
       description: Which Klipper version are you using?
       options:
         - I use the native/original Klipper
-        - I use Klipper 13
+        - I use Z-Mod Klipper (13, 14, C5)
     validations:
       required: true
 
