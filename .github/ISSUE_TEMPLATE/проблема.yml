@@ -61,7 +61,7 @@ body:
       description: Какую версию Klipper вы используете?
       options:
         - Я работаю с родным Klipper
-        - Я работаю с Klipper 13
+        - Я работаю с Klipper Z-Mod (13, 14, C5)
     validations:
       required: true
 
