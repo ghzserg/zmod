@@ -69,6 +69,8 @@
 	* GuppyScreen 0.1.63: Nach einem bestätigten Start am Display öffnet sich sofort die Druckstatusansicht. Nach Abschluss oder Abbruch wechselt der Reiter „Drucken“ zurück zum Startbildschirm.
 	* C5 / C5 Pro ohne Originaldisplay: `M104` und `M109` ohne Parameter `T` steuern die Heizung des eingesetzten Druckkopfs auch dann, wenn der Befehl einen Kommentar enthält.
 	* Fehlt ein Plugin, verweist die Meldung auf den Befehl `PLUGINS` zum Öffnen der Plugin-Verwaltung.
+	* Die Verbindung über Z-Mod Link funktioniert nach dem Moonraker-Update wieder.
+	* Die Reihenfolge der Einbindungen in `printer.cfg` wurde korrigiert: `plugins.cfg` wird nach den übrigen Konfigurationsdateien geladen, `user.cfg` zuletzt.
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8
