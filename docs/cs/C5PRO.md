@@ -443,10 +443,26 @@ Díky kalibraci extruderů tiskárna zná přesnou vzájemnou polohu všech čty
 
 - Tiskárna provede najetí do výchozí polohy (G28).
 - Zahřeje podložku na 65 °C.
-- Postupně nasadí každý ze 4 extruderů (T0–T3).
+- Postupně nasadí vybrané extrudery (ve výchozím nastavení všechny čtyři).
 - Pro každý extruder: zahřeje trysku, provede proplach, očistí ji o gumovou stěrku a poté pomocí senzorů určí přesné souřadnice X, Y a Z.
 - Výsledky se automaticky zapíší do souboru `rw/extruder.json`.
 - Na konci tiskárna vypíše do konzole nalezené posuny pro každý extruder.
+
+**Výběrová kalibrace:**
+
+Parametry `T0`, `T1`, `T2`, `T3` umožňují vybrat extrudery: `1` — kalibrovat (výchozí), `0` — přeskočit. Měřicí stanice TS se kalibruje vždy. Pokud se soubor `extruder.json` úspěšně načte, původní posuny přeskočených extruderů zůstanou zachovány.
+
+Pouze T2:
+
+```
+CALIBRATE_EXTRUDERS T0=0 T1=0 T3=0
+```
+
+Pouze T0 a T3:
+
+```
+CALIBRATE_EXTRUDERS T1=0 T2=0
+```
 
 **Další parametry** (pro pokročilé):
 

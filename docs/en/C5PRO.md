@@ -444,10 +444,26 @@ Extruder calibration allows the printer to know the exact position of each of th
 
 - The printer will perform homing (G28).
 - Heat the bed to 65°C.
-- Take each of the 4 extruders (T0–T3) in turn.
+- Take the selected extruders in turn (all four by default).
 - For each extruder: heat the nozzle, perform a purge, clean against the rubber, then use sensors to determine the exact X, Y and Z coordinates.
 - The results are automatically written to `rw/extruder.json`.
 - At the end, the printer will output the found offsets for each extruder to the console.
+
+**Selective calibration:**
+
+Use `T0`, `T1`, `T2`, `T3` to select extruders: `1` — calibrate (default), `0` — skip. The TS measuring station is always calibrated. If `extruder.json` is read successfully, existing offsets of skipped extruders are preserved.
+
+Only T2:
+
+```
+CALIBRATE_EXTRUDERS T0=0 T1=0 T3=0
+```
+
+Only T0 and T3:
+
+```
+CALIBRATE_EXTRUDERS T1=0 T2=0
+```
 
 **Additional parameters** (for advanced):
 
