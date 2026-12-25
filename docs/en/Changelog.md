@@ -70,6 +70,7 @@
 * If a plugin is missing, the message explains how to open the plugin manager with `PLUGINS`.
 * Fixed connections through Z-Mod Link after updating Moonraker.
 * Fixed the include order in `printer.cfg`: `plugins.cfg` loads after the other configuration files, and `user.cfg` loads last.
+* C5 / C5 Pro: stock-screen filament types from PAHT-CF onwards are identified correctly instead of shifted or shown as PLA. Added default temperatures for PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF and PPS-CF.
 
 ### Version 1.7.8
 18.12.2026

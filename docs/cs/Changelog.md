@@ -70,6 +70,7 @@
 * Pokud plugin chybí, hlášení poradí, jak příkazem `PLUGINS` otevřít správce pluginů.
 * Opraveno připojení přes Z-Mod Link po aktualizaci Moonrakeru.
 * Opraveno pořadí načítání souborů v `printer.cfg`: `plugins.cfg` se načítá po ostatních konfiguračních souborech a `user.cfg` jako poslední.
+* C5 / C5 Pro: Typy filamentu z původního displeje od PAHT-CF se rozpoznávají správně, ne posunuté nebo jako PLA. Přidány výchozí teploty pro PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF a PPS-CF.
 
 ### Verze 1.7.8
 18.12.2026
