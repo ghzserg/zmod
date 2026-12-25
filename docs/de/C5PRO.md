@@ -443,10 +443,26 @@ Durch die Extruderkalibrierung kennt der Drucker die genaue Position der vier D�
 
 - Der Drucker führt eine Referenzfahrt (G28) aus.
 - Heizt das Bett auf 65 °C.
-- Nimmt nacheinander jeden der 4 Extruder auf (T0–T3).
+- Nimmt nacheinander die ausgewählten Extruder auf (standardmäßig alle vier).
 - Für jeden Extruder: heizt die Düse, spült, reinigt sie am Gummiwischer und bestimmt dann mit Sensoren die genauen X-, Y- und Z-Koordinaten.
 - Die Ergebnisse werden automatisch in die Datei `rw/extruder.json` geschrieben.
 - Am Ende gibt der Drucker die gefundenen Offsets für jeden Extruder in der Konsole aus.
+
+**Selektive Kalibrierung:**
+
+Mit `T0`, `T1`, `T2`, `T3` lassen sich Extruder auswählen: `1` — kalibrieren (Standard), `0` — überspringen. Die TS-Messstation wird immer kalibriert. Wenn `extruder.json` erfolgreich gelesen wird, bleiben die bisherigen Offsets der übersprungenen Extruder erhalten.
+
+Nur T2:
+
+```
+CALIBRATE_EXTRUDERS T0=0 T1=0 T3=0
+```
+
+Nur T0 und T3:
+
+```
+CALIBRATE_EXTRUDERS T1=0 T2=0
+```
 
 **Zusätzliche Parameter** (für Fortgeschrittene):
 
