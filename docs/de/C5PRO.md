@@ -353,6 +353,33 @@ Danke an [DIEHARDave](https://github.com/DIEHARDave) für das Plugin [zmod_afcli
 
 ---
 
+## VDS-Trockner (Plugin vds_sync) { #vds }
+
+Das externe Plugin [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) verbindet den FlashForge-VDS-Trockner mit Klipper. Es setzt das Material jeder Trocknerkammer am Originaldisplay nach dem Filament in den Druckköpfen, die aus dieser Kammer versorgt werden, und das Display bietet die dafür empfohlene Trocknungstemperatur und -zeit an. Das Trocknen wird wie gewohnt am Display gestartet; das Plugin startet es nie selbst.
+
+### Aktivieren
+
+1. `PLUGINS` ausführen und `vds_sync` aktivieren.
+2. `VDS_MAP` ausführen und für jeden Druckkopf die Kammer wählen, in der seine Spule steht (A, B oder keine). Höchstens 2 Spulen pro Kammer.
+3. Einmal ein Material am Trocknerdisplay wählen (dabei entsteht `device_config.conf`).
+
+### Befehle
+
+- `VDS_SYNC` — das Material der Kammern jetzt setzen.
+- `VDS_AUTO_SYNC ENABLE=1` — das Material nach dem Laden oder Entladen von Filament und nach einem Materialwechsel selbst setzen (auch eine Schaltfläche im Fenster `VDS_MAP`).
+- `VDS_STATUS`, `VDS_START`, `VDS_STOP`, `VDS_DEHUMIDIFY` — Status und Steuerung des Trockners aus Fluidd und Mainsail. Status für Home Assistant: `printer.vds_sync`.
+
+### Funktionen
+
+- Funktioniert mit und ohne Originaldisplay. Mit Originaldisplay wird der Trocknerport geteilt: Für jeden Austausch wird das Programm des Originaldisplays angehalten, meist für unter 1 s (höchstens etwa 1,5 s). Während des Drucks und 60 s nach einer Belegung des Druckers greift das Plugin nicht auf den Port zu.
+- Liegen in einer Kammer verschiedene Filamente, wird das Material mit der niedrigsten Trocknungstemperatur gewählt. Temperatur und Zeit stammen aus der Tabelle des Originaldisplays.
+- Ohne Originaldisplay wird nur `device_config.conf` geschrieben; das Display liest sie beim nächsten Start.
+- Getestet auf dem Creator 5 Pro mit Firmware 2.0.2. Creator 5 und die Firmware 1.9.9 und 2.0.0 sollten funktionieren, sind aber nicht getestet.
+
+Mehr: [Plugin-Beschreibung](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md).
+
+---
+
 ## Eigene Farben hinzufügen
 
 Damit diese Einstellungen funktionieren, müssen Sie den nativen Druckerbildschirm mit dem Makro `DISPLAY_OFF` ausschalten.

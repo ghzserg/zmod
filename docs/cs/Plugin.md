@@ -24,6 +24,7 @@ Externí pluginy, které nevyvíjí autor Z-Mod:
 9. ~~Zmod AFC Lite~~ - odstraněn a nahrazen vestavěnou podporou [AFC](/cs/Global/#afc).
 10. [Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme.md) - Oznámení o tisku do Telegramu bez knihovny Apprise: start, dokončení, chyba, pauza, průběh, snímek z kamery a zprávy Z-Mod. Oproti notify ušetří asi 5 MB paměti Moonrakeru. Nezapínejte současně s notify.
 11. [Rivet](https://github.com/lDOCI/rivet) — alternativní rozhraní pro AD5M, AD5M Pro a AD5X
+12. [VDS Sync](https://github.com/EdenNelson/vds-sync) - Sušička FlashForge VDS na Creator 5 / 5 Pro: nastaví materiál každé komory sušičky na původním displeji podle filamentu v jejích hlavách (doporučená teplota a čas), navíc stav a ovládání sušičky z Klipperu. Sušení nikdy nespouští sama. [Nastavení](C5PRO.md#vds)
 
 Chcete-li povolit repozitář externích pluginů, spusťte příkaz `PLUGINS`.
 

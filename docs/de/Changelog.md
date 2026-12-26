@@ -73,6 +73,7 @@
 	* Die Reihenfolge der Einbindungen in `printer.cfg` wurde korrigiert: `plugins.cfg` wird nach den übrigen Konfigurationsdateien geladen, `user.cfg` zuletzt.
 	* C5 / C5 Pro: Filamenttypen des Originaldisplays ab PAHT-CF werden korrekt erkannt statt verschoben oder als PLA. Standardtemperaturen für PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF und PPS-CF hinzugefügt. Wurden S-PAHT bis TPU-64D ohne Originaldisplay in Slots gespeichert, wählen Sie diese nach dem Update erneut aus.
 	* Der AD5X unterstützt jetzt [Rivet](System.md#display_off) mit IFS-Steuerung.
+	* C5 / C5 Pro: das Plugin [vds_sync](C5PRO.md#vds) im Plugin-Katalog: setzt das Material der Kammern des FlashForge-VDS-Trockners am Originaldisplay nach dem Filament in den Druckköpfen. Von @EdenNelson
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8

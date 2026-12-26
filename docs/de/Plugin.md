@@ -24,6 +24,7 @@ Externe Plugins, die nicht vom Autor von Z-Mod entwickelt wurden:
 9. ~~Zmod AFC Lite~~ - entfernt und durch die integrierte [AFC](/de/Global/#afc)-Unterstützung ersetzt.
 10. [Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme.md) - Druckbenachrichtigungen in Telegram ohne die Apprise-Bibliothek: Start, Ende, Fehler, Pause, Fortschritt, Kamerabild und Z-Mod-Meldungen. Spart etwa 5 MB Moonraker-Speicher im Vergleich zu notify. Nicht zusammen mit notify aktivieren.
 11. [Rivet](https://github.com/lDOCI/rivet) — eine alternative Bedienoberfläche für AD5M, AD5M Pro und AD5X
+12. [VDS Sync](https://github.com/EdenNelson/vds-sync) - FlashForge-VDS-Trockner am Creator 5 / 5 Pro: setzt das Material jeder Trocknerkammer am Originaldisplay nach dem Filament in ihren Druckköpfen (empfohlene Temperatur und Zeit), dazu Status und Steuerung des Trockners aus Klipper. Startet das Trocknen nie selbst. [Einrichtung](C5PRO.md#vds)
 
 Um das Repository für externe Plugins zu aktivieren, führen Sie den Befehl `PLUGINS` aus.
 
