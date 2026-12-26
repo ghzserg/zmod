@@ -84,6 +84,20 @@ Přečtěte si o [FIX_SCV](/cs/Global/#fix_scv)
 [Program pro zobrazení grafů](https://github.com/theycallmek/Klipper-Input-Shaping-Assistant/releases).
 
 ---
+### BELT_WARMUP
+
+Pohybuje vozíkem po napnutí řemenů, aby se řemeny usadily před opakovaným měřením. Vozík se pohybuje podél os X, Y a po diagonálách, poté zastaví u levého okraje uprostřed osy Y.
+
+- `LOOPS` — počet cyklů (1–10, výchozí: 3).
+
+Podporuje AD5M, AD5M Pro, AD5X, C5 a C5 Pro s původním Klipperem nebo Z-Mod Klipperem. U C5/C5 Pro se nejprve zaparkuje nástroj. Před spuštěním vyprázdněte tiskovou podložku. Spuštění během tisku nebo pauzy je zakázáno.
+
+Příklad: `BELT_WARMUP LOOPS=3`.
+
+Původní implementace: [@DimaM32 (Telegram)](https://t.me/DimaM32).
+
+---
+
 ### BELTS_SHAPER_CALIBRATION
 
 Speciální test po diagonále pro analýzu a porovnání frekvenčních profilů řemenů u tiskáren CoreXY.
