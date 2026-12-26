@@ -25,7 +25,7 @@ Použijte tlačítko s výběrem parametru v seznamu „Makra“ nebo příkaz v
 
 - `DISPLAY_OFF GUPPY=1 HELIX=0` — zapne GuppyScreen.
 - `DISPLAY_OFF GUPPY=0 HELIX=1` — zapne [HelixScreen](https://github.com/prestonbrown/helixscreen) + `PLUGINS`.
-- `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1` — zapne [Rivet](https://github.com/lDOCI/rivet) + `PLUGINS` (pouze AD5M / AD5M Pro).
+- `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1` — zapne [Rivet](https://github.com/lDOCI/rivet) + `PLUGINS` (AD5M / AD5M Pro / AD5X).
 
 **GuppyScreen** (alternativní implementace obrazovky):
 
@@ -39,7 +39,13 @@ Použijte tlačítko s výběrem parametru v seznamu „Makra“ nebo příkaz v
 
 **[HelixScreen](https://github.com/prestonbrown/helixscreen)** – další alternativní implementace obrazovky.
 
-**[Rivet](https://github.com/lDOCI/rivet)** – alternativní obrazovka vytvořená pro AD5M / AD5M Pro: asi 10 MB RAM, dotyk vyladěný pro odporový panel tiskárny, aktualizace přes Moonraker a automatický návrat k předchozí verzi, pokud se nová nespustí. Instalace: `PLUGINS` → rivet, poté `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1`.
+**[Rivet](https://github.com/lDOCI/rivet)** je alternativní rozhraní pro AD5M, AD5M Pro a AD5X. Na tiskárnách AD5M a AD5M Pro využívá Rivet asi 10 MB paměti RAM a je přizpůsoben rezistivnímu dotykovému displeji. Na AD5X můžete ovládat IFS a během tisku sledovat aktivní cívku. AD5X vyžaduje Rivet v0.1.22-alpha nebo novější. Na AD5X se nevracejte ke starším verzím.
+
+1. Spusťte `PLUGINS`, povolte aktualizace pro `rivet` a uložte nastavení.
+2. Nainstalujte Rivet v sekci aktualizací ve Fluidd nebo Mainsail.
+3. Po instalaci spusťte příkaz `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1`.
+
+Pokud se nová verze nespustí a je k dispozici záloha, Rivet automaticky obnoví poslední funkční verzi.
 
 **Varování:**
 

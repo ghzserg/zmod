@@ -25,7 +25,7 @@ Use the button with a parameter selector in the "Macros" list, or a console comm
 
 - `DISPLAY_OFF GUPPY=1 HELIX=0` — enables GuppyScreen.
 - `DISPLAY_OFF GUPPY=0 HELIX=1` — enables [HelixScreen](https://github.com/prestonbrown/helixscreen) + `PLUGINS`.
-- `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1` — enables [Rivet](https://github.com/lDOCI/rivet) + `PLUGINS` (AD5M / AD5M Pro only).
+- `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1` — enables [Rivet](https://github.com/lDOCI/rivet) + `PLUGINS` (AD5M / AD5M Pro / AD5X).
 
 **GuppyScreen** (alternative screen implementation):
 
@@ -39,7 +39,13 @@ Use the button with a parameter selector in the "Macros" list, or a console comm
 
 **[HelixScreen](https://github.com/prestonbrown/helixscreen)** (alternative screen implementation)
 
-**[Rivet](https://github.com/lDOCI/rivet)** (alternative screen made for the AD5M / AD5M Pro): about 10 MB of RAM, touch tuned for the printer's resistive panel, updates through Moonraker and rolls back to the previous version by itself if a new one does not start. Install: `PLUGINS` → rivet, then `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1`.
+**[Rivet](https://github.com/lDOCI/rivet)** is an alternative screen for AD5M, AD5M Pro and AD5X. On AD5M and AD5M Pro, Rivet uses about 10 MB of RAM and is tuned for the resistive touchscreen. On AD5X, you can control the IFS and see the active spool during printing. AD5X requires Rivet v0.1.22-alpha or later. Do not roll back to an earlier version on AD5X.
+
+1. Run `PLUGINS`, enable updates for `rivet` and save the settings.
+2. Install Rivet from the updates section in Fluidd or Mainsail.
+3. After installation, run `DISPLAY_OFF GUPPY=0 HELIX=0 RIVET=1`.
+
+If a new version fails to start, Rivet automatically restores the last working version when a backup is available.
 
 **Warning:**
 
