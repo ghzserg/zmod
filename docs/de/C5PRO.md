@@ -355,7 +355,7 @@ Danke an [DIEHARDave](https://github.com/DIEHARDave) für das Plugin [zmod_afcli
 
 ## VDS-Trockner (Plugin vds_sync) { #vds }
 
-Das externe Plugin [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) verbindet den FlashForge-VDS-Trockner mit Klipper. Es setzt das Material jeder Trocknerkammer am Originaldisplay nach dem Filament in den Druckköpfen, die aus dieser Kammer versorgt werden, und das Display bietet die dafür empfohlene Trocknungstemperatur und -zeit an. Das Trocknen wird wie gewohnt am Display gestartet; das Plugin startet es nie selbst.
+Das externe Plugin [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) verbindet den FlashForge-VDS-Trockner mit Klipper. Es setzt das Material jeder Trocknerkammer am Originaldisplay nach dem Filament in den Druckköpfen, die aus dieser Kammer versorgt werden, und das Display bietet die dafür empfohlene Trocknungstemperatur und -zeit an. Das Trocknen wird wie gewohnt am Display oder mit `VDS_START` gestartet; das Setzen des Materials startet es nie.
 
 ### Aktivieren
 

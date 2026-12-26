@@ -356,7 +356,7 @@ Thanks to [DIEHARDave](https://github.com/DIEHARDave) for the [zmod_afclite](htt
 
 ## VDS dryer (vds_sync plugin) { #vds }
 
-The external [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) plugin connects the FlashForge VDS dryer to Klipper. It sets each dryer chamber's material on the native screen from the filament in the tools fed from that chamber, so the screen offers that material's recommended drying temperature and time. Drying is started on the screen as usual; the plugin never starts it by itself.
+The external [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) plugin connects the FlashForge VDS dryer to Klipper. It sets each dryer chamber's material on the native screen from the filament in the tools fed from that chamber, so the screen offers that material's recommended drying temperature and time. Drying is started on the screen as usual or with `VDS_START`; setting the material never starts it.
 
 ### Enabling
 

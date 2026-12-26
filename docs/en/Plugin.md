@@ -24,7 +24,7 @@ External plugins not developed by the Z-Mod author.
 9. ~~Zmod AFC Lite~~ - removed and replaced by built-in [AFC](/Global/#afc) support.
 10. [Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme.md) - Telegram print notifications without the Apprise library: start, finish, error, pause, progress, camera snapshot and Z-Mod messages. Saves about 5 MB of Moonraker memory compared to notify. Do not enable together with notify.
 11. [Rivet](https://github.com/lDOCI/rivet) — an alternative screen for AD5M, AD5M Pro and AD5X
-12. [VDS Sync](https://github.com/EdenNelson/vds-sync) - FlashForge VDS dryer on the Creator 5 / 5 Pro: sets each dryer chamber's material on the native screen from the filament in its tools (recommended temperature and time), plus dryer status and control from Klipper. Never starts drying by itself. [Setup](C5PRO.md#vds)
+12. [VDS Sync](https://github.com/EdenNelson/vds-sync) - FlashForge VDS dryer on the Creator 5 / 5 Pro: sets each dryer chamber's material on the native screen from the filament in its tools (recommended temperature and time), plus dryer status and control from Klipper. Setting the material never starts drying. [Setup](C5PRO.md#vds)
 
 To enable the repository of external plugins, run the command `PLUGINS`.
 

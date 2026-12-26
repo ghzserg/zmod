@@ -355,7 +355,7 @@ Děkujeme [DIEHARDave](https://github.com/DIEHARDave) za plugin [zmod_afclite](h
 
 ## Sušička VDS (plugin vds_sync) { #vds }
 
-Externí plugin [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) připojuje sušičku FlashForge VDS ke Klipperu. Nastaví materiál každé komory sušičky na původním displeji podle filamentu v hlavách, které jsou z této komory napájeny, a displej nabídne doporučenou teplotu a čas sušení. Sušení se spouští na displeji jako obvykle; plugin ho nikdy nespouští sám.
+Externí plugin [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) připojuje sušičku FlashForge VDS ke Klipperu. Nastaví materiál každé komory sušičky na původním displeji podle filamentu v hlavách, které jsou z této komory napájeny, a displej nabídne doporučenou teplotu a čas sušení. Sušení se spouští na displeji jako obvykle nebo příkazem `VDS_START`; nastavení materiálu ho nikdy nespustí.
 
 ### Zapnutí
 
