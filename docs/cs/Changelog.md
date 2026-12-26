@@ -71,6 +71,7 @@
 * Opraveno připojení přes Z-Mod Link po aktualizaci Moonrakeru.
 * Opraveno pořadí načítání souborů v `printer.cfg`: `plugins.cfg` se načítá po ostatních konfiguračních souborech a `user.cfg` jako poslední.
 * C5 / C5 Pro: Typy filamentu z původního displeje od PAHT-CF se rozpoznávají správně, ne posunuté nebo jako PLA. Přidány výchozí teploty pro PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF a PPS-CF. Pokud byly typy S-PAHT až TPU-64D uloženy do slotů bez původního displeje, po aktualizaci je vyberte znovu.
+* Na AD5X lze nyní používat [Rivet](System.md#display_off) s ovládáním IFS.
 
 ### Verze 1.7.8
 18.12.2026
