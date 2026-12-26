@@ -89,6 +89,20 @@ Lesen Sie mehr über [FIX_SCV](/de/Global/#fix_scv)
 
 ---
 
+### BELT_WARMUP
+
+Bewegt den Schlitten nach dem Spannen der Riemen, damit sich diese vor der erneuten Messung setzen. Der Schlitten fährt entlang X, Y und der Diagonalen und hält anschließend am linken Rand auf halber Y-Höhe.
+
+- `LOOPS` — Anzahl der Zyklen (1–10, Standard: 3).
+
+Unterstützt AD5M, AD5M Pro, AD5X, C5 und C5 Pro mit originalem oder Z-Mod Klipper. Bei C5/C5 Pro wird das Werkzeug zuerst geparkt. Vor dem Start das Druckbett freiräumen. Während des Drucks oder einer Pause ist der Start gesperrt.
+
+Beispiel: `BELT_WARMUP LOOPS=3`.
+
+Ursprüngliche Implementierung von [@DimaM32 (Telegram)](https://t.me/DimaM32).
+
+---
+
 ### BELTS_SHAPER_CALIBRATION
 
 Führt einen speziellen Test entlang der Diagonalen durch, um die Frequenzprofile der einzelnen Riemen bei CoreXY-Druckern zu analysieren und zu vergleichen.

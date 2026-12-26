@@ -84,6 +84,20 @@ Read [fix_scv](/Global/#fix_scv)
 [Graph visualization tool](https://github.com/theycallmek/Klipper-Input-Shaping-Assistant/releases).
 
 ---
+### BELT_WARMUP
+
+Moves the carriage after belt tensioning to settle the belts before measuring again. The carriage moves along X, Y and diagonals, then stops at the left edge, halfway along Y.
+
+- `LOOPS` — number of cycles (1–10, default: 3).
+
+Supports AD5M, AD5M Pro, AD5X, C5 and C5 Pro with stock or Z-Mod Klipper. On C5/C5 Pro the tool is docked first. Clear the build plate before starting. Cannot run during printing or pause.
+
+Example: `BELT_WARMUP LOOPS=3`.
+
+Original implementation by [@DimaM32 (Telegram)](https://t.me/DimaM32).
+
+---
+
 ### BELTS_SHAPER_CALIBRATION
 
 CoreXY belt frequency analysis using a half-axis test.
