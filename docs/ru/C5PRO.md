@@ -170,6 +170,7 @@ SAVE_ZMOD_DATA SCAN_FILE_COLORS=1 AUTO_ASSIGN_COLORS=1
 | ASA | 250 | 280 | 150 |
 | SILK | 220 | 250 | 120 |
 | PET-CF | 270 | 300 | 170 |
+| PAHT-CF | 280 | 310 | 180 |
 | S-PAHT | 280 | 310 | 180 |
 | S-MULTI | 270 | 300 | 170 |
 | PA-CF | 270 | 300 | 170 |
@@ -178,6 +179,12 @@ SAVE_ZMOD_DATA SCAN_FILE_COLORS=1 AUTO_ASSIGN_COLORS=1
 | TPU-90A | 220 | 250 | 120 |
 | TPU-95A | 220 | 250 | 120 |
 | TPU-64D | 220 | 250 | 120 |
+| BVOH | 210 | 240 | 110 |
+| ASA-CF | 290 | 320 | 190 |
+| ASA-GF | 250 | 280 | 150 |
+| ABS-GF | 250 | 280 | 150 |
+| PPA-CF | 290 | 320 | 190 |
+| PPS-CF | 290 | 320 | 190 |
 
 ### Расширенные параметры продувки и очистки сопла
 
