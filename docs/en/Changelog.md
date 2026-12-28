@@ -73,6 +73,9 @@
 * C5 / C5 Pro: stock-screen filament types from PAHT-CF onwards are identified correctly instead of shifted or shown as PLA. Added default temperatures for PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF and PPS-CF. If S-PAHT through TPU-64D were saved to slots without the stock screen, select them again after updating.
 * AD5X now supports [Rivet](System.md#display_off) with IFS controls.
 * C5 / C5 Pro: the [vds_sync](C5PRO.md#vds) plugin in the plugin catalog: sets the FlashForge VDS dryer's chamber materials on the native screen from the filament in the tools. By @EdenNelson
+* Added [`BELT_WARMUP`](Calibrations.md#belt_warmup) to run belt warm-up moves after tensioning. The macro is available in the calibrations section of Fluidd and Mainsail.
+* Z-Mod Printer Agent 0.1.15 matches user filament presets to spools by Spoolman ID. In OrcaSlicer 2.5.4, synchronize filaments manually first.
+* Z-Mod Printer Agent 0.1.16 requests the OrcaSlicer tools permission at registration on builds that support the API.
 
 ### Version 1.7.8
 18.12.2026

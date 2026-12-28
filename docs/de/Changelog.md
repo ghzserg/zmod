@@ -74,6 +74,9 @@
 	* C5 / C5 Pro: Filamenttypen des Originaldisplays ab PAHT-CF werden korrekt erkannt statt verschoben oder als PLA. Standardtemperaturen für PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF und PPS-CF hinzugefügt. Wurden S-PAHT bis TPU-64D ohne Originaldisplay in Slots gespeichert, wählen Sie diese nach dem Update erneut aus.
 	* Der AD5X unterstützt jetzt [Rivet](System.md#display_off) mit IFS-Steuerung.
 	* C5 / C5 Pro: das Plugin [vds_sync](C5PRO.md#vds) im Plugin-Katalog: setzt das Material der Kammern des FlashForge-VDS-Trockners am Originaldisplay nach dem Filament in den Druckköpfen. Von @EdenNelson
+	* [`BELT_WARMUP`](Calibrations.md#belt_warmup) zum Einlaufen der Riemen nach dem Spannen hinzugefügt. Das Makro ist im Kalibrierungsbereich von Fluidd und Mainsail verfügbar.
+	* Z-Mod Printer Agent 0.1.15 ordnet benutzerdefinierte Filamentprofile anhand der Spoolman-ID den Spulen zu. In OrcaSlicer 2.5.4 müssen die Filamente zuerst manuell synchronisiert werden.
+	* Z-Mod Printer Agent 0.1.16 fordert bei der Registrierung die Berechtigung für OrcaSlicer tools an, sofern die OrcaSlicer-Version diese API unterstützt.
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8
