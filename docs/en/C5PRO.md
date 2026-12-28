@@ -354,6 +354,33 @@ Thanks to [DIEHARDave](https://github.com/DIEHARDave) for the [zmod_afclite](htt
 
 ---
 
+## VDS dryer (vds_sync plugin) { #vds }
+
+The external [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) plugin connects the FlashForge VDS dryer to Klipper. It sets each dryer chamber's material on the native screen from the filament in the tools fed from that chamber, so the screen offers that material's recommended drying temperature and time. Drying is started on the screen as usual or with `VDS_START`; setting the material never starts it.
+
+### Enabling
+
+1. Run `PLUGINS` and enable `vds_sync`.
+2. Run `VDS_MAP` and choose, for each tool, the chamber its spool sits in (A, B or none). At most 2 spools per chamber.
+3. Pick a material once on the dryer screen (this creates `device_config.conf`).
+
+### Commands
+
+- `VDS_SYNC` — set the chamber materials now.
+- `VDS_AUTO_SYNC ENABLE=1` — set the material by itself after a filament load or unload and after a material change (also a button in the `VDS_MAP` window).
+- `VDS_STATUS`, `VDS_START`, `VDS_STOP`, `VDS_DEHUMIDIFY` — dryer status and control from Fluidd and Mainsail. Status for Home Assistant: `printer.vds_sync`.
+
+### Features
+
+- Works with and without the native screen. With the native screen the dryer port is shared: for each exchange the native screen program is paused, usually for under 1 s (at most about 1.5 s). The plugin leaves the port alone while printing and for 60 s after the printer was busy.
+- When a chamber holds different filaments, the material with the lowest drying temperature is chosen. Temperatures and times come from the native screen's table.
+- Without the native screen only `device_config.conf` is written; the screen reads it at its next start.
+- Tested on Creator 5 Pro with firmware 2.0.2. Creator 5 and firmware 1.9.9 and 2.0.0 should work but are not tested.
+
+More: [plugin description](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md).
+
+---
+
 ## Add your own colors
 
 For these settings to work, you need to turn off the native printer screen using the `DISPLAY_OFF` macro.

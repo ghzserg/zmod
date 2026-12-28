@@ -72,6 +72,7 @@
 * Fixed the include order in `printer.cfg`: `plugins.cfg` loads after the other configuration files, and `user.cfg` loads last.
 * C5 / C5 Pro: stock-screen filament types from PAHT-CF onwards are identified correctly instead of shifted or shown as PLA. Added default temperatures for PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF and PPS-CF. If S-PAHT through TPU-64D were saved to slots without the stock screen, select them again after updating.
 * AD5X now supports [Rivet](System.md#display_off) with IFS controls.
+* C5 / C5 Pro: the [vds_sync](C5PRO.md#vds) plugin in the plugin catalog: sets the FlashForge VDS dryer's chamber materials on the native screen from the filament in the tools. By @EdenNelson
 
 ### Version 1.7.8
 18.12.2026

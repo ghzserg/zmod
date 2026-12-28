@@ -353,6 +353,33 @@ Děkujeme [DIEHARDave](https://github.com/DIEHARDave) za plugin [zmod_afclite](h
 
 ---
 
+## Sušička VDS (plugin vds_sync) { #vds }
+
+Externí plugin [vds_sync](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md) připojuje sušičku FlashForge VDS ke Klipperu. Nastaví materiál každé komory sušičky na původním displeji podle filamentu v hlavách, které jsou z této komory napájeny, a displej nabídne doporučenou teplotu a čas sušení. Sušení se spouští na displeji jako obvykle nebo příkazem `VDS_START`; nastavení materiálu ho nikdy nespustí.
+
+### Zapnutí
+
+1. Spusťte `PLUGINS` a zapněte `vds_sync`.
+2. Spusťte `VDS_MAP` a u každé hlavy vyberte komoru, ve které je její cívka (A, B nebo žádná). V komoře mohou být nejvýše 2 cívky.
+3. Jednou vyberte materiál na displeji sušičky (tím vznikne `device_config.conf`).
+
+### Příkazy
+
+- `VDS_SYNC` — nastavit materiál komor hned.
+- `VDS_AUTO_SYNC ENABLE=1` — nastavovat materiál automaticky po zavedení nebo vysunutí filamentu a po změně materiálu (také tlačítko v okně `VDS_MAP`).
+- `VDS_STATUS`, `VDS_START`, `VDS_STOP`, `VDS_DEHUMIDIFY` — stav a ovládání sušičky z Fluidd a Mainsail. Stav pro Home Assistant: `printer.vds_sync`.
+
+### Funkce
+
+- Funguje s původním displejem i bez něj. S původním displejem je port sušičky sdílený: při každé výměně dat se program původního displeje pozastaví, obvykle na méně než 1 s (nejvýše asi 1,5 s). Během tisku a 60 s po obsazení tiskárny plugin port nepoužívá.
+- Pokud jsou v komoře různé filamenty, zvolí se materiál s nejnižší teplotou sušení. Teplota a čas pocházejí z tabulky původního displeje.
+- Bez původního displeje se zapisuje jen `device_config.conf`; displej si ho načte při příštím spuštění.
+- Testováno na Creator 5 Pro s firmwarem 2.0.2. Creator 5 a firmware 1.9.9 a 2.0.0 by měly fungovat, ale testovány nebyly.
+
+Více: [popis pluginu](https://github.com/EdenNelson/vds-sync/blob/main/Readme.md).
+
+---
+
 ## Přidání vlastních barev
 
 Aby tato nastavení fungovala, je třeba vypnout nativní obrazovku tiskárny pomocí makra `DISPLAY_OFF`.

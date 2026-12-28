@@ -24,6 +24,7 @@
 9. ~~Zmod AFC Lite~~ - удалён и заменён встроенной поддержкой [AFC](/ru/Global/#afc).
 10. [Telegram Notify](https://github.com/mlengle/telegram_notify/blob/main/Readme_ru.md) - Уведомления о печати в Telegram без библиотеки Apprise: старт, окончание, ошибка, пауза, прогресс, снимок с камеры и сообщения Z-Mod. Экономит около 5 МБ памяти Moonraker по сравнению с notify. Не включайте вместе с notify.
 11. [Rivet](https://github.com/lDOCI/rivet/blob/main/README.ru.md) — альтернативный экран для AD5M, AD5M Pro и AD5X
+12. [VDS Sync](https://github.com/EdenNelson/vds-sync) - Сушилка FlashForge VDS на Creator 5 / 5 Pro: материал камер выставляется на родном экране по пластику в головах (рекомендуемые температура и время), статус и управление сушилкой из Klipper. Выставление материала сушку не запускает. [Настройка](C5PRO.md#vds)
 
 Чтобы включить репозиторий внешних плагинов, выполните команду `PLUGINS`.
 
