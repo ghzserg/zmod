@@ -78,6 +78,10 @@
 	* [`BELT_WARMUP`](Calibrations.md#belt_warmup) zum Einlaufen der Riemen nach dem Spannen hinzugefügt. Das Makro ist im Kalibrierungsbereich von Fluidd und Mainsail verfügbar.
 	* Z-Mod Printer Agent 0.1.15 ordnet benutzerdefinierte Filamentprofile anhand der Spoolman-ID den Spulen zu. In OrcaSlicer 2.5.4 müssen die Filamente zuerst manuell synchronisiert werden.
 	* Z-Mod Printer Agent 0.1.16 fordert bei der Registrierung die Berechtigung für OrcaSlicer tools an, sofern die OrcaSlicer-Version diese API unterstützt.
+	* Fluidd 1.39.0: Der Dialog zur AFC-Spulenauswahl öffnet sich vor dem Druck auch dann, wenn die Dateimetadaten noch nicht geladen sind.
+	* Fluidd 1.39.0: Die Dateiliste ist in Seiten mit standardmäßig 50 Dateien unterteilt.
+	* Fluidd 1.39.0: Datei-Uploads und -Downloads bei verpflichtender Anmeldung in Moonraker wurden korrigiert.
+	* Moonraker: Skripte, die Klipper-Befehle über HTTP aufrufen, müssen `POST` verwenden. Statusabfragen unterstützen weiterhin `GET`.
 
 ??? note "Version 1.7.8"
 	### Version 1.7.8
