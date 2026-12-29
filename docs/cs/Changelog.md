@@ -73,6 +73,9 @@
 * C5 / C5 Pro: Typy filamentu z původního displeje od PAHT-CF se rozpoznávají správně, ne posunuté nebo jako PLA. Přidány výchozí teploty pro PAHT-CF, BVOH, ASA-CF, ASA-GF, ABS-GF, PPA-CF a PPS-CF. Pokud byly typy S-PAHT až TPU-64D uloženy do slotů bez původního displeje, po aktualizaci je vyberte znovu.
 * Na AD5X lze nyní používat [Rivet](System.md#display_off) s ovládáním IFS.
 * C5 / C5 Pro: plugin [vds_sync](C5PRO.md#vds) v katalogu pluginů: nastaví materiál komor sušičky FlashForge VDS na původním displeji podle filamentu v hlavách. Autor @EdenNelson
+* Přidáno makro [`BELT_WARMUP`](Calibrations.md#belt_warmup) pro rozhýbání řemenů po napnutí. Je dostupné v sekci kalibrací ve Fluidd a Mainsailu.
+* Z-Mod Printer Agent 0.1.15 přiřazuje uživatelské předvolby filamentu ke cívkám podle ID ve Spoolmanu. V OrcaSliceru 2.5.4 je nejprve nutné filamenty synchronizovat ručně.
+* Z-Mod Printer Agent 0.1.16 při registraci žádá o oprávnění OrcaSlicer tools v sestaveních, která toto API podporují.
 
 ### Verze 1.7.8
 18.12.2026
