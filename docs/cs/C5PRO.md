@@ -125,6 +125,7 @@ V menu tisku jsou dvě důležitá tlačítka:
 
 - Pokud je tlačítko `Auto PA` aktivní (zelené), tiskárna **před začátkem tisku** automaticky určí optimální hodnotu Pressure Advance pro každý použitý extruder.
 - Proces trvá několik minut, ale výrazně zlepšuje kvalitu rohů a tenkých prvků.
+- **Ve výchozím nastavení je naměřená hodnota PA omezena na 0.04, proto má smysl používat Auto PA pouze pro PLA. Pro ostatní materiály doporučujeme Auto PA vypnout a použít hodnoty PA ze sliceru.**
 - Pokud je `Auto PA` vypnuté, použijí se hodnoty PA ze sliceru.
 
 Volby Auto PA najdete v [nastavení `zmod_color`](#zmod_color).

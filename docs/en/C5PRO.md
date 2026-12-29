@@ -125,6 +125,7 @@ There are two important buttons in the print menu:
 
 - If the `Auto PA` button is active (green), then **before printing** the printer will automatically select the optimal Pressure Advance value for each used extruder.
 - The process takes several minutes, but significantly improves the quality of corners and thin elements.
+- **By default, the measured PA value is limited to 0.04, so Auto PA is only recommended for PLA. For other materials, disable Auto PA and use the PA values from the slicer.**
 - If `Auto PA` is off, the PA values from the slicer will be used.
 
 See [`zmod_color` settings](#zmod_color) for the Auto PA options.

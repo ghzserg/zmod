@@ -296,6 +296,8 @@ PA (Pressure Advance) bei jedem Druck ermitteln: 0 (nein), 1 (ja) (0).
 
 *Damit Auto PA über den nativen Bildschirm funktioniert, gehen Sie zu `Einstellungen` :arrow_right: `WLAN-Symbol` :arrow_right: `Netzwerkmodus` und **aktivieren Sie den Schieberegler** `Nur lokale Netzwerke`.*
 
+**Standardmäßig ist der ermittelte PA-Wert auf 0.04 begrenzt. Daher empfiehlt sich Auto PA nur für PLA. Für andere Materialien sollte Auto PA deaktiviert werden, damit die PA-Werte aus dem Slicer verwendet werden.**
+
 Beispiel: `SAVE_ZMOD_DATA PRINT_AUTOPA=1`
 
 ---

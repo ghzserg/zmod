@@ -252,6 +252,8 @@ Select PA (Pressure Advance) for each print: 0-no, 1-yes (0).
 
 *For Auto PA to work from the native screen, enable "Local Network Only" via the printer menu: Settings -> WiFi icon -> Network Mode.*
 
+**By default, the measured PA value is limited to 0.04, so Auto PA is only recommended for PLA. For other materials, disable Auto PA and use the PA values from the slicer.**
+
 Example: `SAVE_ZMOD_DATA PRINT_AUTOPA=1`
 
 ---
