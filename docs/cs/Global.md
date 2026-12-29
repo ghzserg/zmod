@@ -253,6 +253,8 @@ Určit PA (Pressure Advance) při každém tisku: 0 (ne), 1 (ano) (0).
 
 *Aby Auto PA fungovalo z nativní obrazovky, zapněte v menu tiskárny „Nastavení“ -> „Ikona Wi-Fi“ -> „Režim sítě“ -> přepínač „Pouze místní síť“.*
 
+**Ve výchozím nastavení je naměřená hodnota PA omezena na 0.04, proto má smysl používat Auto PA pouze pro PLA. Pro ostatní materiály doporučujeme Auto PA vypnout a použít hodnoty PA ze sliceru.**
+
 Příklad: `SAVE_ZMOD_DATA PRINT_AUTOPA=1`
 
 ---

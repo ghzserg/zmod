@@ -125,6 +125,7 @@ Im Druckmenü gibt es zwei wichtige Schaltflächen:
 
 - Wenn die Schaltfläche `Auto PA` aktiv (grün) ist, ermittelt der Drucker **vor Druckbeginn** automatisch den optimalen Pressure-Advance-Wert für jeden verwendeten Extruder.
 - Der Prozess dauert einige Minuten, verbessert aber die Qualität von Ecken und dünnen Elementen deutlich.
+- **Standardmäßig ist der ermittelte PA-Wert auf 0.04 begrenzt. Daher empfiehlt sich Auto PA nur für PLA. Für andere Materialien sollte Auto PA deaktiviert werden, damit die PA-Werte aus dem Slicer verwendet werden.**
 - Wenn `Auto PA` ausgeschaltet ist, werden die PA-Werte aus dem Slicer verwendet.
 
 Die Optionen für Auto PA stehen in den [`zmod_color`-Einstellungen](#zmod_color).
