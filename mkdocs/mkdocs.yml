@@ -204,6 +204,7 @@ nav:
 
   - Configuration:
       - Setup Calibrations: SetupCalibrations.md
+      - PicoMMU: PicoMMU.md
       - AD5X: AD5X.md
       - C5Pro: C5PRO.md
       - Spoolman: Spoolman.md
