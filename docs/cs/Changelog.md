@@ -68,6 +68,7 @@
 * C5 / C5 Pro bez původního displeje: po výměně nástroje zůstane zachováno zrychlení obnovené makrem.
 * GuppyScreen 0.1.63: po potvrzení spuštění tisku z displeje se ihned zobrazí stav tisku. Po dokončení nebo zrušení se karta Tisk vrátí na hlavní obrazovku.
 * C5 / C5 Pro bez původního displeje: `M104` a `M109` bez parametru `T` ovládají topné těleso nasazené tiskové hlavy, i když příkaz obsahuje komentář.
+* C5 / C5 Pro: OrcaSlicer v příkazech čisticí věže typu 2 vybírá správné topné těleso, aby se nezahřívala nepoužívaná tisková hlava. ([#18605](https://github.com/OrcaSlicer/OrcaSlicer/pull/18605)).
 * Pokud plugin chybí, hlášení poradí, jak příkazem `PLUGINS` otevřít správce pluginů.
 * Opraveno připojení přes Z-Mod Link po aktualizaci Moonrakeru.
 * Opraveno pořadí načítání souborů v `printer.cfg`: `plugins.cfg` se načítá po ostatních konfiguračních souborech a `user.cfg` jako poslední.

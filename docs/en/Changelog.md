@@ -68,6 +68,7 @@
 * C5 / C5 Pro without the stock screen: tool changes preserve the acceleration restored by the macro.
 * GuppyScreen 0.1.63: starting a print from the display opens the print status screen as soon as the start is confirmed. After completion or cancellation, the Print tab returns to the home screen.
 * C5 / C5 Pro without the stock screen: `M104` and `M109` without a `T` parameter target the installed tool’s heater, even when the command includes a comment.
+* C5 / C5 Pro: OrcaSlicer targets the correct heater in Type 2 wipe tower commands to avoid heating an unused toolhead. ([#18605](https://github.com/OrcaSlicer/OrcaSlicer/pull/18605)).
 * If a plugin is missing, the message explains how to open the plugin manager with `PLUGINS`.
 * Fixed connections through Z-Mod Link after updating Moonraker.
 * Fixed the include order in `printer.cfg`: `plugins.cfg` loads after the other configuration files, and `user.cfg` loads last.
