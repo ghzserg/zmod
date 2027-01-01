@@ -69,6 +69,7 @@
 	* C5 / C5 Pro ohne Originaldisplay: Nach dem Werkzeugwechsel bleibt die vom Makro wiederhergestellte Beschleunigung erhalten.
 	* GuppyScreen 0.1.63: Nach einem bestätigten Start am Display öffnet sich sofort die Druckstatusansicht. Nach Abschluss oder Abbruch wechselt der Reiter „Drucken“ zurück zum Startbildschirm.
 	* C5 / C5 Pro ohne Originaldisplay: `M104` und `M109` ohne Parameter `T` steuern die Heizung des eingesetzten Druckkopfs auch dann, wenn der Befehl einen Kommentar enthält.
+	* C5 / C5 Pro: OrcaSlicer spricht in den Befehlen für den Reinigungsturm Typ 2 die richtige Heizung an, damit kein unbenutzter Druckkopf aufgeheizt wird. ([#18605](https://github.com/OrcaSlicer/OrcaSlicer/pull/18605)).
 	* Fehlt ein Plugin, verweist die Meldung auf den Befehl `PLUGINS` zum Öffnen der Plugin-Verwaltung.
 	* Die Verbindung über Z-Mod Link funktioniert nach dem Moonraker-Update wieder.
 	* Die Reihenfolge der Einbindungen in `printer.cfg` wurde korrigiert: `plugins.cfg` wird nach den übrigen Konfigurationsdateien geladen, `user.cfg` zuletzt.
